@@ -650,7 +650,7 @@ def _build():
                    "tokens_seen_last": status.get("tokens_seen"), "new_tokens_last": status.get("new_tokens"),
                    "labeled_last": status.get("outcomes_labeled"), "sol_usd": num(status.get("sol_usd") or state.get("sol_usd")),
                    "entries_until": to_ts(cfg.get("paper_entries_until")), "interval_min": 5,
-                   "position_usd": cfg.get("position_usd"), "stop_loss": sl, "tp1": tp1, "trail": trail,
+                   "position_usd": cfg.get("position_usd"), "position_usd_min": cfg.get("position_usd_min"), "position_usd_max": cfg.get("position_usd_max"), "stop_loss": sl, "tp1": tp1, "trail": trail,
                    "tiers": tiers_cfg, "min_score": num(cfg.get("min_score")), "max_open": cfg.get("max_open"),
                    "max_hold_hours": cfg.get("max_hold_hours")}
     mt = [os.path.getmtime(p) for p in (S("status.json"), S("state", "state.json"), S("decisions.jsonl")) if os.path.exists(p)]

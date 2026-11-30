@@ -36,7 +36,10 @@ SOL_MINT = "So11111111111111111111111111111111111111112"
 # ---------------- configuration (all documented in README) ----------------
 CFG = {
     "start_bankroll": 20.0,
-    "position_usd": 5.0,          # cash committed per entry, all buy costs included
+    "position_usd": 5.0,          # legacy/base size (= position_usd_min); kept for older readers
+    # confidence sizing (Kevin, Nov 29): $5 at min_score (0.40) rising linearly to $10 at score >= 0.80,
+    # all buy costs included, capped at free cash; skip if under $5. Existing positions are untouched.
+    "position_usd_min": 5.0, "position_usd_max": 10.0, "size_full_score": 0.80,
     "max_open": 3,                # 3 x $5 -> always keeps >= $5 free
     "min_cash_reserve": 0.0,
     "cooldown_hours": 6,          # don't re-buy the same token within this window
@@ -617,6 +620,12 @@ def watch_item(tok, src, checks, score=None):
             "holders": num(tok.get("holder_count")), "chg_5m": num(tok.get("price_change_percent5m")),
             "chg_1h": num(tok.get("price_change_percent1h")), "top10": num(tok.get("top_10_holder_rate")), "source": src}
 
+def entry_size(score, free_cash):
+    """Confidence sizing: linear from position_usd_min at min_score to position_usd_max at size_full_score+, capped at free cash."""
+    C = CFG; lo, hi = C["position_usd_min"], C["position_usd_max"]
+    frac = min(max((score - C["min_score"]) / max(C["size_full_score"] - C["min_score"], 1e-9), 0.0), 1.0)
+    return round(min(lo + (hi - lo) * frac, free_cash), 2)
+
 def try_entries(st, api, conn, candidates, derived_map, sol_usd, ts):
     C = CFG; watch = []; deep_budget = C["max_deep_checks_per_cycle"]
     for tok, src in candidates:
@@ -634,7 +643,7 @@ def try_entries(st, api, conn, candidates, derived_map, sol_usd, ts):
         cd = st["cooldown"].get(addr)
         if cd and ts - cd < C["cooldown_hours"] * 3600:
             decision({**base, "verdict": "skip", "rules": rules, "reason": f"cooldown: traded within last {C['cooldown_hours']}h"}); continue
-        if len(st["positions"]) >= C["max_open"] or st["cash"] - C["min_cash_reserve"] < C["position_usd"]:
+        if len(st["positions"]) >= C["max_open"] or st["cash"] - C["min_cash_reserve"] < C["position_usd_min"]:
             decision({**base, "verdict": "skip", "rules": rules, "reason": f"passed cheap VAULT checks but no free slot/cash (cash ${st['cash']:.2f}, open {len(st['positions'])}/{C['max_open']}); deep checks not run"})
             watch.append(watch_item(tok, src, vc)); continue
         if deep_budget <= 0:
@@ -663,7 +672,11 @@ def try_entries(st, api, conn, candidates, derived_map, sol_usd, ts):
             watch.append(watch_item(tok, src, allc, score)); continue
         m = read_info(info)
         price = m["price"] or num(tok.get("price")); liq = m["liq"] or num(tok.get("liquidity"))
-        size = C["position_usd"]; meta = {"address": addr, "launchpad": tok.get("launchpad")}
+        size = entry_size(score, st["cash"] - C["min_cash_reserve"])
+        if size < C["position_usd_min"]:
+            decision({**base, "verdict": "skip", "rules": rules, "reason": f"free cash ${st['cash']:.2f} below ${C['position_usd_min']:.0f} minimum entry"})
+            watch.append(watch_item(tok, src, allc, score)); continue
+        meta = {"address": addr, "launchpad": tok.get("launchpad")}
         gm, pf, pr, slip_rate = costs(size, meta, sol_usd, liq)
         invest = size - gm - pf - pr
         fill_px = price * (1 + slip_rate); tokens = invest / fill_px; slip_usd = invest - tokens * price
@@ -680,7 +693,7 @@ def try_entries(st, api, conn, candidates, derived_map, sol_usd, ts):
             "pump_fee_usd": round(pf, 6), "priority_fee_usd": round(pr, 6), "slippage_usd": round(slip_usd, 6),
             "cash_delta_usd": -size, "cash_after": round(st["cash"], 6)})
         decision({**base, "verdict": "buy", "price": fill_px, "rules": rules,
-                  "reason": f"PAPER BUY ${size:.2f}: VAULT passed, HOUND triggered (vol {ratio or 0:.1f}x), score {score:.2f}; entry costs ${gm + pf + pr + slip_usd:.3f}; hard stop -25%"})
+                  "reason": f"PAPER BUY ${size:.2f} (confidence-sized ${C['position_usd_min']:.0f}-${C['position_usd_max']:.0f}): VAULT passed, HOUND triggered (vol {ratio or 0:.1f}x), score {score:.2f}; entry costs ${gm + pf + pr + slip_usd:.3f}; hard stop -25%"})
     return watch
 
 def enrich(conn, addr, ts, sec, info, dv, ratio, score):

@@ -98,6 +98,8 @@ def main():
         now = dt.datetime.now(dt.timezone.utc); m = int(now.timestamp() // 60)
         if m != last_min:
             last_min = m; minute = now.minute
+            if minute % 5 == 4:   # hot-reload bot code from main (state is gitignored, so this never touches it)
+                sh(f"git -C {os.path.dirname(BOT)} pull -q --ff-only origin main")
             if minute % 5 == 0: spawn("cycle")
             spawn("monitor")
             jobs = ([snapshot] if minute % 10 == 3 else []) + ([backup] if minute % 30 == 17 else [])

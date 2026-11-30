@@ -210,7 +210,7 @@ function render() {
   show(bs, !!b.cycle);
   if (b.cycle) {
     const note = b.note && b.note !== 'ok' ? `<span class="warnchip" title="${esc(b.note)}">${esc(b.note.split(':')[0].replace(/_/g,' '))}</span>` : '<span class="okchip">healthy</span>';
-    bs.innerHTML = `<span>Cycle <b>#${b.cycle}</b></span><span>Last run <b>${ago(b.last_cycle)}</b></span><span>Next in <b>${nextRun(b)}</b></span><span>Saw <b>${b.tokens_seen_last ?? '–'}</b> coins</span>${isNum(b.sol_usd) ? `<span>SOL <b>${usd(b.sol_usd,2)}</b></span>` : ''}<span>Rules: <b>${usd(b.position_usd,0)}</b>/trade · stop <b>${Math.round(b.stop_loss*100)}%</b> · TP1 <b>+${Math.round(b.tp1*100)}%</b></span>${note}`;
+    bs.innerHTML = `<span>Cycle <b>#${b.cycle}</b></span><span>Last run <b>${ago(b.last_cycle)}</b></span><span>Next in <b>${nextRun(b)}</b></span><span>Saw <b>${b.tokens_seen_last ?? '–'}</b> coins</span>${isNum(b.sol_usd) ? `<span>SOL <b>${usd(b.sol_usd,2)}</b></span>` : ''}<span>Rules: <b>${isNum(b.position_usd_min) && isNum(b.position_usd_max) ? usd(b.position_usd_min,0) + '–' + usd(b.position_usd_max,0) : usd(b.position_usd,0)}</b>/trade · stop <b>${Math.round(b.stop_loss*100)}%</b> · TP1 <b>+${Math.round(b.tp1*100)}%</b></span>${note}`;
   }
 }
 

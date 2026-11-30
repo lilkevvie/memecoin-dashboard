@@ -172,3 +172,9 @@ Same code, same CFG, same Dec 6 7:15 PM CST stop on new buys; still paper-only, 
   is in `crontab.before-actions.txt`. This folder is now only a mirror: run `./sync_from_actions.sh` (add `--full` for the db)
   before `mpaper.py summary` / `datastats`.
 - Stop the bot: Actions tab -> paper-bot-24x7 -> "Disable workflow", then cancel the running run.
+
+## Position sizing (changed Nov 29, 2026, 9:45 PM CT, at Kevin's request)
+New entries are confidence-sized: $5 at the minimum buy score (0.40), rising linearly to $10 at score 0.80 or higher
+(e.g. 0.50 -> $6.25, 0.60 -> $7.50), all buy costs included. Capped at free cash; skipped if free cash is under $5.
+`max_open` stays 3. CFG keys: `position_usd_min`, `position_usd_max`, `size_full_score` (`position_usd` kept = $5 base).
+Positions opened before the change keep their $5 size.
