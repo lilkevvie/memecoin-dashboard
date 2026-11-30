@@ -30,7 +30,7 @@ FEATS = ["live_vol_ratio", "live_buy_sell_ratio", "chg_m5", "chg_h1", "chg_h6", 
          "pair_age_min", "holders", "top10", "insider", "bundler", "sniper", "rug_ratio", "dev_hold", "smart_degen",
          "renowned", "holder_growth_15m", "liq_change_15m", "fresh_wallet", "bot_degen", "entrapment",
          "creator_created", "sm_buyers", "kol_buyers", "has_socials", "score", "hour_utc",
-         "tw_buyers", "tw_score_sum", "tw_shared_funder", "avg_trade_usd"]
+         "tw_buyers", "tw_score_sum", "tw_shared_funder", "avg_trade_usd", "rise_1m"]
 PLAIN = {"live_vol_ratio": "5-min volume vs 1-hour average", "live_buy_sell_ratio": "5-min buys/sells",
          "chg_m5": "price change 5m (%)", "chg_h1": "price change 1h (%)", "chg_h6": "price change 6h (%)",
          "liq_usd": "liquidity ($)", "mcap_usd": "market cap ($)", "mcap_liq_ratio": "market cap / liquidity",
@@ -40,7 +40,7 @@ PLAIN = {"live_vol_ratio": "5-min volume vs 1-hour average", "live_buy_sell_rati
          "liq_change_15m": "liquidity change 15m", "fresh_wallet": "fresh-wallet share", "bot_degen": "bot share",
          "entrapment": "entrapment share", "creator_created": "coins the deployer launched", "sm_buyers": "smart buyers 10m",
          "kol_buyers": "KOL buyers 10m", "has_socials": "has socials", "score": "entry score", "hour_utc": "hour (UTC)",
-         "tw_buyers": "tracked wallets buying (15m)", "tw_score_sum": "tracked-wallet score sum", "tw_shared_funder": "buyers sharing one funder", "avg_trade_usd": "average trade size last hour ($)"}
+         "tw_buyers": "tracked wallets buying (15m)", "tw_score_sum": "tracked-wallet score sum", "tw_shared_funder": "buyers sharing one funder", "avg_trade_usd": "average trade size last hour ($)", "rise_1m": "price rise in the last 1 min"}
 MAX_ACTIVE = 12
 
 def now(): return int(time.time())
@@ -89,7 +89,7 @@ def features(tok, dv, dex, score=None, ts=None):
             "creator_created": g("creator_created_count"), "sm_buyers": num(dv.get("sm_buyers_window")),
             "kol_buyers": num(dv.get("kol_buyers_window")), "has_socials": social, "score": num(score),
             "hour_utc": float(time.gmtime(ts or now()).tm_hour),
-            "tw_buyers": num(dv.get("tw_buyers")), "tw_score_sum": num(dv.get("tw_score_sum")), "tw_shared_funder": num(dv.get("tw_shared_funder")), "avg_trade_usd": num(dex.get("avg_trade_h1"))}
+            "tw_buyers": num(dv.get("tw_buyers")), "tw_score_sum": num(dv.get("tw_score_sum")), "tw_shared_funder": num(dv.get("tw_shared_funder")), "avg_trade_usd": num(dex.get("avg_trade_h1")), "rise_1m": num(dex.get("rise_1m"))}
 
 def record(c, kind, real, address, symbol, creator, opened_ts, closed_ts, pnl_pct, pnl_usd, exit_, feats):
     c.execute("INSERT INTO learn_trades(kind,real,address,symbol,creator,opened_ts,closed_ts,pnl_pct,pnl_usd,win,exit,feats) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",

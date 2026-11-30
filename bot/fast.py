@@ -472,6 +472,11 @@ class Engine:
             if L.matches(r, feats): return f"LEARNED rule {r['id']}: {r['plain']}"
         return None
 
+    def max_open_eff(self):
+        """Open-position cap that fits the money: equity / smallest entry, never above max_open (12)."""
+        eq, _ = self.equity()
+        return max(1, min(C["max_open"], int(eq // C["position_usd_min"])))
+
     def entries_open(self):
         return now() < M.datetime.fromisoformat(C["paper_entries_until"]).timestamp()
 
@@ -491,6 +496,9 @@ class Engine:
         sig = self.tw(a); dv = {**dv, **{k: v for k, v in sig.items() if k != "tw_wallets"}}
         tok = self.live_tok(e); vc = M.vault_cheap(tok, dv, ts)
         trig, live = self.pretrigger(e)
+        if e.get("dex"):
+            lo = min((x[1] for x in e["hist"] if x[1] and now() - x[0] <= 60), default=None)
+            e["dex"]["rise_1m"] = (e["dex"]["price"] / lo - 1) if (lo and e["dex"].get("price")) else None
         fails = [c for c in vc if not c["pass"]]
         base = {"address": a, "symbol": e["sym"] or tok.get("symbol"), "source": "fast:" + e["src"], "price": num(tok.get("price"))}
         feats = L.features(tok, dv, e.get("dex"), None, ts)
@@ -517,7 +525,7 @@ class Engine:
         cd = self.st["cooldown"].get(a)
         if cd and ts - cd < C["cooldown_hours"] * 3600:
             self.decision({**base, "verdict": "skip", "rules": rules, "reason": f"cooldown: traded within last {C['cooldown_hours']}h"}, e, throttle=True); return
-        if len(self.st["positions"]) >= C["max_open"] or self.st["cash"] - C["min_cash_reserve"] < C["position_usd_min"]:
+        if len(self.st["positions"]) >= self.max_open_eff() or self.st["cash"] - C["min_cash_reserve"] < C["position_usd_min"]:
             self.decision({**base, "verdict": "skip", "rules": rules, "reason": f"safe + live trigger, but no free cash (cash ${self.st['cash']:.2f}, open {len(self.st['positions'])}); tracked as a shadow trade"}, e, throttle=True)
             return
         if e["deep_pending"] or now() - e["deep_ts"] < FAST["deep_retry_s"]: return
@@ -555,7 +563,11 @@ class Engine:
                 self.decision({**base, "verdict": "skip", "rules": rules, "reason": f"MODEL gate: win chance {p:.0%} below learned cut-off {model['threshold']:.0%}"}, e); return
         if a in self.st["positions"] or not self.entries_open(): return
         size = M.entry_size(score, self.st["cash"] - C["min_cash_reserve"])
-        if size < C["position_usd_min"] or len(self.st["positions"]) >= C["max_open"]:
+        rt = M.roundtrip_cost(size, {"address": a, "launchpad": (e["tok"] or {}).get("launchpad")}, self.sol,
+                              (e.get("dex") or {}).get("liq_usd") or num(tok.get("liquidity")) or 0)
+        if rt > C["max_roundtrip_cost"]:
+            self.decision({**base, "verdict": "skip", "rules": rules, "reason": f"COST: estimated round trip {rt:.1%} at ${size:.2f} > {C['max_roundtrip_cost']:.0%} (pool too thin)"}, e); return
+        if size < C["position_usd_min"] or len(self.st["positions"]) >= self.max_open_eff():
             self.decision({**base, "verdict": "skip", "rules": rules, "reason": f"free cash ${self.st['cash']:.2f} below ${C['position_usd_min']:.0f} minimum entry"}, e); return
         m = M.read_info(r["info"]); lp, src = self.live_price(e)
         price = lp or m["price"] or num(tok.get("price")); d = e.get("dex") or {}
@@ -700,6 +712,9 @@ class Engine:
                 else:
                     while s["tiers"] < len(tiers) and price >= e0 * (1 + tiers[s["tiers"]]) and s["left"] > 0:
                         sell(s["orig"] / len(tiers) if s["tiers"] < len(tiers) - 1 else s["left"], price, f"tier{s['tiers'] + 1}"); s["tiers"] += 1
+                    if s["left"] > 0 and s["tiers"] == 0 and C.get("dead_money_min") and t - s["opened"] >= C["dead_money_min"] * 60 \
+                            and price / e0 - 1 < C["dead_money_gain"]:
+                        sell(s["left"], price, "dead_money_exit")
                     if s["left"] > 0 and t - s["opened"] >= C["max_hold_hours"] * 3600: sell(s["left"], price, "time_exit")
             if s["left"] <= s["orig"] * 1e-9: self.close_shadow(a, None, None)
 
@@ -845,7 +860,7 @@ class Engine:
         for d in decs: d["filters"] = [{k: f.get(k) for k in ("group", "name", "value", "rule", "status", "pass")} for f in d.get("filters", []) if not f.get("pass")][:5]
         Lr = self.learn
         return {"t": now(), "seq": self.pub_seq, "start_bankroll": start,
-                "rules": {"size_min": C["position_usd_min"], "size_max": C["position_usd_max"], "max_open": C["max_open"],
+                "rules": {"size_min": C["position_usd_min"], "size_max": C["position_usd_max"], "max_open": self.max_open_eff(), "max_open_cfg": C["max_open"], "dead_money_min": C["dead_money_min"], "min_liquidity": C["min_liquidity"],
                           "stop_loss": C["stop_loss"], "tiers": C["cashout_tiers"], "cooldown_hours": C["cooldown_hours"]}, "initial_bankroll": st.get("initial_bankroll", start),
                 "deposits": [{k: x.get(k) for k in ("amount_usd", "label", "applied_at")} for x in st.get("deposits", [])], "account": {"cash": st["cash"], "equity": eq, "open_value": pv if pos else None,
                 "fees_paid": st.get("fees_paid_total"), "pnl_total": eq - start, "multiple": eq / start,

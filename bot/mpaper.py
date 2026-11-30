@@ -49,7 +49,8 @@ CFG = {
     # VAULT (strict gate; unknown/missing = reject)
     "vault_max_top10": 0.25, "vault_max_dev": 0.05, "vault_max_bundler": 0.05, "vault_min_lp_locked": 0.90,
     "max_insider": 0.10, "max_sniper": 0.05, "max_rug_ratio": 0.30, "max_tax": 0.05,
-    "min_liquidity": 15000, "min_mcap": 30000, "max_mcap": 5_000_000, "min_holders": 300, "min_age_min": 30,
+    "min_liquidity": 30000, "min_mcap": 30000, "max_mcap": 5_000_000, "min_holders": 300, "min_age_min": 30,
+    # ^ Nov 30 decline fix: min_liquidity $15k -> $30k (backtest: better net P&L after costs in both time halves)
     "copycat_lookback_days": 7, "copycat_mcap_mult": 2.0,
     # HOUND (entry trigger)
     "hound_vol_ratio": 3.0,       # 5m volume >= 3x the average 5m volume of the last hour
@@ -69,6 +70,13 @@ CFG = {
     "max_deep_checks_per_cycle": 4,  # security+info calls (2 each)
     # CASHOUT
     "stop_loss": -0.25, "cashout_tiers": [0.25, 0.60, 1.20], "trail_drawdown": 0.20, "max_hold_hours": 6,
+    # Nov 30 decline fix: dead money. If no take-profit tier hit and not at least +10% after 60 min -> exit (frees cash).
+    # Backtest (tools/backtest_rules.py): better net P&L than the 6 h hold in both time halves, on bot entries and on replayed triggers.
+    "dead_money_min": 60, "dead_money_gain": 0.10,
+    # Estimated round-trip cost (fees + priority + slippage at our size vs pool liquidity) must stay under this.
+    # The fee model alone is ~7.5-8% round trip at $8-$15 (GMGN 1% + pump 1% + 1% base slippage each way + priority fee),
+    # so a 4% cap would block every trade; this only blocks thin-pool entries where price impact adds a lot on top.
+    "max_roundtrip_cost": 0.10,
     # ALARM
     "alarm_liq_drop": 0.02, "alarm_fast_drop": 0.10, "alarm_unreadable_reads": 2, "alarm_unreadable_haircut": 0.05,
     "alarm_tw_sellers": 2,        # ALARM: >= 2 tracked wallets closed out of a coin we hold within tw_window_min
@@ -183,6 +191,11 @@ def costs(notional, tok, sol_usd, liquidity, stop=False):
     impact = CFG["slip_impact_mult"] * notional / liquidity if liquidity > 0 else 0.05
     slip_rate = min(CFG["slip_base"] + (CFG["slip_stop_extra"] if stop else 0) + impact, 0.5)
     return gm, pf, pr, slip_rate
+
+def roundtrip_cost(notional, tok, sol_usd, liquidity):
+    """Estimated buy+sell cost as a share of notional (same model as the simulated fills)."""
+    gm, pf, pr, slip = costs(notional, tok, sol_usd, liquidity)
+    return 2 * ((gm + pf + pr) / notional + slip) if notional > 0 else 1.0
 
 # ---------------------------------- DB ------------------------------------
 SNAP_COLS = ["price", "liquidity", "market_cap", "holder_count", "volume", "swaps", "buys", "sells",
@@ -608,6 +621,10 @@ def manage_position(st, api, addr, sol_usd, ts, source="cycle"):
             pos["tiers_done"] += 1
             notes.append(f"CASHOUT tier {pos['tiers_done']} (+{t:.0%}) sold 1/{len(tiers)}")
         if notes: reason = "; ".join(notes) + "; stop now break-even then trailing"
+        if (pos["tokens_left"] > 0 and pos["tiers_done"] == 0 and C.get("dead_money_min")
+                and ts - pos["opened_ts"] >= C["dead_money_min"] * 60 and price / e - 1 < C["dead_money_gain"]):
+            sell(st, pos, pos["tokens_left"], price, f"dead_money_exit({price / e - 1:+.1%})", sol_usd, liq, ts)
+            reason = (reason + "; " if reason else "") + f"DEAD-MONEY exit: under +{C['dead_money_gain']:.0%} after {C['dead_money_min']} min"
         if pos["tokens_left"] > 0 and ts - pos["opened_ts"] >= C["max_hold_hours"] * 3600:
             sell(st, pos, pos["tokens_left"], price, f"time_exit({price / e - 1:+.1%})", sol_usd, liq, ts)
             reason = (reason + "; " if reason else "") + f"TIME exit after {C['max_hold_hours']}h"

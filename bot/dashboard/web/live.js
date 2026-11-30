@@ -43,7 +43,7 @@
     const r = (LIVE && LIVE.rules) || {}, b = (D && D.bot) || {};
     const lo = r.size_min ?? b.position_usd_min, hi = r.size_max ?? b.position_usd_max, mo = r.max_open ?? b.max_open;
     const tiers = r.tiers || b.tiers || [0.25, 0.6, 1.2], sl = r.stop_loss ?? b.stop_loss ?? -0.25;
-    return `${isNum(lo) ? usd(lo, 0) : '$8'}–${isNum(hi) ? usd(hi, 0) : '$15'}/trade · up to ${mo ?? 12} open · stop ${Math.round(sl * 100)}% · tiers +${tiers.map(t => Math.round(t * 100)).join('/+')}%`;
+    return `${isNum(lo) ? usd(lo, 0) : '$8'}–${isNum(hi) ? usd(hi, 0) : '$15'}/trade · up to ${mo ?? 12} open (fits cash) · stop ${Math.round(sl * 100)}% · tiers +${tiers.map(t => Math.round(t * 100)).join('/+')}%` + (r.dead_money_min ? ` · exit if not +10% after ${r.dead_money_min}m` : '') + (r.min_liquidity ? ` · pools ≥ $${Math.round(r.min_liquidity / 1000)}k` : '');
   }
   function stat(l, v, s) { return `<div class="stat"><div class="label">${l}</div><div class="v">${v}</div><div class="s">${s || '&nbsp;'}</div></div>`; }
   function renderLive() {
