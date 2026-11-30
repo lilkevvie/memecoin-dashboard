@@ -75,7 +75,7 @@ class FxTwitter:
         d = self._get(handle)
         if d in (None, "busy"): return d
         u = (d or {}).get("user") or {}
-        return {k: u.get(k) for k in ("screen_name", "followers", "following", "tweets", "likes", "joined")} if u else {}
+        return {**{k: u.get(k) for k in ("screen_name", "name", "followers", "following", "tweets", "likes", "joined")}, "bio": (u.get("description") or "")[:300]} if u else {}
     def tweet(self, sid):
         d = self._get(f"status/{sid}")
         if d in (None, "busy"): return d
@@ -83,7 +83,15 @@ class FxTwitter:
         if not t: return {}
         a = t.get("author") or {}
         return {"likes": t.get("likes"), "retweets": t.get("retweets"), "replies": t.get("replies"), "views": t.get("views"),
-                "created_timestamp": t.get("created_timestamp"), "author": {"screen_name": a.get("screen_name"), "followers": a.get("followers"), "joined": a.get("joined")}}
+                "created_timestamp": t.get("created_timestamp"), "text": (t.get("text") or "")[:400], "author": {"screen_name": a.get("screen_name"), "followers": a.get("followers"), "joined": a.get("joined")}}
+
+def gt_info(addr):
+    """GeckoTerminal token info (free, no key): description, X handle, telegram, website. Raises HTTPError (404 = unknown)."""
+    d = (get_json(f"https://api.geckoterminal.com/api/v2/networks/solana/tokens/{addr}/info", timeout=10).get("data") or {}).get("attributes") or {}
+    tw = d.get("twitter_handle"); tg = d.get("telegram_handle"); web = (d.get("websites") or [None])[0]
+    return {"name": d.get("name"), "symbol": d.get("symbol"), "description": (d.get("description") or "")[:400] or None,
+            "twitter": ("https://x.com/" + tw) if tw else None, "telegram": ("https://t.me/" + tg) if tg else None, "website": web,
+            "gt_categories": ",".join(d.get("categories") or []) or None}
 
 def load_signals(local_path):
     """Kevin's X search side channel. Local file (bot/bot2/x_signals.json, e.g. committed to main) wins; else the

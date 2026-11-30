@@ -6,35 +6,61 @@ Output: flat numeric features (so the learner can test them) + a readable catego
 import math, re, time, collections
 
 CATEGORIES = {   # first match by score wins; keyword lists are deliberately plain and editable
-    "ai":        ["ai", "agent", "gpt", "neural", "bot", "llm", "agi", "robot", "cyborg", "openai", "grok", "claude", "deepseek", "sentient", "algo"],
+    "ai":        ["ai", "agent", "agents", "gpt", "neural", "bot", "llm", "agi", "robot", "cyborg", "openai", "grok", "claude", "deepseek", "sentient", "algo",
+                  "zerebro", "aixbt", "virtual", "virtuals", "eliza", "autonomous", "terminal", "machine", "model", "compute", "gpu", "data", "dexdata",
+                  "intelligence", "android", "hologram", "simulation", "quantum", "cyber", "digital", "infinite backrooms", "backrooms", "truth terminal"],
     "animal":    ["dog", "doge", "inu", "shib", "cat", "kitty", "pepe", "frog", "toad", "monkey", "ape", "chimp", "bird", "duck", "penguin", "pengu",
                   "bear", "bull", "fish", "hamster", "rabbit", "bunny", "goat", "horse", "wolf", "fox", "panda", "tiger", "lion", "koala", "otter",
-                  "capybara", "moodeng", "hippo", "pig", "cow", "puppy", "baboon", "seal", "whale", "shark", "snake", "rat", "mouse", "pup", "pnut", "squirrel"],
+                  "capybara", "moodeng", "hippo", "pig", "cow", "puppy", "baboon", "seal", "whale", "shark", "snake", "rat", "mouse", "pup", "pnut", "squirrel",
+                  "raccoon", "pomeranian", "pom", "corgi", "shiba", "husky", "poodle", "chihuahua", "pug", "retriever", "doggo", "pupper", "kitten",
+                  "meow", "paws", "paw", "puppy", "owl", "eagle", "parrot", "crow", "chicken", "hen", "rooster", "lobster", "crab", "octopus", "turtle",
+                  "sloth", "deer", "moose", "bison", "camel", "llama", "alpaca", "donkey", "mule", "zebra", "giraffe", "elephant", "rhino", "gorilla",
+                  "orangutan", "lemur", "beaver", "badger", "hedgehog", "ferret", "skunk", "possum", "opossum", "bat", "spider", "ant", "bee", "worm",
+                  "leek", "dino", "dinosaur", "dragon", "unicorn", "beast", "creature", "pet", "zoo", "farm", "chill guy", "hehaw", "heehaw", "jotchua", "nailong"],
     "political": ["trump", "maga", "biden", "kamala", "elon", "doge dept", "president", "vote", "election", "congress", "putin", "musk", "vance",
-                  "america", "usa", "patriot", "liberty", "freedom", "senate", "tariff", "melania", "barron", "potus"],
+                  "america", "usa", "patriot", "liberty", "freedom", "senate", "tariff", "melania", "barron", "potus", "white house", "government",
+                  "politic", "republican", "democrat", "rfk", "obama", "xi", "china", "russia", "ukraine", "israel", "iran", "mamdani", "newsom", "desantis"],
     "celebrity": ["kanye", "ye ", "drake", "taylor", "swift", "kardashian", "mrbeast", "beast", "ronaldo", "messi", "lebron", "snoop", "tate",
-                  "iggy", "logan", "paul", "rapper", "influencer", "streamer", "kai cenat", "speed", "adin", "star"],
+                  "iggy", "logan", "paul", "rapper", "influencer", "streamer", "kai cenat", "speed", "adin", "star", "celebrity", "famous", "youtuber",
+                  "tiktoker", "kick", "twitch", "athlete", "singer", "actor", "billionaire", "ceo of", "founder", "toly", "saylor", "cz", "vitalik", "sbf"],
     "meme_trend":["meme", "viral", "tiktok", "trend", "lol", "based", "chad", "wojak", "sigma", "rizz", "skibidi", "npc", "gm", "wagmi", "ngmi",
-                  "moon", "pump", "send", "degen", "jeet", "cope", "brainrot", "italian", "67", "six seven", "aura", "goon", "cooked"],
+                  "moon", "pump", "send", "degen", "jeet", "cope", "brainrot", "italian", "67", "six seven", "aura", "goon", "cooked", "troll",
+                  "retardio", "retard", "boob", "fart", "poop", "stank", "stink", "butt", "cum", "duh", "lmao", "kek", "fren", "frens", "hodl", "wen",
+                  "corecore", "core", "its over", "over", "doomer", "doom", "doomsday", "bloomer", "coper", "normie", "touch grass", "grass", "fumble",
+                  "rug", "cult", "community", "cto", "takeover", "neet", "autist", "autism", "schizo", "fone", "phone", "jimmy", "jimothy", "bro",
+                  "guy", "dude", "boy", "girl", "baby", "king", "queen", "god", "lord", "wizard", "magic", "wish", "lucky", "luck", "happy", "sad",
+                  "funny", "joke", "clown", "honk", "gigachad", "smoking", "high", "420", "weed", "beer", "pizza", "burger", "coffee", "food", "snack"],
     "culture":   ["christmas", "xmas", "santa", "halloween", "thanksgiving", "turkey", "anime", "manga", "game", "gaming", "movie", "music", "art",
-                  "film", "show", "nft", "song", "festival", "holiday", "stripmas"],
-    "finance":   ["usd", "dollar", "stable", "yield", "dao", "defi", "swap", "fund", "capital", "bank", "coin", "token", "pay", "finance", "btc", "eth", "sol"],
-    "news":      ["breaking", "news", "today", "war", "crash", "fed", "rate", "cpi", "hack", "strike", "lawsuit", "sec ", "etf", "ceo"],
-    "charity":   ["charity", "donate", "fees will go", "foundation", "help", "cause", "rescue", "shelter"],
+                  "film", "show", "nft", "song", "festival", "holiday", "stripmas", "wishmas", "pumpmas", "chadmas", "snow", "snowball", "winter",
+                  "fortnite", "gta", "gta6", "minecraft", "roblox", "pokemon", "nintendo", "playstation", "xbox", "steam", "esports", "sport", "football",
+                  "soccer", "basketball", "nba", "nfl", "ufc", "boxing", "f1", "racing", "book", "comic", "cartoon", "character", "story", "lore", "tv",
+                  "series", "netflix", "disney", "pixar", "marvel", "hero", "villain", "space", "alien", "ufo", "mars", "rocket", "nasa", "planet"],
+    "finance":   ["usd", "dollar", "stable", "yield", "dao", "defi", "swap", "fund", "capital", "bank", "coin", "token", "pay", "finance", "btc", "eth", "sol",
+                  "exchange", "cex", "dex", "solcex", "launchpad", "pad", "basket", "index", "etf", "stake", "staking", "protocol", "wallet", "trading",
+                  "trader", "market", "liquidity", "lend", "loan", "credit", "treasury", "reserve", "gold", "silver", "oil", "stock", "equity", "nio"],
+    "news":      ["breaking", "news", "today", "war", "crash", "fed", "rate", "cpi", "hack", "strike", "lawsuit", "sec ", "etf", "ceo", "arrest",
+                  "scandal", "leak", "exfil", "court", "trial", "ban", "banned", "headline", "announced", "report", "rumor", "outage"],
+    "charity":   ["charity", "donate", "fees will go", "foundation", "help", "cause", "rescue", "shelter", "cancer", "awareness", "keep a breast",
+                  "nonprofit", "non profit", "donation", "fundraise", "fundraiser", "orphan", "children", "veterans"],
+    "character": [],   # fallback: a named mascot/persona ("Jimothy The Raccoon", "Bert", "Kori The Pom") with no other keyword
 }
 CAT_IDX = {c: i + 1 for i, c in enumerate(CATEGORIES)}   # 0 = unknown
 
 def _norm(s): return re.sub(r"[^a-z0-9 ]+", " ", str(s or "").lower())
 def words(s): return [w for w in _norm(s).split() if w]
 
-def categorize(name, symbol, desc):
-    text = f" {_norm(name)} {_norm(symbol)} {_norm(desc)} "
+def categorize(name, symbol, desc, extra=""):
+    """name/symbol hits count double; desc + extra (X bio, linked post, X search posts, handle, GeckoTerminal categories) count once."""
+    text = f" {_norm(name)} {_norm(symbol)} {_norm(desc)} {_norm(extra)} "
     scores = collections.Counter()
     for cat, kws in CATEGORIES.items():
         for k in kws:
             k2 = f" {k.strip()} "
             if k2 in text or (len(k) >= 4 and k.strip() in text): scores[cat] += 2 if (k.strip() in _norm(name) or k.strip() in _norm(symbol)) else 1
-    if not scores: return "unknown", 0
+    if not scores:
+        nm = str(name or "").strip()
+        if re.fullmatch(r"[A-Z][a-z]{2,14}(?: [A-Za-z]{2,14}){0,3}", nm) or re.search(r"\bthe\b", _norm(nm)): return "character", 1
+        return "unknown", 0
     cat, s = scores.most_common(1)[0]
     return cat, s
 
@@ -115,7 +141,9 @@ def social_feats(meta, jup, gtok, xprof, xtweet, xsig, copy):
     tw = meta.get("twitter") or jup.get("twitter") or (("https://x.com/" + gtok["twitter_username"]) if gtok.get("twitter_username") else "")
     tg = meta.get("telegram") or jup.get("telegram") or gtok.get("telegram"); web = meta.get("website") or jup.get("website") or gtok.get("website")
     h, sid, kind = handle_from(tw)
-    cat, cat_s = categorize(name, sym, desc)
+    sig_txt = " ".join(str(p.get("text") or "") for p in ((xsig or {}).get("posts") or [])[:20])
+    extra = " ".join(str(x or "") for x in ((xprof or {}).get("bio"), (xprof or {}).get("name"), (xtweet or {}).get("text"), h, meta.get("gt_categories"), sig_txt))
+    cat, cat_s = categorize(name, sym, desc, extra)
     real_web = bool(web) and not any(b in str(web).lower() for b in REAL_DOMAINS_BAD)
     n_links = sum(bool(x) for x in (tw, tg, web))
     xp = xprof or {}; xt = xtweet or {}

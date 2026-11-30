@@ -24,23 +24,32 @@ SHADOWS_FILE = os.path.join(STATE_DIR, "shadows.json"); SUMMARY = os.path.join(S
 STATUS = os.path.join(STATE_DIR, "status.json"); LIVE_FILE = os.path.join(STATE_DIR, "live.json")
 XQUEUE = os.path.join(STATE_DIR, "x_queue.json"); XSIGNALS_LOCAL = os.path.join(HERE, "x_signals.json")
 SOCIAL_CACHE = os.path.join(STATE_DIR, "social_cache.json")
+# never queued for X search (not memecoins): SOL/stables/majors/bridged assets
+MAJOR_MINTS = {M.SOL_MINT, "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+               "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN", "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"}
+MAJOR_SYMBOLS = {"SOL", "WSOL", "USDC", "USDT", "USDS", "PYUSD", "USDG", "USD1", "EURC", "HYPE", "BTC", "WBTC", "CBBTC", "ETH", "WETH", "JUP", "JTO",
+                 "PYTH", "RAY", "ORCA", "JLP", "MSOL", "JITOSOL", "BSOL", "JUPSOL", "INF", "BNSOL", "XRP", "BNB", "SUI", "LINK", "W", "RENDER", "HNT",
+                 "BONK", "WIF", "TRUMP", "PENGU", "POPCAT", "FARTCOIN", "SPX", "MEW", "MELANIA", "PUMP", "ZEC", "AAVE", "ONDO", "TNSR", "DRIFT", "KMNO"}
 
 CFG = {
     "start_bankroll": 10000.0, "entries_until": None,
     # sizing: small % of the pool so slippage/impact stay realistic; small % of equity so ~60-120 trades fit the cash
     "size_pct_liq": 0.005, "size_pct_equity": 0.015, "size_min": 25.0, "cash_reserve": 200.0, "max_open": 120,
-    "max_entries_per_min": 10, "cooldown_min": 5,
+    "max_entries_per_min": 10, "cooldown_min": 120,   # 120 min: no re-entering the same chop (backtest 2026-11-30)
     # safety (free data; unknown = fail)
     "min_liq": 30000, "max_mcap": 30_000_000, "min_holders": 200, "min_pair_age_min": 20, "max_top_holders_pct": 30.0,
     "max_dev_bal_pct": 5.0, "max_mcap_liq": 30.0, "botflow_max_avg_usd": 12, "botflow_min_txns_h1": 300, "max_liq_drop_5m": -10.0,
-    # entry trigger (momentum, deliberately loose: the learner decides what works)
-    "min_vol_ratio": 0.5, "min_chg_m5": -2.0, "max_chg_m5": 30.0, "max_rise_1m": 0.15, "min_buy_sell": 0.9,
+    # entry trigger. 2026-11-30 backtest (bot/tools/backtest_bot2.py, 589k DexScreener ticks, same cost model): the old loose
+    # trigger (chg5m>=-2%, buys>=0.9x sells) averaged -6.6% per trade after ~7.5% round-trip costs in both halves (time_flat
+    # exits = pure fee losers). Only strong continuation (+8% in 5m with buys >= 1.5x sells) covered costs in both halves.
+    "min_vol_ratio": 0.5, "min_chg_m5": 8.0, "max_chg_m5": 30.0, "max_rise_1m": 0.15, "min_buy_sell": 1.5,
     # exits (scalper)
-    "stop": -0.10, "tp1": 0.12, "tp1_frac": 0.5, "tp2": 0.30, "trail": 0.07, "flat_min": 12, "flat_gain": 0.03, "max_hold_min": 40,
+    # exits: no time_flat (it locked in the fees on 88% of trades); room to run: -20% stop, half off at +20%, trail 7%, 2h max hold
+    "stop": -0.20, "tp1": 0.20, "tp1_frac": 0.5, "tp2": 0.30, "trail": 0.07, "flat_min": None, "flat_gain": 0.03, "max_hold_min": 120,
     "liq_pull": -0.30, "stale_price_s": 300,
     # research + learning
     "jup_lists_every_s": 60, "profiles_every_s": 300, "dex_rps": 1.5, "dex_due_pos_s": 4, "dex_due_shadow_s": 10, "dex_due_cand_s": 15,
-    "max_universe": 900, "max_shadows": 150, "shadow_sample": 0.25, "retrain_every_s": 900, "xqueue_size": 40,
+    "gt_info_per_min": 10, "max_universe": 900, "max_shadows": 150, "shadow_sample": 0.25, "retrain_every_s": 900, "xqueue_size": 40,
     "mqtt_suffix": "/bot2/live", "publish_every_s": 3.0,
 }
 FIELDS_FILL = ["ts", "trade_id", "address", "symbol", "side", "reason", "price", "tokens", "notional_usd", "fees_usd", "slippage_usd", "cash_after"]
@@ -83,7 +92,7 @@ class Bot2:
             except Exception: pass
         self.signals = {}; self.signals_meta = {"source": None, "updated_at": None, "coins": 0, "loaded_at": None, "error": None}
         self.src_ok = collections.Counter(); self.src_err = collections.Counter(); self.src_last_err = {}
-        self.entry_ts = collections.deque(maxlen=5000); self.recent = collections.deque(maxlen=80); self.jup_pause = 0; self.counts = collections.Counter(); self.why_skip = collections.Counter()
+        self.entry_ts = collections.deque(maxlen=5000); self.recent = collections.deque(maxlen=80); self.jup_pause = 0; self.gt_pause = 0; self.gt_calls = []; self.xq_skipped = collections.Counter(); self.counts = collections.Counter(); self.why_skip = collections.Counter()
         self.dex_req = collections.deque(maxlen=400); self.started = now(); self.db = None; self.pub_seq = 0
         self.lock = threading.Lock(); self.last_eq_row = 0; self.recent_trades = collections.deque(maxlen=150)
         try:
@@ -290,6 +299,24 @@ class Bot2:
                     if md: self.meta[a] = {**self.meta.get(a, {}), **{k: v for k, v in md.items() if v}, "_ipfs": 1}; self.src_ok["pumpfun_ipfs_metadata"] += 1
                 except Exception as ex: self.err("pumpfun_ipfs_metadata", ex)
                 done += 1
+            # 1b) GeckoTerminal token info (free, no key): description + X handle for coins we have no storyline for
+            if now() >= self.gt_pause:
+                self.gt_calls = [x for x in self.gt_calls if now() - x < 60]
+                want = sorted(((e.get("safe") is True, e.get("prior") or 0, a) for a, e in self.U.items()
+                               if not self.meta.get(a, {}).get("description") and not e.get("gt_tried") and e.get("dex")), reverse=True)
+                for _, _, a in want[:max(0, min(2, CFG["gt_info_per_min"] - len(self.gt_calls)))]:
+                    self.U[a]["gt_tried"] = True; self.gt_calls.append(now())
+                    try:
+                        md = await asyncio.to_thread(R.gt_info, a)
+                        if md:
+                            m = self.meta.setdefault(a, {})
+                            for k, v in md.items():
+                                if v and not m.get(k): m[k] = v
+                            self.src_ok["geckoterminal_token_info"] += 1
+                    except urllib.error.HTTPError as ex:
+                        if ex.code == 429: self.gt_pause = now() + 120
+                        if ex.code != 404: self.err("geckoterminal_token_info", ex)
+                    except Exception as ex: self.err("geckoterminal_token_info", ex)
             # 2) fxtwitter: coin X account (followers, age) and linked post (likes/views) for the best candidates/positions
             ranked = sorted(((self.st["positions"].get(a) is not None, (e.get("prior") or 0), a) for a, e in self.U.items()
                              if e.get("story") and e["story"].get("twitter") and now() - e["fx_ts"] > 6 * 3600), reverse=True)[:4]
@@ -323,11 +350,22 @@ class Bot2:
             except Exception as ex: log(f"x queue: {ex}")
             await asyncio.sleep(300)
 
+    def is_memecoin(self, a, e):
+        """Memecoin CA only: launchpad mint (pump/bonk/bags suffix, seen on the pump.fun create stream, or Jupiter launchpad),
+        not a major/stable/bridged asset, under the mcap cap, mint+freeze revoked."""
+        if a in MAJOR_MINTS: return False
+        st_ = e.get("story") or {}; d = e.get("dex") or {}; j = e.get("jup") or {}
+        sym = str(st_.get("symbol") or e.get("sym") or "").upper().lstrip("$")
+        if sym in MAJOR_SYMBOLS or e.get("perma_unsafe") or e.get("safe") is False: return False
+        if not d.get("mcap") or d["mcap"] > CFG["max_mcap"]: return False
+        return a.endswith(("pump", "bonk", "BAGS")) or a in self.creates or bool(j.get("launchpad"))
+
     def write_xqueue(self):
-        items = []
+        items = []; self.xq_skipped = collections.Counter()
         for a, e in self.U.items():
             st_ = e.get("story") or {}; d = e.get("dex") or {}
             if not (e.get("sym") or st_.get("symbol")) or (d.get("liq_usd") or 0) < CFG["min_liq"]: continue
+            if not self.is_memecoin(a, e): self.xq_skipped["not_memecoin"] += 1; continue
             held = a in self.st["positions"]
             pr = (2.0 if held else 0) + (e.get("prior") or 0) + (0.5 if e.get("safe") else 0) + min((d.get("vol_m5") or 0) / 50000, 1)
             sg = self.signals.get(a) or {}
@@ -337,14 +375,17 @@ class Bot2:
                 except Exception: pass
             if age_h is not None and age_h < 0.4: pr -= 1.5      # just checked -> let others go first
             sym = st_.get("symbol") or e.get("sym")
+            cashtag = bool(sym and 3 <= len(sym) <= 12 and sym.isascii() and sym.isalnum())
+            if not (st_.get("handle") or cashtag): self.xq_skipped["no_handle_or_cashtag"] += 1; continue
             items.append({"ca": a, "symbol": sym, "name": st_.get("name") or e.get("name"), "twitter": st_.get("twitter"), "handle": st_.get("handle"),
                           "category": st_.get("category"), "priority": round(pr, 3), "held": held, "liquidity_usd": round(d.get("liq_usd") or 0),
-                          "queries": [a] + ([f"${sym}"] if sym and len(sym) >= 3 and sym.isascii() else []),
+                          "queries": [a] + ([f"${sym}"] if cashtag else []) + ([f"from:{st_['handle']}"] if st_.get("handle") else []),
                           "last_signal_at": sg.get("checked_at")})
         items.sort(key=lambda x: -x["priority"])
         q = {"version": 1, "generated_at": iso(), "bot": "bot2", "refresh_hint": "search the top 20 every 30 min (~960 reads/day); held coins first",
              "how_to_answer": "write x_signals.json (format in bot/bot2/README.md) to branch bot2-signals or bot/bot2/x_signals.json on main",
-             "items": items[:CFG["xqueue_size"]]}
+             "filter": "memecoin CAs only (pump/bonk/bags launchpad mints), no majors/stables, mint+freeze revoked, mcap <= $30M, needs a handle or $cashtag",
+             "skipped": dict(self.xq_skipped), "items": items[:CFG["xqueue_size"]]}
         M.atomic_write(XQUEUE, json.dumps(q, indent=1))
 
     # ---------------- features
@@ -550,7 +591,7 @@ class Bot2:
             if g >= C["tp2"]: return [(1, f"take_profit_2({g:+.1%})", False)]
             if px <= pos["peak"] * (1 - C["trail"]): return [(1, f"trail_stop({g:+.1%})", False)]
             if g <= 0: return [(1, f"back_to_entry({g:+.1%})", False)]
-        if pos["tiers_done"] == 0 and age_min >= C["flat_min"] and g < C["flat_gain"]: return [(1, f"time_flat({g:+.1%} after {C['flat_min']}m)", False)]
+        if C["flat_min"] and pos["tiers_done"] == 0 and age_min >= C["flat_min"] and g < C["flat_gain"]: return [(1, f"time_flat({g:+.1%} after {C['flat_min']}m)", False)]
         if age_min >= C["max_hold_min"]: return [(1, f"max_hold({g:+.1%})", False)]
         return []
 
@@ -680,7 +721,7 @@ class Bot2:
         return out
 
     def sources(self):
-        names = ["geckoterminal_trending", "jupiter_lists", "jupiter_search", "dexscreener_prices", "dexscreener_profiles", "pumpfun_ipfs_metadata", "fxtwitter", "x_signals_side_channel"]
+        names = ["geckoterminal_trending", "jupiter_lists", "jupiter_search", "dexscreener_prices", "dexscreener_profiles", "geckoterminal_token_info", "pumpfun_ipfs_metadata", "fxtwitter", "x_signals_side_channel"]
         return {k: {"ok": self.src_ok.get(k, 0), "errors": self.src_err.get(k, 0), "last_error": self.src_last_err.get(k)} for k in names}
 
     def live_payload(self):

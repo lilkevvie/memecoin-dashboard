@@ -9,15 +9,17 @@ no orders, no paid services, no LLM. GMGN data is only what Bot 1's read-only ra
 |---|---|
 | Budget | $10,000 virtual (`state/state.json`), never touches Bot 1's cash |
 | Size per trade | min(0.5% of pool liquidity, 1.5% of equity, free cash − $200) → **~$150** (pools must be ≥ $30k, so price impact stays ≤ ~1% per side) |
-| Throughput | up to 10 entries/min, ≤ 120 open (cash binds first, ~60), 5-min re-entry cooldown per coin |
+| Throughput | up to 10 entries/min, ≤ 120 open (cash binds first, ~60), 120-min re-entry cooldown per coin (no re-buying the same chop). In practice the strict trigger means a handful of entries per hour, not hundreds: the backtest showed the extra trades were fee-only losers |
 | Costs | identical to Bot 1 (`mpaper.costs`): GMGN 1% + pump 1% + priority fee per side, 1% slippage (+2% on stops) + 2 × size / liquidity impact, filled at the observed pool price |
 | Safety (free data, unknown = fail) | Jupiter audit (or GMGN rank-feed audit fields when Jupiter has none): mint + freeze authority revoked, not flagged suspicious, top holders ≤ 30%, dev ≤ 5%; pool ≥ $30k, mcap ≤ $30M, mcap/pool ≤ 30, ≥ 200 holders, pool ≥ 20 min old, no volume-bot flow, liquidity not falling > 10% in 5 min; GMGN honeypot / rug ratio / wash flags when present; deployers blocked after rug-type exits (Bot 1's list too) |
-| Trigger | buys ≥ 0.9 × sells (5m), 5-min volume ≥ 0.5× the hourly pace, price −2% to +30% in 5m and not > 15% in the last minute |
-| Exits | stop −10%, sell half at +12%, rest on a 7% trail / back to entry / +30%; out if not +3% after 12 min; max 40 min; liquidity −30% or −25% tick = alarm exit |
+| Trigger | buys ≥ 1.5 × sells (5m), 5-min volume ≥ 0.5× the hourly pace, price +8% to +30% in 5m and not > 15% in the last minute |
+| Exits | stop −20%, sell half at +20%, rest on a 7% trail / back to entry / +30%; no time-flat exit; max 120 min; liquidity −30% or −25% tick = alarm exit |
+| Why (Nov 30 2026) | `bot/tools/backtest_bot2.py` on 589k DexScreener ticks, same cost model: the old rules averaged −6.6% per trade after costs (time_flat exits = fees only); the new rules were +3.6% (older 60%) and +10.6% (newer 40%), ~4–5 trades/hour, 73 trades — a small sample |
 
 ## Research sources (tested from a GitHub runner, Nov 30 2026)
 | Source | Works | Used for |
 |---|---|---|
+| GeckoTerminal token info (`api.geckoterminal.com/api/v2/networks/solana/tokens/<mint>/info`) | yes | description + X handle + categories for coins with no storyline yet (≤ 10 calls/min) → narrative category |
 | Jupiter tokens v2 lists + search (`lite-api.jup.ag/tokens/v2`) | yes | universe, socials, holders, audit, organic score, 5m/1h flows (≤ 3 calls/min: the free limit is shared with Bot 1) |
 | pump.fun metadata via the IPFS `uri` in the PumpPortal create event | yes (`pump.mypinata.cloud`, fallbacks) | description = storyline, X/Telegram/website |
 | DexScreener token profiles + pair `info.socials` | yes | descriptions, links |
@@ -33,8 +35,9 @@ no orders, no paid services, no LLM. GMGN data is only what Bot 1's read-only ra
 {"version": 1, "generated_at": "2026-11-30T21:00:00+00:00", "bot": "bot2",
  "items": [{"ca": "<mint>", "symbol": "DOG", "name": "Some Dog", "twitter": "https://x.com/somedog", "handle": "somedog",
             "category": "animal", "priority": 3.1, "held": true, "liquidity_usd": 84000,
-            "queries": ["<mint>", "$DOG"], "last_signal_at": null}]}
+            "queries": ["<mint>", "$DOG", "from:somedog"], "last_signal_at": null}]}
 ```
+Only memecoin CAs are queued: pump/bonk/bags launchpad mints (or seen on the pump.fun create stream / Jupiter launchpad), no SOL/stables/majors, mint+freeze revoked, mcap ≤ $30M, and each item needs an X handle or a usable $cashtag (the CA is always the first query). `skipped` counts what was filtered.
 Items are sorted by priority (coins the bot holds first, then the best candidates; coins checked < 25 min ago drop down).
 
 **Signals (written by Kevin's routine):** either push `x_signals.json` to the root of branch **`bot2-signals`**
