@@ -672,6 +672,8 @@ def _build():
                             "model": {k: md.get(k) for k in ("status", "auc_test", "n", "n_test", "why", "top_factors", "test_avg_pnl_all_pct", "test_avg_pnl_kept_pct")}}
     else:
         snap["learning"] = None
+    wj = load_any(S("wallets.json"))
+    snap["wallets"] = wj if isinstance(wj, dict) else None
     if snap["engine"]: snap["bot"]["interval_min"] = 0.05
     mt = [os.path.getmtime(p) for p in (S("status.json"), S("state", "state.json"), S("decisions.jsonl")) if os.path.exists(p)]
     snap["bot_last_write"] = max(mt) if mt else None

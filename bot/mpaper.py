@@ -56,6 +56,11 @@ CFG = {
     "hound_liq_add": 0.10,        # or liquidity +10% vs ~15 min ago (our own snapshots)
     # SHADOW (bonus only)
     "shadow_min_wallets": 3, "shadow_window_min": 10, "shadow_exclude_tags": ["arbitrager"],
+    # TRACKED WALLETS (StalkChain-style, Kevin Nov 30; free GMGN feeds + our own follow tests; see wallets.py)
+    "tw_window_min": 15, "tw_min_cluster": 2, "tw_promote_score": 60, "tw_demote_hit": 0.35, "tw_demote_min_n": 8,
+    "tw_follow_tp": 0.25, "tw_follow_sl": -0.25, "tw_follow_hours": 2, "tw_follow_flat_win": 0.05,
+    "tw_max_trades_7d": 3000, "tw_stats_refresh_h": 24, "tw_stats_every_s": 60,
+    "shadow_bonus_tracked": 0.35,   # SHADOW score when >= tw_min_cluster tracked wallets bought (vs 0.25 for the plain 3-wallet cluster)
     # ECHO (bonus only, capped)
     "echo_max_share": 0.15,
     "min_score": 0.40,
@@ -64,6 +69,7 @@ CFG = {
     "stop_loss": -0.25, "cashout_tiers": [0.25, 0.60, 1.20], "trail_drawdown": 0.20, "max_hold_hours": 6,
     # ALARM
     "alarm_liq_drop": 0.02, "alarm_fast_drop": 0.10, "alarm_unreadable_reads": 2, "alarm_unreadable_haircut": 0.05,
+    "alarm_tw_sellers": 2,        # ALARM: >= 2 tracked wallets closed out of a coin we hold within tw_window_min
     "monitor_interval_s": 20,
     # costs
     "gmgn_fee": 0.01, "pump_fee": 0.01, "priority_sol": 0.001,
@@ -219,6 +225,10 @@ def db():
         max_ret_6h REAL, min_ret_6h REAL, rug_1h INTEGER, rug_24h INTEGER, runner_6h INTEGER,
         labeled_1h_at INTEGER, labeled_24h_at INTEGER, status_1h TEXT, status_24h TEXT);
     """)
+    have_sm = {r[1] for r in c.execute("PRAGMA table_info(sm_trades)")}
+    for col, typ in (("price_usd", "REAL"), ("buy_cost_usd", "REAL"), ("is_close", "INTEGER"), ("symbol", "TEXT"),
+                     ("maker_name", "TEXT"), ("balance", "REAL")):
+        if col not in have_sm: c.execute(f"ALTER TABLE sm_trades ADD COLUMN {col} {typ}")
     have = {r[1] for r in c.execute("PRAGMA table_info(snapshots)")}
     for col in DERIVED_COLS:
         if col not in have: c.execute(f'ALTER TABLE snapshots ADD COLUMN "{col}" REAL')
@@ -452,9 +462,15 @@ def hound(info, dv):
     ], ratio
 
 def shadow(dv):
-    C = CFG; n = max(dv["sm_buyers_window"], 0) + max(dv["kol_buyers_window"], 0)
-    return [chk("smart_money_cluster", {"smart": dv["sm_buyers_window"], "kol": dv["kol_buyers_window"]},
-                f">={C['shadow_min_wallets']} distinct wallets in {C['shadow_window_min']}m", n >= C["shadow_min_wallets"], "SHADOW")], n
+    """SHADOW bonus. n = plain GMGN smart/KOL buyers (10 min); tracked-wallet cluster (wallets.py) is the stronger signal.
+    Returns (checks, strength) where strength >= shadow_min_wallets means 'plain cluster' and the tracked flag rides in dv."""
+    C = CFG; n = max(dv.get("sm_buyers_window") or 0, 0) + max(dv.get("kol_buyers_window") or 0, 0)
+    tw = int(dv.get("tw_buyers") or 0)
+    return [chk("smart_money_cluster", {"smart": dv.get("sm_buyers_window"), "kol": dv.get("kol_buyers_window")},
+                f">={C['shadow_min_wallets']} distinct wallets in {C['shadow_window_min']}m", n >= C["shadow_min_wallets"], "SHADOW"),
+            chk("tracked_wallet_cluster", {"tracked_buyers": tw, "score_sum": dv.get("tw_score_sum"), "shared_funder": dv.get("tw_shared_funder")},
+                f">={C['tw_min_cluster']} tracked wallets (different funders) bought in {C['tw_window_min']}m", tw >= C["tw_min_cluster"], "SHADOW")], \
+           (n, tw)
 
 def echo(tok, dv):
     hg = dv.get("holder_growth_15m")
@@ -465,8 +481,9 @@ def echo(tok, dv):
 
 def score_of(hk, ratio, sh_n, ek):
     C = CFG
+    n, tw = sh_n if isinstance(sh_n, tuple) else (sh_n, 0)
     s_hound = min((ratio or 0) / (2 * C["hound_vol_ratio"]), 1.0) * 0.40 + (0.20 if hk[1]["pass"] else 0.0)
-    s_shadow = 0.25 if sh_n >= C["shadow_min_wallets"] else 0.0
+    s_shadow = C["shadow_bonus_tracked"] if tw >= C["tw_min_cluster"] else (0.25 if n >= C["shadow_min_wallets"] else 0.0)
     s_echo = min(sum(0.075 for c in ek if c["pass"]), C["echo_max_share"])
     return round(s_hound + s_shadow + s_echo, 4), {"hound": round(s_hound, 4), "shadow": s_shadow, "echo": round(s_echo, 4)}
 
@@ -515,7 +532,7 @@ def read_info(info):
     return {"price": num(p.get("price")), "price_1m": num(p.get("price_1m")), "vol_1m": num(p.get("volume_1m")),
             "vol_5m": num(p.get("volume_5m")), "liq": num(info.get("liquidity")) or num(pool.get("liquidity")),
             "k": (br * qr) if (br and qr) else None, "dev_bal": num(dev.get("creator_token_balance")),
-            "dev_status": dev.get("creator_token_status"), "pool": pool.get("pool_address")}
+            "dev_status": dev.get("creator_token_status"), "pool": pool.get("pool_address"), "tw_sellers": info.get("tw_sellers")}
 
 def manage_position(st, api, addr, sol_usd, ts, source="cycle"):
     """CASHOUT + ALARM for one open position. Returns True if the position was closed."""
@@ -563,7 +580,9 @@ def manage_position(st, api, addr, sol_usd, ts, source="cycle"):
               chk("dev_sold_or_moved", {"entry_bal": pos["entry_dev_bal"], "now_bal": m["dev_bal"], "status": m["dev_status"]},
                   "dev balance unchanged", bool(dev_sold or dev_status_change), "ALARM"),
               chk("fast_drop_falling_volume", None if not m["price_1m"] else round(price / m["price_1m"] - 1, 4),
-                  f"> -{C['alarm_fast_drop']:.0%} in ~60s with falling volume", bool(fast_drop), "ALARM")]
+                  f"> -{C['alarm_fast_drop']:.0%} in ~60s with falling volume", bool(fast_drop), "ALARM"),
+              chk("tracked_wallets_selling", m.get("tw_sellers"), f"< {C['alarm_tw_sellers']} tracked wallets closed out in {C['tw_window_min']}m",
+                  bool(m.get("tw_sellers") is not None and m["tw_sellers"] >= C["alarm_tw_sellers"]), "ALARM")]
     for a_ in alarms: a_["pass"] = not a_["pass"]; a_["status"] = "pass" if a_["pass"] else "fail"   # pass = no alarm
     pos["last_price"], pos["last_liq"], pos["last_k"], pos["last_check_ts"] = price, liq, m["k"], ts
     rules = {"ALARM": alarms}
@@ -752,19 +771,31 @@ def enrich(conn, addr, ts, sec, info, dv, ratio, score):
          dv.get("copycat_flag"), score, json.dumps(sec, default=str),
          json.dumps({k: v for k, v in info.items() if k not in ("logo", "banner")}, default=str)))
 
-def store_sm_trades(conn, api):
-    n = 0
+def fetch_sm_trades(conn, api):
+    """GMGN smart-money + KOL trade feeds -> sm_trades. Returns the NEW trades (for the tracked-wallet book)."""
+    new = []
     for kind, path in (("smart", "/v1/user/smartmoney"), ("kol", "/v1/user/kol")):
         try: lst = (api._req("GET", path, {"chain": "sol", "limit": 200}) or {}).get("list", [])
         except RateLimited: raise
         except Exception as e: log(f"{kind} feed failed: {e}"); continue
         for t in lst:
-            tags = (t.get("maker_info") or {}).get("tags") or []
+            mi = t.get("maker_info") or {}; tags = mi.get("tags") or []
             if any(x in CFG["shadow_exclude_tags"] for x in tags): continue
-            cur = conn.execute("INSERT OR IGNORE INTO sm_trades VALUES(?,?,?,?,?,?,?,?)", (t.get("transaction_hash"), kind, t.get("maker"),
-                t.get("base_address"), t.get("side"), int(t.get("timestamp") or 0), num(t.get("amount_usd")), ",".join(tags)))
-            n += cur.rowcount
-    conn.commit(); return n
+            row = {"tx": t.get("transaction_hash"), "kind": kind, "maker": t.get("maker"), "base_address": t.get("base_address"),
+                   "side": t.get("side"), "timestamp": int(t.get("timestamp") or 0), "amount_usd": num(t.get("amount_usd")),
+                   "tags": tags, "price_usd": num(t.get("price_usd")), "buy_cost_usd": num(t.get("buy_cost_usd")),
+                   "is_close": int(num(t.get("is_open_or_close")) == 1 and t.get("side") == "sell"),
+                   "symbol": str((t.get("base_token") or {}).get("symbol") or "")[:24],
+                   "name": str(mi.get("twitter_username") or mi.get("name") or "")[:40], "balance": num(t.get("balance"))}
+            cur = conn.execute("""INSERT OR IGNORE INTO sm_trades(tx,kind,maker,base_address,side,timestamp,amount_usd,tags,price_usd,
+                    buy_cost_usd,is_close,symbol,maker_name,balance) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (row["tx"], kind, row["maker"], row["base_address"], row["side"], row["timestamp"], row["amount_usd"], ",".join(tags),
+                 row["price_usd"], row["buy_cost_usd"], row["is_close"], row["symbol"], row["name"], row["balance"]))
+            if cur.rowcount: new.append(row)
+    conn.commit(); return new
+
+def store_sm_trades(conn, api):
+    return len(fetch_sm_trades(conn, api))
 
 # --------------------------------- cycle ----------------------------------
 def acquire_lock(wait_s=0):

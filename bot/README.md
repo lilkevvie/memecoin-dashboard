@@ -216,3 +216,28 @@ Sizing $8 at score 0.40 rising linearly to $15 at score >= 0.80 (skip if free ca
 free cash; re-buy cooldown 6h -> 2h (losing coins stay blocked 72h by learn.py); GMGN spacing 2.4 s -> 1.5 s,
 deep checks 5 -> 10 per minute, retry a triggered coin after 60 s instead of 180 s. Shadow trades use $8 notional.
 VAULT, stop-loss, take-profit tiers and ALARM exits unchanged.
+
+
+## Tracked wallets (StalkChain-style, Kevin Nov 30) — `wallets.py`
+
+Idea from the video Kevin sent ("Is Using Grok Bot for Memecoins Basically Cheating?", Handsome Finance): watch good traders'
+wallets; several of them buying the same coin is a strong signal, and good wallets selling out of a coin you hold is a warning.
+StalkChain itself is a paid MCP (plans from $29/month, $5 trial credit), so this is rebuilt on free data:
+
+* **Feed**: GMGN smart-money + KOL trades (public demo key, already polled every minute). Stored in `sm_trades` with price,
+  the wallet's own cost basis on closing sells, symbol and maker name (new columns).
+* **Wallet record**: GMGN `/v1/user/wallet_stats` (read-only, someone else's public wallet, weight 3) for ~1 wallet a minute
+  (2 with a personal key), refreshed daily; scored with the gmgn-wallet-score "track record" formula (stop-loss discipline 34%,
+  profit share 28%, ROI 16%, win rate 10%, sample size 12%). Gives the funding wallet too (same funder = same person).
+* **Follow tests**: for every buy by a non-bot wallet, the first price WE could get (after our feed latency) is recorded and the bot
+  checks with our own exits whether it hit +25% before -25% within 2 h. History is back-filled from stored ticks on first start.
+* **Score** (0-100) = GMGN record (×0.45 for token-launcher wallets) blended with the follow-test hit rate (weight grows to 60% by 10 tests).
+  `tracked` >= 60 with evidence · `demoted` under 35% after 8 follow tests · `excluded` sandwich/arbitrage/wash tags or >3,000 trades/7d.
+* **Signals**: `tw_buyers` = tracked wallets (distinct funders) that bought in the last 15 min. >= 2 -> SHADOW score 0.35
+  (vs 0.25 for the plain 3-wallet cluster). A cluster on a VAULT-safe coin without the HOUND trigger opens a research
+  shadow trade (`wallet_cluster`) so the learning loop measures whether the cluster alone would work; it never buys on its own.
+* **ALARM** `tracked_wallets_selling`: >= 2 tracked wallets closed out of a coin we hold within 15 min -> exit (positions + shadows).
+* VAULT, HOUND, stops, tiers unchanged. Learned rules see `tw_buyers`, `tw_score_sum`, `tw_shared_funder` and can only tighten.
+* State: tables `wallets`, `wallet_follows`, `wallet_meta` in collector.db (backed up every 30 min); `wallets.json` for the dashboard
+  ("Tracked wallets" panel) and the live feed.
+* Skipped (needs paid data or heavy RPC): token transfers between a trader's side wallets / OTC tracking, FOMO-app profiles, X posts.

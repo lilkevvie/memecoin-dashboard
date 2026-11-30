@@ -19,6 +19,7 @@ sys.path.insert(0, BOT); sys.path.insert(0, os.path.join(BOT, "dashboard"))
 os.environ.setdefault("BOT_DIR", BOT)
 import mpaper as M
 import learn as L
+import wallets as WB
 
 FAST = {
     "dex_batch": 30, "dex_workers": 3, "dex_rps": 3.0,               # ~180 req/min (limit 300) -> up to ~90 token updates/s
@@ -26,7 +27,7 @@ FAST = {
     "jup_every_s": 2.0, "jup_max_ids": 50,
     "gmgn_spacing_s": 1.5, "rank_fast_every_s": 60, "slow_every_s": 300, "labels_per_slow": 12,
     "deep_checks_per_min": 10, "deep_retry_s": 60, "security_cache_s": 1200,
-    "dev_check_every_s": 60, "max_tracked": 450, "drop_after_s": 3600,
+    "dev_check_every_s": 60, "max_tracked": 650, "drop_after_s": 3600, "dex_due_follow_s": 15,
     "decide_every_s": 2.0, "skip_log_every_s": 600,
     "tick_store_hot_s": 20, "tick_store_cold_s": 60, "publish_every_s": 3.0, "equity_row_every_s": 300,
     "max_open": 12,                      # cash still limits: $8-$15 entries
@@ -38,7 +39,7 @@ FAST = {
 # Optional personal GMGN key (repo secret / env GMGN_API_KEY): own 5-weight/s bucket instead of the shared demo key.
 GMGN_KEY = os.environ.get("GMGN_API_KEY", "").strip()
 if GMGN_KEY:
-    M.DEMO_KEY = GMGN_KEY; FAST["gmgn_spacing_s"] = 0.8; FAST["deep_checks_per_min"] = 15
+    M.DEMO_KEY = GMGN_KEY; FAST["gmgn_spacing_s"] = 0.8; FAST["deep_checks_per_min"] = 15; M.CFG["tw_stats_every_s"] = 30
 KEY_KIND = "personal" if GMGN_KEY else "public demo (shared)"
 SOFT_VAULT = {"liquidity_usd", "holders", "age_minutes", "market_cap_usd", "top10_share"}   # near-miss research only
 M.CFG["max_calls_per_cycle"] = 10 ** 9
@@ -126,7 +127,13 @@ def job_trenches(w):
     return seen
 
 def job_sm(w):
-    return M.store_sm_trades(w.conn, w.api)
+    return M.fetch_sm_trades(w.conn, w.api)      # new smart-money/KOL trades -> tracked-wallet book (wallets.py)
+
+def job_wstats(w, addr):
+    """Read-only public stats of someone else's wallet (gmgn-wallet-score data; no wallet of ours, no trading)."""
+    try: return w.api._req("GET", "/v1/user/wallet_stats", {"chain": "sol", "wallet_address": addr, "period": "7d"})
+    except M.RateLimited: raise
+    except Exception as e: M.log(f"[fast] wallet_stats {addr[:6]}: {e}"); return None
 
 def job_collect(w, seen):
     """Dataset: one snapshot per token per 5 minutes (same tables as the old cycle). No API calls."""
@@ -165,6 +172,15 @@ class Engine:
             CREATE INDEX IF NOT EXISTS ix_ticks ON ticks(address, ts);
             CREATE TABLE IF NOT EXISTS stream_events(ts INTEGER, kind TEXT, mint TEXT, symbol TEXT, mcap_sol REAL, pool TEXT, creator TEXT);
             CREATE INDEX IF NOT EXISTS ix_stream ON stream_events(mint);""")
+        try: M.db().close()                      # make sure sm_trades (+ new columns) exist before the wallet book reads it
+        except Exception as ex: M.log(f"[fast] db init: {ex}")
+        self.tw_sig = {}; self.wb = None
+        try:
+            self.wb = WB.WalletBook(self.adb, C); self.wb.write_json()
+            M.log(f"[fast] wallet book: {len(self.wb.W)} wallets, {sum(w.get('status') == 'tracked' for w in self.wb.W.values())} tracked, "
+                  f"{self.wb.counts.get('seeded_follows', 0)} follow tests back-filled")
+        except Exception as ex:
+            M.log(f"[fast] wallet book disabled: {ex}\n{traceback.format_exc()}"); self.wb = None
         self.tick_buf = []; self.ev_buf = []; self.recent_dec = collections.deque(maxlen=60); self.pub_seq = 0
         self.started = now(); self.last = collections.defaultdict(float); self.ws_last = 0; self.mq = []
         self.counts = collections.Counter(); self.watch = {}; self.dec_seq = 0; self.pub_sent = 0
@@ -212,6 +228,35 @@ class Engine:
             if dmap.get(a) is not None: e["dv"] = dmap[a]
             e["creator"] = tok.get("creator") or e.get("creator")
 
+    # ---------- tracked wallets (wallets.py)
+    def on_sm(self, new):
+        wb = self.wb
+        if wb is None: return
+        for t in new or []: wb.add_trade(t)
+        wb.prune_recent()
+        for tok, sym in wb.follow_tokens().items():
+            e = self.track(tok, sym, "wallet") if tok not in self.T else self.track(tok, sym)
+        toks = {tok for ts, tok, *_ in wb.recent} | set(self.st["positions"]) | set(self.shadows)
+        self.tw_sig = {tok: wb.signal(tok) for tok in toks}
+        clusters = wb.scan_clusters()
+        for tok, sig in clusters.items():
+            e = self.track(tok, None, "wallet_cluster"); e["hot_until"] = now() + 900
+        self.counts["sm_trades"] += len(new or [])
+
+    def wallet_stats_tick(self):
+        wb = self.wb
+        if wb is None or now() - getattr(self, "_wstats_ts", 0) < C["tw_stats_every_s"] or self.gw.pending > 4: return
+        a = wb.next_for_stats()
+        if not a: return
+        self._wstats_ts = now(); fut = self.gw.submit(5, job_wstats, a)
+        def done(f, a=a):
+            try: wb.apply_stats(a, None if f.exception() is not None else f.result())
+            except Exception as ex: M.log(f"[fast] apply wallet stats: {ex}")
+        fut.add_done_callback(done)
+
+    def tw(self, a):
+        return self.tw_sig.get(a) or {"tw_buyers": 0, "tw_score_sum": 0, "tw_shared_funder": 0, "tw_accumulators": 0, "tw_sellers": 0}
+
     async def gmgn_loop(self):
         """GMGN safety feeds. Every minute: rank 1m + 5m (VAULT data for ~200 coins). Every 5 minutes also: SOL price,
         rank 1h, trenches, smart-money trades, dataset snapshot, outcome labels -- as small jobs so deep checks never wait long."""
@@ -219,8 +264,9 @@ class Engine:
         while not STOP:
             t0 = now()
             try:
-                try: await self.gw.submit(4, job_sm)      # smart-money + KOL trades every minute (weight 1 each) -> SHADOW
-                except Exception: pass
+                try: self.on_sm(await self.gw.submit(4, job_sm))   # smart-money + KOL trades every minute (weight 1 each) -> SHADOW
+                except Exception as ex: M.log(f"[fast] smart-money feed: {ex}")
+                self.wallet_stats_tick()
                 r = await self.gw.submit(4, job_rank_fast); self.merge_feed(r["seen"], r["dmap"]); fast_seen = r["seen"]
                 if t0 - last_slow >= FAST["slow_every_s"]:
                     last_slow = t0; seen = dict(fast_seen)
@@ -335,7 +381,7 @@ class Engine:
             due.sort(key=lambda e: (not self.hot(e["a"]), e["dex_due"]))
             batch = due[:FAST["dex_batch"]]
             for e in batch:
-                e["dex_due"] = t0 + (FAST["dex_due_hot_s"] if self.hot(e["a"]) else FAST["dex_due_cold_s"])
+                e["dex_due"] = t0 + (FAST["dex_due_hot_s"] if self.hot(e["a"]) else FAST["dex_due_follow_s"] if e["src"] == "wallet" and not e["feed_ts"] else FAST["dex_due_cold_s"])
             if batch:
                 url = f"https://api.dexscreener.com/tokens/v1/solana/{','.join(e['a'] for e in batch)}?t={time.time_ns()}"
                 try:
@@ -436,6 +482,7 @@ class Engine:
     def evaluate(self, e):
         a = e["a"]; ts = int(now()); RATES["evals"].hit(); self.counts["evals"] += 1
         dv = e.get("dv") or {"holder_growth_15m": None, "liq_change_15m": None, "copycat_flag": None, "sm_buyers_window": 0, "kol_buyers_window": 0}
+        sig = self.tw(a); dv = {**dv, **{k: v for k, v in sig.items() if k != "tw_wallets"}}
         tok = self.live_tok(e); vc = M.vault_cheap(tok, dv, ts)
         trig, live = self.pretrigger(e)
         fails = [c for c in vc if not c["pass"]]
@@ -451,6 +498,8 @@ class Engine:
         blk = self.learned_block(e, feats)
         if blk:
             self.decision({**base, "verdict": "skip", "rules": rules, "reason": blk}, e, throttle=True); return
+        if not trig and dv.get("tw_buyers", 0) >= C["tw_min_cluster"]:
+            self.open_shadow(e, "wallet_cluster", feats)      # research: would buying on the tracked-wallet cluster alone have worked?
         if not trig:
             self.watch[a] = {**M.watch_item(tok, e["src"], vc + live), "ts": now()}
             self.decision({**base, "verdict": "skip", "rules": rules, "reason": M.explain(live, "safe but no live HOUND trigger")}, e, throttle=True)
@@ -540,6 +589,10 @@ class Engine:
                 except Exception as ex: ERR["manage"] += 1; M.log(f"[fast] manage {a}: {ex}\n{traceback.format_exc()}")
             try: self.manage_shadows()
             except Exception as ex: ERR["shadow"] += 1; M.log(f"[fast] shadows: {ex}")
+            if self.wb is not None and t0 - getattr(self, "_follow_ts", 0) >= 5:
+                self._follow_ts = t0
+                try: self.wb.update_follows(lambda tok: self.live_price(self.T[tok], 10, 60)[0] if tok in self.T else None)
+                except Exception as ex: ERR["follows"] += 1; M.log(f"[fast] follows: {ex}")
             await asyncio.sleep(max(0.2, 1.0 - (now() - t0)))
 
     async def manage(self, a):
@@ -565,7 +618,8 @@ class Engine:
                 info = {"price": {"price": price, "price_1m": self.price_ago(e, 60), "volume_1m": gi.get("vol_1m") if t - gi.get("ts", 0) <= 90 else None,
                                   "volume_5m": gi.get("vol_5m")},
                         "liquidity": liq, "pool": pool,
-                        "dev": {"creator_token_balance": gi.get("dev_bal"), "creator_token_status": gi.get("dev_status")}}
+                        "dev": {"creator_token_balance": gi.get("dev_bal"), "creator_token_status": gi.get("dev_status")},
+                        "tw_sellers": self.tw(a).get("tw_sellers") if self.wb is not None else None}
         if info is None:      # brief gap: wait; then count at most one failed read per 45 s (2 in a row -> ALARM close)
             if t - self.started < 60 or t - pos.get("last_check_ts", 0) < 45 or t - pos.get("_last_fail_ts", 0) < 45: return
             pos["_last_fail_ts"] = t
@@ -632,6 +686,8 @@ class Engine:
             k = d.get("k") if d.get("pair") == s.get("pair") and t - d.get("ts", 0) < 30 else None
             if k and s.get("k0") and 1 - math.sqrt(k / s["k0"]) >= C["alarm_liq_drop"]:
                 sell(s["left"], price, "alarm_liquidity_pulled", True)
+            elif self.wb is not None and self.tw(a).get("tw_sellers", 0) >= C["alarm_tw_sellers"]:
+                sell(s["left"], price, "alarm_tracked_wallets_selling", True)
             else:
                 e0 = s["entry"]; stop = e0 * (1 + C["stop_loss"]) if s["tiers"] == 0 else max(e0, s["peak"] * (1 - C["trail_drawdown"]))
                 if price <= stop: sell(s["left"], price, "hard_stop" if s["tiers"] == 0 else "trail_stop", True)
@@ -675,6 +731,8 @@ class Engine:
                 "ws_events_per_min": round(RATES["ws_events"].per_min()), "ws_last_event_age_s": None if not self.ws_last else round(now() - self.ws_last),
                 "deep_checks_per_min": round(RATES["deep"].per_min()), "gmgn_queue": self.gw.pending, "gmgn_key": KEY_KIND,
                 "shadows_open": len(self.shadows), "counts": dict(self.counts), "errors": dict(ERR),
+                "wallets_tracked": sum(1 for w in self.wb.W.values() if w.get("status") == "tracked") if self.wb is not None else None,
+                "wallets_seen": len(self.wb.W) if self.wb is not None else None, "follow_tests_open": len(self.wb.follows) if self.wb is not None else None,
                 "mqtt_connected": [b for b, c in self.mq if c.is_connected()], "decide_every_s": FAST["decide_every_s"],
                 "publish_every_s": FAST["publish_every_s"]}
 
@@ -727,6 +785,8 @@ class Engine:
                     self.adb.commit()
                     M.atomic_write(SHADOWS_FILE, json.dumps({"open": self.shadows, "closed_at": {a: v for a, v in self.shadow_closed_at.items() if t - v < 86400}}, default=str))
                 if t - last_eq >= FAST["equity_row_every_s"]: last_eq = t; self.equity_row("fast")
+                if self.wb is not None and t - getattr(self, "_wb_saved", 0) >= 60:
+                    self._wb_saved = t; self.wb.save_db(); self.wb_summary = self.wb.write_json()
             except Exception as ex:
                 ERR["persist"] += 1; M.log(f"[fast] persist: {ex}")
             await asyncio.sleep(5)
@@ -785,11 +845,20 @@ class Engine:
                 "fees_paid": st.get("fees_paid_total"), "pnl_total": eq - start, "multiple": eq / start,
                 "progress": max(0.0, min(1.0, (eq - start) / (1000 - start)))},
                 "positions": pos, "decisions": decs, "watchlist": self.watch_compact() if self.pub_seq % 3 == 1 else [], "engine": self.engine_stats(),
+                "wallets": self.wallets_compact() if self.pub_seq % 3 == 2 else None,
                 "shadow": {"open": len(self.shadows), "closed": sum(v for k, v in self.counts.items() if k.startswith("shadow_closed")),
                            "wins": self.counts.get("shadow_wins", 0)},
                 "learning": {"stats": Lr.get("stats"), "rules": [{k: r.get(k) for k in ("id", "plain", "status", "source")} for r in Lr.get("rules", [])][-15:],
                              "postmortems": (Lr.get("postmortems") or [])[:5],
                              "model": {k: (Lr.get("model") or {}).get(k) for k in ("status", "auc_test", "n", "why", "top_factors")}}}
+
+    def wallets_compact(self):
+        s = getattr(self, "wb_summary", None)
+        if not s: return None
+        return {**{k: s.get(k) for k in ("updated_at", "counts", "wallets_seen", "follow_tests", "stats_checked", "rules", "changes")},
+                "clusters": (s.get("clusters") or [])[:6],
+                "wallets": [{k: w.get(k) for k in ("addr", "kind", "name", "status", "score", "why", "follow_n", "follow_wins", "hit_rate",
+                             "own_closes", "own_close_wins", "g_winrate", "g_pnl_7d", "recent", "last_seen")} for w in (s.get("wallets") or [])[:15]]}
 
     def watch_compact(self):
         t = now(); items = [w for w in self.watch.values() if t - w["ts"] < 600]
@@ -829,6 +898,9 @@ class Engine:
             for t in self.tasks:
                 if t.done() and t.exception(): M.log(f"[fast] task crashed: {t.exception()!r}"); raise t.exception()
         self.save_state(); self.write_status(); self.write_watchlist()
+        if self.wb is not None:
+            try: self.wb.save_db(); self.wb.write_json()
+            except Exception as ex: M.log(f"[fast] wallet book save: {ex}")
         if self.tick_buf: self.adb.executemany("INSERT INTO ticks VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", self.tick_buf)
         if self.ev_buf: self.adb.executemany("INSERT INTO stream_events VALUES(?,?,?,?,?,?,?)", self.ev_buf)
         self.adb.commit()

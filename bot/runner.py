@@ -47,7 +47,7 @@ def snapshot():
         for f in ("state.json", "equity.csv", "fills.csv", "trades.csv", "shadows.json"):
             p = os.path.join(BOT, "state", f)
             if os.path.exists(p): shutil.copy2(p, os.path.join(st, "state", f))
-        for f in ("status.json", "watchlist.json", "learned.json", "live.json"):
+        for f in ("status.json", "watchlist.json", "learned.json", "live.json", "wallets.json"):
             p = os.path.join(BOT, f)
             if os.path.exists(p): shutil.copy2(p, os.path.join(st, f))
     finally: fh.close()

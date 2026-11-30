@@ -29,6 +29,7 @@
     if (add.length) D.decisions = add.concat(D.decisions || []).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 600);
     if (D.stats) D.stats.open_positions = D.positions.length;
     D.engine = LIVE.engine; D.learning_live = LIVE.learning; D.shadow = LIVE.shadow;
+    if (LIVE.wallets) D.wallets_live = LIVE.wallets;
     D.bot_last_write = LIVE.t;
     if (Array.isArray(D.equity_curve) && isNum(LIVE.account.equity)) {
       const c = D.equity_curve, last = c[c.length - 1];
@@ -80,8 +81,40 @@
       $('#lrnPm').innerHTML = pm.length ? pm.map(p => `<div class="rule"><span class="rst ${p.pnl_usd > 0 ? 'active' : 'blocked'}">${p.pnl_usd > 0 ? 'win' : 'loss'}</span><div><b>#${esc(p.trade_id)} ${esc(p.symbol)}</b> ${susd(p.pnl_usd)} · ${esc(p.lesson)}<div class="muted small">${ago(p.ts)}</div></div></div>`).join('') : '<div class="muted small">Written after the next closed trade.</div>';
       $('#lrnModel').textContent = m.status ? `${m.status === 'active' ? 'In use as an entry filter' : m.status === 'shadow' ? 'Trained, not in use' : 'Waiting'}: ${m.why || ''}${m.auc_test != null ? ` (test AUC ${m.auc_test}, ${m.n} trades)` : ''}` : 'Not trained yet.';
     }
+    renderWallets();
     const ln = $('#liveNote');
     if (ln) ln.textContent = connectedTo ? `Realtime feed: ${connectedTo.replace('wss://', '').split('/')[0]} · ${msgs} updates received` : 'Realtime feed connecting… (falls back to the 10-minute snapshot)';
+  }
+
+  function renderWallets() {
+    const W = (D && (D.wallets_live || D.wallets)) || null;
+    show('#walletsCard', !!W);
+    if (!W) return;
+    const c = W.counts || {}, ft = W.follow_tests || {}, r = W.rules || {};
+    $('#twCount').textContent = `${c.tracked || 0} tracked of ${W.wallets_seen || 0} seen`;
+    $('#twNote').textContent = `StalkChain-style, on free data: every buy and sell by GMGN smart-money and KOL wallets is recorded. For each buy the bot checks whether copying it at the first price we could get would have hit +${Math.round((r.follow_test || '').match(/\+(\d+)/)?.[1] || 25)}% before -25% within 2h (a "follow test"), and also scores the wallet's own 7-day record from GMGN. Score >= ${r.promote_score ?? 60} = tracked; under 35% follow tests working = demoted; bot/sandwich wallets are excluded. When ${r.min_cluster ?? 2}+ tracked wallets (different funders) buy the same coin within ${r.window_min ?? 15} min, it adds to the entry score (never skips the safety checks). If ${r.alarm_sellers ?? 2}+ tracked wallets sell out of a coin we hold, the bot exits.`;
+    $('#twStats').innerHTML = [
+      stat('Tracked', (c.tracked || 0).toLocaleString(), `${c.watching || 0} watching · ${c.demoted || 0} demoted · ${c.excluded || 0} bots excluded`),
+      stat('Follow tests', (ft.done || 0).toLocaleString(), ft.done ? `${Math.round((ft.worked || 0) / ft.done * 100)}% worked · ${ft.open || 0} running` : `${ft.open || 0} running`),
+      stat('GMGN records checked', (W.stats_checked || 0).toLocaleString(), '~1 wallet per minute, refreshed daily'),
+      stat('Clusters seen', ((W.clusters || []).length).toLocaleString(), 'last 30'),
+    ].join('');
+    const short = a => a ? a.slice(0, 4) + '…' + a.slice(-4) : '';
+    const rows = (W.wallets || []).map(w => {
+      const hit = w.follow_n ? `${Math.round(w.follow_wins / w.follow_n * 100)}% <span class="muted">(${w.follow_wins}/${w.follow_n})</span>` : '<span class="muted">–</span>';
+      const own = w.own_closes ? `${Math.round(w.own_close_wins / w.own_closes * 100)}% <span class="muted">(${w.own_closes})</span>` : '<span class="muted">–</span>';
+      const g = isNum(w.g_winrate) ? `${Math.round(w.g_winrate * 100)}% · ${usd(w.g_pnl_7d, 0)}` : '<span class="muted">pending</span>';
+      const rec = (w.recent || []).map(x => esc(x.sym || short(x.token))).filter(Boolean).slice(0, 3).join(', ');
+      return `<tr><td><a href="https://solscan.io/account/${esc(w.addr)}" target="_blank" rel="noopener">${esc(short(w.addr))}</a>${w.name ? ` <span class="muted">${esc(w.name)}</span>` : ''}${w.kind === 'kol' ? ' <span class="muted">KOL</span>' : ''}</td>
+        <td><span class="rst ${w.status === 'tracked' ? 'active' : w.status === 'demoted' ? 'blocked' : 'probation'}">${esc(w.status)}</span></td>
+        <td class="r"><b>${Math.round(w.score)}</b></td><td class="r">${hit}</td><td class="r">${own}</td><td class="r">${g}</td>
+        <td>${rec || '<span class="muted">–</span>'}</td><td class="r">${w.last_seen ? ago(w.last_seen) : '–'}</td></tr>`;
+    }).join('');
+    $('#twTable').innerHTML = `<tr><th>Wallet</th><th>Status</th><th class="r">Score</th><th class="r">Hit rate (follow tests)</th><th class="r">Own wins (closes)</th><th class="r">GMGN 7d win · P&amp;L</th><th>Recent buys</th><th class="r">Last trade</th></tr>` + (rows || '<tr><td colspan="8" class="muted">Collecting wallets…</td></tr>');
+    const cl = W.clusters || [];
+    $('#twClusters').innerHTML = cl.length ? cl.map(x => `<div class="rule"><span class="rst active">${x.n} wallets</span><div><b>${esc(x.sym || short(x.token))}</b> · score sum ${Math.round(x.score_sum)} · ${(x.wallets || []).map(esc).join(', ')}<div class="muted small">${ago(x.ts)}</div></div></div>`).join('') : '<div class="muted small">None yet. Appears when 2+ tracked wallets buy the same coin within 15 minutes.</div>';
+    const ch = W.changes || [];
+    $('#twChanges').innerHTML = ch.length ? ch.map(x => `<div class="rule"><span class="rst ${x.to === 'tracked' ? 'active' : x.to === 'demoted' || x.to === 'excluded' ? 'blocked' : 'retired'}">${esc(x.to)}</span><div><b>${esc(short(x.addr))}</b> ${esc(x.from)} → ${esc(x.to)}: ${esc(x.why)}<div class="muted small">${ago(x.ts)}</div></div></div>`).join('') : '<div class="muted small">No changes yet.</div>';
   }
 
   function onMsg(topic, payload) {

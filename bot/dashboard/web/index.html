@@ -34,6 +34,7 @@
   <a href="#watchlist">Watchlist</a>
   <a href="#rugs">Rugs</a>
   <a href="#trades">Trades</a>
+  <a href="#walletsCard">Wallets</a>
   <a href="#learning">Learning</a>
   <a href="#data">Data</a>
 </nav>
@@ -119,6 +120,18 @@
       <div class="table-wrap"><table class="tbl" id="trTable"></table></div>
     </section>
 
+    <section id="walletsCard" class="card span3 hidden">
+      <h2>Tracked wallets <span class="count" id="twCount"></span></h2>
+      <div class="muted small" id="twNote" style="margin:-4px 0 12px"></div>
+      <div class="statgrid" id="twStats"></div>
+      <div class="label" style="margin:14px 0 8px">Wallets (best first)</div>
+      <div class="table-wrap"><table class="tbl" id="twTable"></table></div>
+      <div class="label" style="margin:14px 0 8px">Clusters: several tracked wallets buying the same coin</div>
+      <div class="feed" id="twClusters"></div>
+      <div class="label" style="margin:14px 0 8px">Promoted / demoted</div>
+      <div class="feed" id="twChanges"></div>
+    </section>
+
     <section id="learning" class="card span3 hidden">
       <h2>What the bot has learned <span class="count" id="lrnCount"></span></h2>
       <div class="muted small" id="lrnNote" style="margin:-4px 0 12px"></div>
@@ -151,8 +164,8 @@
   </footer>
 </main>
 <div id="sheet" class="sheet hidden"><div class="sheet-card" id="sheetCard"></div></div>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 <script src="vendor/mqtt.min.js?v=5.10.1" defer></script>
-<script src="live.js?v=5" defer></script>
+<script src="live.js?v=6" defer></script>
 </body>
 </html>
