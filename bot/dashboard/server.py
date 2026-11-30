@@ -527,6 +527,15 @@ def _build():
 
     curve = [[to_ts(r.get("ts")), num(r.get("equity"))] for r in eq_rows]
     curve = [c for c in curve if c[0] and c[1] is not None]
+    # virtual-cash deposits: earlier curve points get the later deposits added so the line stays comparable with the
+    # current benchmark (a deposit is money put in, not profit)
+    deps = [d for d in (state.get("deposits") or []) if isinstance(d, dict)]
+    for d in deps:
+        dts, amt = to_ts(d.get("applied_at")), num(d.get("amount_usd")) or 0
+        if dts and amt: curve = [[t, v + amt] if t < dts - 1 else [t, v] for t, v in curve]
+    snap["initial_bankroll"] = num(state.get("initial_bankroll")) or start
+    snap["deposits"] = [{"amount_usd": num(d.get("amount_usd")), "label": d.get("label"), "applied_at": to_ts(d.get("applied_at")),
+                         "note": d.get("note")} for d in deps]
     last_eq = eq_rows[-1] if eq_rows else {}
     equity = num(status.get("equity")) if status else None
     if last_eq and (to_ts(last_eq.get("ts")) or 0) >= (to_ts(status.get("updated_at")) or 0):

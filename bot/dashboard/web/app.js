@@ -93,7 +93,10 @@ function render() {
     $('#equityDelta').innerHTML = `<span class="${cls(d)}">${susd(d)} (${pct(D.start_bankroll ? d / D.start_bankroll * 100 : null)})</span> <span class="muted">since start</span>`;
     $('#startAmt').textContent = (+D.start_bankroll).toLocaleString();
     $('#targetAmt').textContent = (+D.target).toLocaleString();
-    $('#multiple').textContent = isNum(a.multiple) ? a.multiple.toFixed(2) + 'x of ' + (D.target / D.start_bankroll).toFixed(0) + 'x needed' : '';
+    const deps = (D.deposits || []).filter(x => isNum(x.amount_usd));
+    const depTxt = deps.length ? `Started ${usd(D.initial_bankroll, 0)}, ` + deps.map(x => `+${usd(x.amount_usd, 0)} added ${x.label || tfmt(x.applied_at)}`).join(', ') + ' · ' : '';
+    $('#multiple').textContent = depTxt + (isNum(a.multiple) ? a.multiple.toFixed(2) + 'x of ' + (D.target / D.start_bankroll).toFixed(0) + 'x needed' : '');
+    const t0 = $('#tick0'); if (t0) t0.textContent = usd(D.start_bankroll, 0);
     // log-scale progress feels honest for a 50x goal: each doubling is visible
     const lp = v => Math.max(0, Math.min(1, Math.log(Math.max(v, D.start_bankroll) / D.start_bankroll) / Math.log(D.target / D.start_bankroll)));
     $('#goalBar').style.width = (lp(a.equity) * 100).toFixed(2) + '%';

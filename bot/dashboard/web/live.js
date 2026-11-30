@@ -13,6 +13,15 @@
     if (!fresh()) return;
     if (!D) D = {start_bankroll: 20, target: 1000, winrate_target: 0.8, account: {}, stats: {}, decisions: [], watchlist: [], positions: [], trades: [], equity_curve: [], bot: {}};
     D.account = Object.assign({}, D.account || {}, LIVE.account);
+    if (isNum(LIVE.start_bankroll)) {
+      if (D.start_bankroll !== LIVE.start_bankroll && Array.isArray(D.equity_curve) && (LIVE.deposits || []).length) {
+        // a deposit arrived after this snapshot was built: lift older points by the new money so the chart stays comparable
+        const diff = LIVE.start_bankroll - (D.start_bankroll || LIVE.start_bankroll), last = LIVE.deposits[LIVE.deposits.length - 1];
+        if (diff > 0 && last && last.applied_at) { const dts = Date.parse(last.applied_at) / 1000; D.equity_curve = D.equity_curve.map(([t, v]) => t < dts ? [t, v + diff] : [t, v]); }
+      }
+      D.start_bankroll = LIVE.start_bankroll; D.initial_bankroll = LIVE.initial_bankroll;
+      D.deposits = (LIVE.deposits || []).map(x => ({amount_usd: x.amount_usd, label: x.label, applied_at: Date.parse(x.applied_at) / 1000}));
+    }
     D.positions = LIVE.positions || [];
     if (LIVE.watchlist && LIVE.watchlist.length) { D.watchlist = LIVE.watchlist; D.watchlist_updated = LIVE.t; }
     const have = new Set((D.decisions || []).map(key));

@@ -1,0 +1,7 @@
+{
+  "_doc": "Approved VIRTUAL-cash top-ups for the paper bot. Each entry is applied exactly once (by id) by the engine; it raises cash AND the P&L benchmark, so it is never counted as profit. Paper only: no real money moves.",
+  "deposits": [
+    {"id": "dep-2026-11-29-plus30", "amount_usd": 30.0, "label": "Nov 29",
+     "note": "+$30 added Nov 29 (bankroll $20 -> $50)", "approved": "Kevin, Nov 29 2026 ~11:45 PM CT"}
+  ]
+}

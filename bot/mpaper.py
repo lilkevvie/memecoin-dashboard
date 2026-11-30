@@ -28,6 +28,8 @@ STATUS = os.path.join(ROOT, "status.json")
 DB = os.path.join(DATA_DIR, "collector.db")
 LOG = os.path.join(LOG_DIR, "bot.log")
 LOCK = os.path.join(STATE_DIR, ".cycle.lock")
+DEPOSITS_FILE = os.path.join(ROOT, "deposits.json")      # tracked in git: approved virtual-cash top-ups, each applied once (by id)
+DEPOSITS_CSV = os.path.join(STATE_DIR, "deposits.csv")
 
 API = "https://openapi.gmgn.ai"
 DEMO_KEY = "gmgn_solbscbaseethmonadtron"   # GMGN's PUBLIC read-only demo key (from gmgn-skills README)
@@ -604,6 +606,45 @@ def manage_positions(st, api, sol_usd, ts):
     for addr in list(st["positions"].keys()):
         manage_position(st, api, addr, sol_usd, ts, "cycle")
 
+def contributed(st):
+    """Total virtual money put in: initial bankroll + deposits. This is the benchmark for P&L, not profit."""
+    return float(st.get("start_bankroll") or CFG["start_bankroll"])
+
+def apply_deposits(st):
+    """Apply approved virtual-cash deposits from deposits.json exactly once each (by id). Returns the newly applied ones.
+    Deposits raise cash AND the benchmark (start_bankroll = initial + deposits), so they never show up as profit."""
+    if not os.path.exists(DEPOSITS_FILE): return []
+    try:
+        with open(DEPOSITS_FILE) as fh: items = json.load(fh).get("deposits", [])
+    except Exception as e:
+        log(f"deposits.json unreadable: {e}"); return []
+    st.setdefault("deposits", []); done = {d.get("id") for d in st["deposits"]}; applied = []
+    for d in items:
+        amt = num(d.get("amount_usd"))
+        if not d.get("id") or d["id"] in done or not amt or amt <= 0: continue
+        st.setdefault("initial_bankroll", st.get("start_bankroll") or CFG["start_bankroll"])
+        sol = st.get("sol_usd") or 70.0
+        eq_before = st["cash"] + position_value_net(st, sol)
+        st["cash"] += amt
+        rec = {"id": d["id"], "amount_usd": amt, "applied_at": iso(), "label": d.get("label"), "note": d.get("note"),
+               "approved": d.get("approved"), "equity_before": round(eq_before, 6), "cash_after": round(st["cash"], 6)}
+        st["deposits"].append(rec); applied.append(rec)
+        st["start_bankroll"] = round(st["initial_bankroll"] + sum(x["amount_usd"] for x in st["deposits"]), 6)
+        append_csv(DEPOSITS_CSV, ["id", "applied_at", "amount_usd", "label", "note", "approved", "equity_before", "cash_after"], rec)
+        n = sum(1 for _ in open(TRADES_CSV)) - 1 if os.path.exists(TRADES_CSV) else 0
+        append_csv(EQUITY_CSV, EQUITY_HDR, {"ts": rec["applied_at"], "cash": round(st["cash"], 6),
+            "positions_value_net": round(eq_before - (st["cash"] - amt), 6), "equity": round(eq_before + amt, 6),
+            "open_positions": len(st["positions"]), "closed_trades": n, "api_calls": 0,
+            "note": f"deposit +${amt:.2f} virtual cash (not profit); benchmark now ${st['start_bankroll']:.2f}"})
+        log(f"DEPOSIT applied: +${amt:.2f} virtual cash ({d['id']}); cash ${st['cash']:.2f}; benchmark ${st['start_bankroll']:.2f}")
+    return applied
+
+def bankroll_text(st):
+    deps = st.get("deposits") or []
+    if not deps: return f"${contributed(st):.2f}"
+    return f"${contributed(st):.2f} (started ${st.get('initial_bankroll', CFG['start_bankroll']):.0f}, " + ", ".join(
+        f"+${x['amount_usd']:.0f} added {x.get('label') or x['applied_at'][:10]}" for x in deps) + ")"
+
 def position_value_net(st, sol_usd):
     v = 0.0
     for pos in st["positions"].values():
@@ -775,7 +816,7 @@ def cycle():
     ts = now(); cycle_id = f"{ts}"; CYCLE_ID = cycle_id
     if os.path.exists(DECISIONS) and os.path.getsize(DECISIONS) > CFG["decisions_max_mb"] * 1e6:
         os.replace(DECISIONS, os.path.join(LOG_DIR, f"decisions_{ts}.jsonl"))
-    st = load_state(); api = Gmgn(); conn = db(); note = "ok"; n_new = n_seen = labeled = 0
+    st = load_state(); apply_deposits(st); api = Gmgn(); conn = db(); note = "ok"; n_new = n_seen = labeled = 0
     watch = []
     try:
         try:
@@ -831,7 +872,9 @@ def cycle():
         atomic_write(STATUS, json.dumps({"updated_at": iso(ts), "mode": "PAPER", "cycle": st["cycles"], "note": note,
             "api_calls": api.calls, "tokens_seen": n_seen, "new_tokens": n_new, "outcomes_labeled": labeled,
             "sol_usd": sol_usd, "equity": round(st["cash"] + pv, 4), "cash": round(st["cash"], 4),
-            "open_positions": len(st["positions"]), "closed_trades": closed}, indent=1))
+            "open_positions": len(st["positions"]), "closed_trades": closed, "start_bankroll": contributed(st),
+            "initial_bankroll": st.get("initial_bankroll", contributed(st)), "deposits": st.get("deposits", []),
+            "bankroll_text": bankroll_text(st)}, indent=1))
         conn.close()
         log(f"cycle {st['cycles']} done: seen={n_seen} new={n_new} labeled={labeled} calls={api.calls} "
             f"equity=${st['cash'] + pv:.2f} open={len(st['positions'])} note={note}")
@@ -846,7 +889,7 @@ def summary():
     wins = [t for t in trades if float(t["pnl_usd"]) > 0]
     print("=== MEMECOIN PAPER TRADER (simulated, no real money) ===")
     print(f"started {st['created_at']}  cycles {st['cycles']}  last cycle {st['last_cycle_at']}")
-    print(f"virtual equity ${eq:.2f} vs start ${st['start_bankroll']:.2f}  ({eq / st['start_bankroll'] - 1:+.1%})")
+    print(f"virtual equity ${eq:.2f} vs money put in {bankroll_text(st)}  ({eq / contributed(st) - 1:+.1%}; P&L ${eq - contributed(st):+.2f})")
     print(f"  cash ${st['cash']:.2f} + open positions (net of est. exit costs) ${pv:.2f}")
     print(f"closed trades {len(trades)}  wins {len(wins)}  win rate " + (f"{len(wins) / len(trades):.1%}" if trades else "n/a (no closed trades)"))
     print(f"total costs paid (fees+priority+slippage, incl. open entries) ${st['fees_paid_total']:.2f}")

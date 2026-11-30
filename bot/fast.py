@@ -685,7 +685,8 @@ class Engine:
         M.atomic_write(M.STATUS, json.dumps({"updated_at": M.iso(), "mode": "PAPER", "cycle": self.st["cycles"], "note": "ok (fast engine)",
             "api_calls": int(RATES["gmgn"].per_min()), "tokens_seen": len(self.T), "new_tokens": ls.get("new"), "outcomes_labeled": ls.get("labeled"),
             "sol_usd": self.sol, "equity": round(eq, 4), "cash": round(self.st["cash"], 4), "open_positions": len(self.st["positions"]),
-            "closed_trades": n, "engine": self.engine_stats()}, indent=1, default=str))
+            "closed_trades": n, "start_bankroll": M.contributed(self.st), "initial_bankroll": self.st.get("initial_bankroll", M.contributed(self.st)),
+            "deposits": self.st.get("deposits", []), "bankroll_text": M.bankroll_text(self.st), "engine": self.engine_stats()}, indent=1, default=str))
 
     def write_watchlist(self):
         t = now(); items = [w for a, w in self.watch.items() if t - w["ts"] < 600]
@@ -705,6 +706,15 @@ class Engine:
         while not STOP:
             t = now()
             try:
+                try: mt = os.path.getmtime(M.DEPOSITS_FILE)
+                except OSError: mt = 0
+                if mt != getattr(self, "dep_mtime", None):
+                    self.dep_mtime = mt
+                    for d in M.apply_deposits(self.st):
+                        self.dirty = True
+                        self.decision({"address": None, "symbol": "DEPOSIT", "verdict": "note", "source": "account",
+                                       "reason": f"DEPOSIT +${d['amount_usd']:.2f} virtual cash ({d.get('note') or d['id']}). Cash now ${self.st['cash']:.2f}; "
+                                                 f"P&L is now measured against ${self.st['start_bankroll']:.2f} put in, so this is not profit."})
                 if self.dirty: self.save_state()
                 self.write_status()
                 if t - last_w >= 10: last_w = t; self.write_watchlist()
@@ -768,7 +778,8 @@ class Engine:
         decs = agg.recent_merged()
         for d in decs: d["filters"] = [{k: f.get(k) for k in ("group", "name", "value", "rule", "status", "pass")} for f in d.get("filters", []) if not f.get("pass")][:5]
         Lr = self.learn
-        return {"t": now(), "seq": self.pub_seq, "account": {"cash": st["cash"], "equity": eq, "open_value": pv if pos else None,
+        return {"t": now(), "seq": self.pub_seq, "start_bankroll": start, "initial_bankroll": st.get("initial_bankroll", start),
+                "deposits": [{k: x.get(k) for k in ("amount_usd", "label", "applied_at")} for x in st.get("deposits", [])], "account": {"cash": st["cash"], "equity": eq, "open_value": pv if pos else None,
                 "fees_paid": st.get("fees_paid_total"), "pnl_total": eq - start, "multiple": eq / start,
                 "progress": max(0.0, min(1.0, (eq - start) / (1000 - start)))},
                 "positions": pos, "decisions": decs, "watchlist": self.watch_compact() if self.pub_seq % 3 == 1 else [], "engine": self.engine_stats(),
