@@ -90,6 +90,13 @@ class Bot2:
             with open(TRADES_CSV) as fh:
                 for r in collections.deque(csv.DictReader(fh), maxlen=150): self.recent_trades.appendleft(r)
         except Exception: pass
+        try:   # entries/hour survives engine restarts: seed from the last hour of buy fills
+            with open(FILLS_CSV) as fh:
+                for r in collections.deque(csv.DictReader(fh), maxlen=3000):
+                    if r.get("side") == "buy":
+                        t = M.datetime.fromisoformat(r["ts"]).timestamp()
+                        if now() - t < 3600: self.entry_ts.append(t)
+        except Exception: pass
         for a, p in self.st["positions"].items(): self.u(a, p.get("symbol"), "position")
         for a, s in self.shadows.items(): self.u(a, s.get("symbol"), "shadow")
         log(f"book loaded: cash ${self.st['cash']:.2f}, {len(self.st['positions'])} open, {len(self.shadows)} shadows, {self.st['closed_trades']} closed")

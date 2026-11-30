@@ -21,7 +21,7 @@ import mpaper as M
 import learn as L
 import wallets as WB
 try:
-    from bot2.book import Bot2           # bot2: separate $10k narrative book in the same process (bot/bot2/); edits there reload via the runner code hash (bot/bot2/*.py) from the next run
+    from bot2.book import Bot2           # bot2: separate $10k narrative book in the same process (bot/bot2/); edits there reload via the runner code hash (bot/bot2/*.py) from the next runner start
 except Exception as _ex:
     Bot2 = None; _B2_ERR = _ex
 
