@@ -24,13 +24,13 @@ FAST = {
     "dex_batch": 30, "dex_workers": 3, "dex_rps": 3.0,               # ~180 req/min (limit 300) -> up to ~90 token updates/s
     "dex_due_hot_s": 3, "dex_due_cold_s": 6,
     "jup_every_s": 2.0, "jup_max_ids": 50,
-    "gmgn_spacing_s": 2.4, "rank_fast_every_s": 60, "slow_every_s": 300, "labels_per_slow": 12,
-    "deep_checks_per_min": 5, "deep_retry_s": 180, "security_cache_s": 1200,
+    "gmgn_spacing_s": 1.5, "rank_fast_every_s": 60, "slow_every_s": 300, "labels_per_slow": 12,
+    "deep_checks_per_min": 10, "deep_retry_s": 60, "security_cache_s": 1200,
     "dev_check_every_s": 60, "max_tracked": 450, "drop_after_s": 3600,
     "decide_every_s": 2.0, "skip_log_every_s": 600,
     "tick_store_hot_s": 20, "tick_store_cold_s": 60, "publish_every_s": 3.0, "equity_row_every_s": 300,
-    "max_open": 8,                       # cash still limits: $5-$10 entries out of ~$20
-    "max_shadows": 150, "shadow_cost": 5.0, "shadow_reopen_s": 3600,
+    "max_open": 12,                      # cash still limits: $8-$15 entries
+    "max_shadows": 150, "shadow_cost": 8.0, "shadow_reopen_s": 3600,
     "retrain_every_s": 1200,
     "mqtt_brokers": [("broker.hivemq.com", 8884, "/mqtt"), ("broker.emqx.io", 8084, "/mqtt")],
     "mqtt_topic": "mcl-efbf3b7d9825/v1",
@@ -466,7 +466,7 @@ class Engine:
             self.decision({**base, "verdict": "skip", "rules": rules, "reason": f"safe + live trigger, but no free cash (cash ${self.st['cash']:.2f}, open {len(self.st['positions'])}); tracked as a shadow trade"}, e, throttle=True)
             return
         if e["deep_pending"] or now() - e["deep_ts"] < FAST["deep_retry_s"]: return
-        if RATES["deep"].per_min() >= FAST["deep_checks_per_min"] or self.gw.pending > 6: return
+        if RATES["deep"].per_min() >= FAST["deep_checks_per_min"] or self.gw.pending > 8: return
         e["deep_pending"] = True; e["deep_ts"] = now(); RATES["deep"].hit()
         fut = self.gw.submit(2, job_deep, a, e["tok"], dv)
         fut.add_done_callback(lambda f, e=e, dv=dv, live=live, base=base: self.finish_entry(e, dv, live, base, f))
@@ -778,7 +778,9 @@ class Engine:
         decs = agg.recent_merged()
         for d in decs: d["filters"] = [{k: f.get(k) for k in ("group", "name", "value", "rule", "status", "pass")} for f in d.get("filters", []) if not f.get("pass")][:5]
         Lr = self.learn
-        return {"t": now(), "seq": self.pub_seq, "start_bankroll": start, "initial_bankroll": st.get("initial_bankroll", start),
+        return {"t": now(), "seq": self.pub_seq, "start_bankroll": start,
+                "rules": {"size_min": C["position_usd_min"], "size_max": C["position_usd_max"], "max_open": C["max_open"],
+                          "stop_loss": C["stop_loss"], "tiers": C["cashout_tiers"], "cooldown_hours": C["cooldown_hours"]}, "initial_bankroll": st.get("initial_bankroll", start),
                 "deposits": [{k: x.get(k) for k in ("amount_usd", "label", "applied_at")} for x in st.get("deposits", [])], "account": {"cash": st["cash"], "equity": eq, "open_value": pv if pos else None,
                 "fees_paid": st.get("fees_paid_total"), "pnl_total": eq - start, "multiple": eq / start,
                 "progress": max(0.0, min(1.0, (eq - start) / (1000 - start)))},

@@ -38,13 +38,13 @@ SOL_MINT = "So11111111111111111111111111111111111111112"
 # ---------------- configuration (all documented in README) ----------------
 CFG = {
     "start_bankroll": 20.0,
-    "position_usd": 5.0,          # legacy/base size (= position_usd_min); kept for older readers
+    "position_usd": 8.0,          # legacy/base size (= position_usd_min); kept for older readers
     # confidence sizing (Kevin, Nov 29): $5 at min_score (0.40) rising linearly to $10 at score >= 0.80,
     # all buy costs included, capped at free cash; skip if under $5. Existing positions are untouched.
-    "position_usd_min": 5.0, "position_usd_max": 10.0, "size_full_score": 0.80,
-    "max_open": 3,                # 3 x $5 -> always keeps >= $5 free
+    "position_usd_min": 8.0, "position_usd_max": 15.0, "size_full_score": 0.80,   # Kevin, Nov 30 1:16 AM CT: $8 -> $15
+    "max_open": 12,               # Kevin, Nov 30: up to 12 open, still limited by free cash (skip if < $8 free)
     "min_cash_reserve": 0.0,
-    "cooldown_hours": 6,          # don't re-buy the same token within this window
+    "cooldown_hours": 2,          # don't re-buy the same token within this window (losers are blocked 72h by learn.py)
     "paper_entries_until": "2026-12-07T01:15:00+00:00",   # one-week run (Sun Dec 6, 7:15 PM CST); exits still managed after
     # VAULT (strict gate; unknown/missing = reject)
     "vault_max_top10": 0.25, "vault_max_dev": 0.05, "vault_max_bundler": 0.05, "vault_min_lp_locked": 0.90,

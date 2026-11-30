@@ -210,3 +210,9 @@ long-lived process instead of the 5-minute cycle / 1-minute monitor. Same CFG ru
 - **Dataset additions:** `ticks` (per coin every 20 s hot / 60 s cold), `stream_events` (launches + migrations), `learn_trades`.
 - **Optional personal GMGN key:** repo secret `GMGN_API_KEY` -> own bucket, 0.8 s spacing, 15 deep checks/min; falls back to the demo key on 401/403.
 - **Fallback:** if `fast.py` exits 5 times in 30 min the runner switches to the legacy cycle/monitor for that run. `FAST_ENGINE=0` forces legacy.
+
+## Bigger, more, quicker (Nov 30, 2026, ~1:20 AM CT, Kevin)
+Sizing $8 at score 0.40 rising linearly to $15 at score >= 0.80 (skip if free cash < $8); up to 12 open, still capped by
+free cash; re-buy cooldown 6h -> 2h (losing coins stay blocked 72h by learn.py); GMGN spacing 2.4 s -> 1.5 s,
+deep checks 5 -> 10 per minute, retry a triggered coin after 60 s instead of 180 s. Shadow trades use $8 notional.
+VAULT, stop-loss, take-profit tiers and ALARM exits unchanged.
