@@ -653,6 +653,17 @@ def _build():
                    "position_usd": cfg.get("position_usd"), "position_usd_min": cfg.get("position_usd_min"), "position_usd_max": cfg.get("position_usd_max"), "stop_loss": sl, "tp1": tp1, "trail": trail,
                    "tiers": tiers_cfg, "min_score": num(cfg.get("min_score")), "max_open": cfg.get("max_open"),
                    "max_hold_hours": cfg.get("max_hold_hours")}
+    snap["engine"] = status.get("engine") if isinstance(status.get("engine"), dict) else None
+    lr = load_any(S("learned.json"))
+    if isinstance(lr, dict):
+        md = lr.get("model") or {}
+        snap["learning"] = {"stats": lr.get("stats"), "postmortems": (lr.get("postmortems") or [])[:10],
+                            "rules": [{k: r.get(k) for k in ("id", "plain", "status", "source", "evidence")} for r in (lr.get("rules") or [])][-25:],
+                            "blocked_creators": len(lr.get("blocked_creators") or {}), "research": lr.get("research"),
+                            "model": {k: md.get(k) for k in ("status", "auc_test", "n", "n_test", "why", "top_factors", "test_avg_pnl_all_pct", "test_avg_pnl_kept_pct")}}
+    else:
+        snap["learning"] = None
+    if snap["engine"]: snap["bot"]["interval_min"] = 0.05
     mt = [os.path.getmtime(p) for p in (S("status.json"), S("state", "state.json"), S("decisions.jsonl")) if os.path.exists(p)]
     snap["bot_last_write"] = max(mt) if mt else None
     return clean(snap)

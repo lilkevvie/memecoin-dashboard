@@ -178,3 +178,35 @@ New entries are confidence-sized: $5 at the minimum buy score (0.40), rising lin
 (e.g. 0.50 -> $6.25, 0.60 -> $7.50), all buy costs included. Capped at free cash; skipped if free cash is under $5.
 `max_open` stays 3. CFG keys: `position_usd_min`, `position_usd_max`, `size_full_score` (`position_usd` kept = $5 base).
 Positions opened before the change keep their $5 size.
+
+## Realtime engine (since Nov 29, 2026, ~10:30 PM CT): `bot/fast.py` + `bot/learn.py`
+Kevin asked for much faster, always-on, self-learning trading at $0. The runner now starts `fast.py` (asyncio) as one
+long-lived process instead of the 5-minute cycle / 1-minute monitor. Same CFG rules, same files, still paper only.
+- **Data (all free, no account):** PumpPortal websocket (every pump.fun launch + migration), DexScreener `/tokens/v1`
+  (30 coins per call, ~60-180 calls/min of the 300 allowed, cache-busted), Jupiter lite price v3 (positions, shadows, hot list
+  every 2 s), DexScreener boosts + GeckoTerminal trending (discovery). GMGN is used only for safety data: rank 1m/5m every
+  minute, smart-money + KOL trades every minute, rank 1h + trenches + dataset snapshot + outcome labels every 5 minutes,
+  security+info deep checks (max 5/min on the demo key), dev-balance check on each open position every 60 s.
+  PumpPortal per-token trade streams cost SOL, so they are NOT used.
+- **Decisions:** every tracked coin with fresh GMGN safety data is re-checked every 2 s: VAULT cheap checks on live
+  liquidity/market cap (liquidity = lower of GMGN and DexScreener), learned blocks, then the live HOUND pre-trigger
+  (DexScreener 5m volume vs 1h average, or liquidity +10% in 15 min, with more buys than sells). A trigger queues GMGN deep
+  checks; a buy still needs VAULT deep + GMGN HOUND + score >= 0.40 (+ the model gate if it is switched on). Size $5-$10 by score.
+  `max_open` is 8 but free cash still limits it.
+- **Exits:** every second per position, price from Jupiter (<=5 s) or DexScreener (<=25 s) or GMGN info; pool depth from
+  DexScreener reserves of the pinned pair; same CASHOUT/ALARM code (`mpaper.manage_position`). A read failure is counted at
+  most once per 45 s (2 in a row -> close with 5% haircut).
+- **Shadow book:** every coin that passes VAULT and fires the live trigger is also "bought" on paper with no cash ($5 notional,
+  same costs and exits) -> labeled trades for learning (`learn_trades` table, `state/shadows.json`). Coins that fail exactly one
+  soft VAULT threshold (liquidity, holders, age, market cap, top-10) are tracked as `near_miss` research only.
+- **Learning (`learn.py`, `learned.json`):** post-mortem after every closed trade (deployer blocked forever on rug-type exits or
+  2 losses; losing coin blocked 72 h; candidate rule from the feature that separated the loss); rules switch on only after a
+  time-split check on all labeled trades; rule mining every 20 min (>= 80 rows); logistic-regression model used as a gate only
+  if it beats "take every trade" out-of-sample. Rules only tighten entries; VAULT is never loosened automatically.
+- **Live tracker:** compact JSON every 3 s, published (retained) to MQTT topic `mcl-efbf3b7d9825/v1/live` on the public brokers
+  `broker.hivemq.com:8884` and `broker.emqx.io:8084` (WSS). The page (`web/live.js`, vendored `mqtt.min.js`) overlays it on the
+  10-minute `summary.json`. Anyone who knows the topic can read it (practice money only) or publish junk to it (worst case: the
+  page shows wrong numbers until the next real message).
+- **Dataset additions:** `ticks` (per coin every 20 s hot / 60 s cold), `stream_events` (launches + migrations), `learn_trades`.
+- **Optional personal GMGN key:** repo secret `GMGN_API_KEY` -> own bucket, 0.8 s spacing, 15 deep checks/min; falls back to the demo key on 401/403.
+- **Fallback:** if `fast.py` exits 5 times in 30 min the runner switches to the legacy cycle/monitor for that run. `FAST_ENGINE=0` forces legacy.

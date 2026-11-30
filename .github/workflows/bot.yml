@@ -1,5 +1,5 @@
 name: paper-bot-24x7
-# Runs the PAPER memecoin bot around the clock (plain Python, no AI calls). One long job (~5h45m) at a time;
+# Runs the PAPER memecoin bot around the clock (plain Python, no AI calls). Engine: bot/fast.py (realtime, asyncio). One long job (~5h45m) at a time;
 # each run queues its successor near the end, and the schedule below restarts it if a chain ever breaks.
 on:
   workflow_dispatch:
@@ -50,5 +50,8 @@ jobs:
           gh release download bot-data -p "$a" -D "$RUNNER_TEMP"
           tar -xzf "$RUNNER_TEMP/$a" -C bot && rm "$RUNNER_TEMP/$a"
           python3 bot/mpaper.py summary; python3 bot/mpaper.py datastats
+      - name: install free Python libraries (websocket, MQTT live tracker, scikit-learn)
+        run: python3 -m pip install --quiet --disable-pip-version-check websockets paho-mqtt scikit-learn numpy || echo "pip failed: runner falls back to legacy engine if fast.py cannot start"
       - name: run bot
+        env: { GMGN_API_KEY: "${{ secrets.GMGN_API_KEY }}" }   # optional; empty -> public demo key
         run: python3 -u bot/runner.py

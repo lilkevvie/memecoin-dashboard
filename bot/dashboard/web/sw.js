@@ -1,7 +1,7 @@
 // Memecoin Lab service worker: app shell cached for fast start/offline;
 // live data (/api/*) always goes to the network.
-const CACHE = 'mclab-v2';
-const SHELL = ['./', 'app.css?v=2', 'app.js?v=2', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'mclab-v3';
+const SHELL = ['./', 'app.css?v=3', 'app.js?v=3', 'live.js?v=3', 'vendor/mqtt.min.js?v=5.10.1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -11,7 +11,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (url.pathname.startsWith('/api/') || url.pathname.endsWith('summary.json')) return; // never cache live data
+  if (url.pathname.startsWith('/api/') || url.pathname.endsWith('summary.json') || url.pathname.endsWith('live.json')) return; // never cache live data
   // network-first so updates show immediately; fall back to cache offline
   e.respondWith(
     fetch(e.request).then(r => {
