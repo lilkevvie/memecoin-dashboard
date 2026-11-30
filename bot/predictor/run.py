@@ -17,7 +17,7 @@ import predictor.engine as E
 
 def main():
     paths.ensure()
-    lock = open(paths.LOCK_FILE, "w")
+    lock = open(paths.LOCK_FILE, "a+")   # not "w": a duplicate spawn must not wipe the running predictor's pid
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         lock.seek(0); lock.write(str(os.getpid())); lock.truncate(); lock.flush()

@@ -956,7 +956,13 @@ def restart_stale_predictor():
     the lock so the spawn below starts the new code. Never touches bot1/bot2."""
     st = os.path.join(BOT, "bot3"); lockp = os.path.join(st, ".run.lock")
     try: pid = int(open(lockp).read().strip() or 0)
-    except Exception: return
+    except Exception: pid = 0
+    if not pid:   # older run.py opened the lock with "w", so a duplicate spawn wiped the pid: find it in /proc
+        for d in os.listdir("/proc"):
+            if not d.isdigit() or int(d) == os.getpid(): continue
+            try: cmd = open(f"/proc/{d}/cmdline", "rb").read().replace(b"\0", b" ")
+            except Exception: continue
+            if b"predictor/run.py" in cmd: pid = int(d); break
     if not pid: return
     try: os.kill(pid, 0)
     except Exception: return
