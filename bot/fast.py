@@ -13,7 +13,7 @@ trigger is pre-checked every 2 s on live DexScreener data and confirmed on GMGN 
 Learning: learn.py (shadow book of every triggered candidate, post-mortems, validated rules, gated model).
 Live tracker: a compact JSON every ~3 s over public MQTT-over-WSS brokers (HiveMQ + EMQX public), read by the page.
 """
-import asyncio, collections, json, math, os, queue, signal, sqlite3, ssl, sys, threading, time, traceback, urllib.error, urllib.request
+import asyncio, collections, json, math, os, queue, signal, sqlite3, ssl, subprocess, sys, threading, time, traceback, urllib.error, urllib.request
 BOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BOT); sys.path.insert(0, os.path.join(BOT, "dashboard"))
 os.environ.setdefault("BOT_DIR", BOT)
@@ -929,6 +929,20 @@ class Engine:
         for h, c in self.mq: c.loop_stop()
         M.log("[fast] engine stopped cleanly")
 
+def ensure_predictor():
+    """Spawn bot3 if it isn't already running. Failures never affect this engine.
+    The child takes an exclusive lock and exits 0 if a predictor is already up (including one
+    the runner started). Detached so a later restart of this engine doesn't kill it."""
+    try:
+        os.makedirs(os.path.join(BOT, "logs"), exist_ok=True)
+        os.makedirs(os.path.join(BOT, "bot3"), exist_ok=True)
+        subprocess.Popen([sys.executable, "-u", os.path.join(BOT, "predictor", "run.py")], cwd=BOT,
+                         stdout=open(os.path.join(BOT, "logs", "predictor.out"), "a"),
+                         stderr=subprocess.STDOUT, start_new_session=True)
+        M.log("[fast] predictor spawn requested (no-op if already running)")
+    except Exception as e:
+        M.log(f"[fast] predictor spawn failed (bot1 continues): {e}")
+
 def main():
     global STOP
     def stop(*_):
@@ -942,6 +956,7 @@ def main():
     try: fcntl.flock(lockfh, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError: M.log("[fast] another fast engine is running; exiting"); sys.exit(3)
     try:
+        ensure_predictor()
         loop = asyncio.new_event_loop(); asyncio.set_event_loop(loop)
         loop.run_until_complete(Engine().run())
     finally: lockfh.close()

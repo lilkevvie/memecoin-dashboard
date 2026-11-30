@@ -19,4 +19,14 @@ tmp = os.path.join(out, "summary.json.tmp")
 with open(tmp, "w") as fh:
     json.dump(server.build(), fh, separators=(",", ":"), default=str)
 os.replace(tmp, os.path.join(out, "summary.json"))
+# bot3 public JSON (predictor). Safe if the folder does not exist yet.
+bot3_src = os.path.join(os.environ.get("BOT_DIR", os.path.dirname(HERE)), "bot3")
+if not os.path.isdir(bot3_src):
+    bot3_src = os.path.join(os.path.dirname(HERE), "bot3")
+if os.path.isdir(bot3_src):
+    dst = os.path.join(out, "botstate", "bot3")
+    os.makedirs(dst, exist_ok=True)
+    for f in os.listdir(bot3_src):
+        if f.endswith(".json") and not f.endswith(".tmp") and not f.startswith("."):
+            shutil.copy2(os.path.join(bot3_src, f), os.path.join(dst, f))
 print("static copy written to", out)

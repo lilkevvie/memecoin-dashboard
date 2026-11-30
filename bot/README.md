@@ -248,3 +248,50 @@ had >= 300 trades averaging under $12 each ("$10 a trade = volume bots, not real
 feature. Already covered: copycat/vamp ticker check (VAULT), mcap/liquidity ratio (learning feature), price moves (live tracker,
 stops/tiers), smart-money/KOL buys and whale sells (tracked wallets). Not applied (not free / not testable on paper): news,
 TikTok views, X buzz, Telegram/Discord group-chat digests, FOMO-app holder counts, holding 24 h through -50% swings.
+
+## Bot 3 — Predictor (Kevin, Nov 30, ~2:30 PM CT) — `bot/predictor/`
+
+A third bot on the same app that **does not trade**. It studies market patterns and writes a
+timestamped, falsifiable prediction *before* the outcome, then scores itself when the horizon
+passes. Paper only; same free price feeds bot1 already stores (`ticks` in collector.db, plus
+live.json / watchlist). No extra paid APIs, no LLM, no GMGN swap/buy/portfolio calls, and it is
+**not wired into bot1 (or bot2) buys**. High-confidence calls are published to
+`botstate/bot3/signals.json` for later use once it has proven itself.
+
+* **Horizons:** 5m, 15m, 1h, 6h. Each call is direction (up/down), P(up), P(hit +25% before −25%),
+  expected max gain, and P(rug).
+* **Features:** recent price/volume/trade-count path, buy/sell counts, liquidity change, mcap/liq,
+  holder concentration and bonding-curve progress when a snapshot exists, time of day (Chicago),
+  and named pattern flags.
+* **Pattern library:** rug shape, parabolic spike, pump-and-dump, second wave, early lift, slow
+  grind, slow bleed, consolidation, choppy, dead flat. Each pattern keeps observed outcome rates
+  (historical walk-forward vs live scores) with sample sizes.
+* **Learning:** walk-forward plus a purged holdout. A new model is promoted only if it beats both
+  the current model and a “always predict the base rate” baseline on Brier score, out of sample.
+  In-sample scores are never shown as official numbers. Direction accuracy is also compared to
+  the majority-class baseline (usually “always down” — most of these coins fall). A model can
+  lose on accuracy and still win on Brier if its probabilities are better.
+* **Runtime:** `predictor/run.py`, started by `runner.py` and also spawned (fail-safe, lock-guarded)
+  from `fast.py` so a mid-run code pull can start it without waiting for the next 5h45m job.
+  State lives in `bot/bot3/` and is published as `botstate/bot3/` (JSON every 10 min on gh-pages;
+  the predictions database is in the 30-min `bot-data` backup). Live overlay on MQTT topic
+  `mcl-efbf3b7d9825/v1/bot3` (same free HiveMQ/EMQX brokers).
+* **Dashboard:** bot selector (Bot 1 = $50 trader, Bot 2 = $10k narrative, Bot 3 = Predictor).
+  Bot 3 tab shows accuracy vs baseline, calibration, predictions vs outcomes, the pattern library,
+  and high-confidence signals. Phone-friendly.
+* **First historical numbers** (walk-forward out-of-sample on ~16h of stored ticks, stride 3 min;
+  “thinned” = one window per coin per horizon-length — the more conservative n). Model promoted
+  for 5m / 15m / 1h; 6h did **not** beat the baseline, so live 6h calls use pattern / base rates
+  until a later model does:
+
+  | horizon | windows n | thinned n | Brier (model / baseline) | direction acc / majority | when it says “up”, precision vs base rate of ups |
+  |---|---:|---:|---|---|---|
+  | 5m | 134,207 | 68,152 | **0.129 / 0.153** (beats) | 80.7% / 81.2% | 46% vs 19% |
+  | 15m | 119,810 | 25,616 | **0.156 / 0.179** (beats) | 75.9% / 76.7% | 45% vs 23% |
+  | 1h | 73,697 | 5,836 | **0.194 / 0.207** (beats) | 70.0% / 70.7% | 44% vs 29% |
+  | 6h | 18,116 | 697 | 0.217 / 0.183 (does not beat) | 64.5% / 75.9% | 27% vs 24% |
+
+  High-confidence 5m “up” calls (certainty ≥ 60%) were rare (271 windows) but correct 68% of the
+  time vs a 19% base rate. Most high-confidence calls are “down.” Live accuracy will start empty
+  and become meaningful after a few hours for 5m/15m (hundreds of scored calls), about a day for
+  1h, and a couple of days for 6h.

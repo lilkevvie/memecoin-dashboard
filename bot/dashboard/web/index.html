@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Memecoin Lab">
-<link rel="stylesheet" href="app.css?v=3">
+<link rel="stylesheet" href="app.css?v=8">
 </head>
 <body>
 <header class="top">
@@ -27,6 +27,11 @@
   </div>
   <div class="live" id="live" title="Live status"><span class="dot"></span><span id="liveText">Connecting…</span></div>
 </header>
+<nav class="botnav" id="botNav" aria-label="Which bot">
+  <button type="button" data-bot="bot1" class="on">Bot 1<span class="hide-sm"> · $50 trader</span></button>
+  <button type="button" data-bot="bot2">Bot 2<span class="hide-sm"> · $10k narrative</span></button>
+  <button type="button" data-bot="bot3">Bot 3<span class="hide-sm"> · Predictor</span></button>
+</nav>
 <nav class="tabs" id="tabs">
   <a href="#overview" class="on">Overview</a>
   <a href="#positions">Positions</a>
@@ -37,6 +42,11 @@
   <a href="#walletsCard">Wallets</a>
   <a href="#learning">Learning</a>
   <a href="#data">Data</a>
+  <a href="#predOverview" class="bot3tab">Predictor</a>
+  <a href="#predRecent" class="bot3tab">Predictions</a>
+  <a href="#predPatterns" class="bot3tab">Patterns</a>
+  <a href="#predSignals" class="bot3tab">Signals</a>
+  <a href="#bot2Coming" class="bot2tab">Narrative</a>
 </nav>
 <main id="app">
   <section id="warmup" class="card warm hidden"></section>
@@ -156,6 +166,42 @@
       <h2>Model results</h2>
       <div id="model"></div>
     </section>
+    <section id="bot2Coming" class="card span3 bot2sec">
+      <h2>Bot 2 · $10k narrative</h2>
+      <div class="muted small">This is the $10,000 practice-money research bot. It is being built in a separate workstream on this same dashboard. When it comes online it will show up here. It does not share cash with Bot 1, and it is paper only.</div>
+    </section>
+
+    <section id="predOverview" class="card span3 bot3sec">
+      <h2>Bot 3 · Predictor <span class="count" id="predAge"></span></h2>
+      <div class="muted small" id="predNote" style="margin:-4px 0 12px"></div>
+      <div class="statgrid" id="predHead"></div>
+      <div id="predLive" style="margin-top:16px"></div>
+      <div id="predHist" style="margin-top:16px"></div>
+    </section>
+
+    <section id="predCalib" class="card span3 bot3sec">
+      <h2>Accuracy over time &amp; calibration</h2>
+      <div class="muted small" style="margin:-4px 0 12px">Charts use out-of-sample scores only. The dashed line on a calibration plot is perfect calibration.</div>
+      <div id="predCharts"></div>
+    </section>
+
+    <section id="predRecent" class="card span3 bot3sec">
+      <h2>Predictions vs outcomes</h2>
+      <div class="muted small" style="margin:-4px 0 12px">Every call is written before the horizon passes. “Correct” means the predicted direction matched the price at the end of the horizon.</div>
+      <div class="feed" id="predRecentList"></div>
+    </section>
+
+    <section id="predPatterns" class="card span3 bot3sec">
+      <h2>Pattern library</h2>
+      <div class="muted small" style="margin:-4px 0 12px">Named path shapes and how often they actually went up, hit +25% before −25%, or rugged, by horizon. Historical rates are from walk-forward windows; live rates are from scored predictions after this bot started.</div>
+      <div id="predPatternsList"></div>
+    </section>
+
+    <section id="predSignals" class="card span3 bot3sec">
+      <h2>High-confidence calls</h2>
+      <div class="muted small" id="predSignalsNote" style="margin:-4px 0 12px"></div>
+      <div class="feed" id="predSignalsList"></div>
+    </section>
   </div>
   <footer class="foot">
     <div><strong>Paper trading.</strong> Every number here is simulated with live GMGN prices and real fees subtracted. No real money, no accounts, nothing that trades.</div>
@@ -164,8 +210,10 @@
   </footer>
 </main>
 <div id="sheet" class="sheet hidden"><div class="sheet-card" id="sheetCard"></div></div>
-<script src="app.js?v=7"></script>
+<script src="bots.js?v=8"></script>
+<script src="app.js?v=8"></script>
 <script src="vendor/mqtt.min.js?v=5.10.1" defer></script>
-<script src="live.js?v=7" defer></script>
+<script src="live.js?v=8" defer></script>
+<script src="bot3.js?v=8" defer></script>
 </body>
 </html>

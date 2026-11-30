@@ -166,3 +166,24 @@ a.tok{color:inherit;text-decoration:none}a.tok:hover{text-decoration:underline}
 .rst.active{background:rgba(34,211,154,.14);color:var(--green)}.rst.probation{background:rgba(255,181,71,.12);color:var(--amber)}
 .rst.retired{background:rgba(255,255,255,.06);color:var(--muted)}.rst.blocked{background:rgba(196,60,88,.16);color:#ff7b93}
 .flash{animation:flash .6s ease-out}@keyframes flash{from{background:rgba(107,91,214,.25)}to{background:transparent}}
+
+/* bot selector + predictor (bot3) */
+.botnav{display:flex;gap:6px;padding:8px 12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.botnav button{appearance:none;border:1px solid var(--line);background:rgba(18,26,39,.7);color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.botnav button.on{background:rgba(107,91,214,.2);border-color:rgba(107,91,214,.55);color:var(--text)}
+body[data-bot="bot3"] #tabs a:not(.bot3tab){display:none}
+body[data-bot="bot2"] #tabs a:not(.bot2tab){display:none}
+body[data-bot="bot1"] .bot3tab,body[data-bot="bot1"] .bot2tab{display:none}
+body:not([data-bot="bot3"]) .bot3sec{display:none !important}
+body:not([data-bot="bot2"]) .bot2sec{display:none !important}
+body[data-bot="bot3"] #app .grid > section:not(.bot3sec),
+body[data-bot="bot2"] #app .grid > section:not(.bot2sec){display:none !important}
+body[data-bot="bot3"] #botStrip,body[data-bot="bot2"] #botStrip,body[data-bot="bot3"] #warmup,body[data-bot="bot2"] #warmup{display:none !important}
+.predh{margin:14px 0 18px;padding-top:10px;border-top:1px solid var(--line)}
+.predh h3{margin:0 0 8px;font-size:15px;font-weight:650}
+.predh:first-child{border-top:0;padding-top:0}
+.calib,.accchart{display:block;max-width:420px;margin:8px 0;color:var(--muted)}
+@media (max-width:699px){
+  .botnav{padding:8px 10px 0;gap:4px}
+  .botnav button{padding:6px 10px;font-size:12px}
+}
