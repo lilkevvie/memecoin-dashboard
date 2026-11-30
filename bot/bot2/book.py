@@ -49,7 +49,7 @@ CFG = {
     "liq_pull": -0.30, "stale_price_s": 300,
     # research + learning
     "jup_lists_every_s": 60, "profiles_every_s": 300, "dex_rps": 1.5, "dex_due_pos_s": 4, "dex_due_shadow_s": 10, "dex_due_cand_s": 15,
-    "gt_info_per_min": 10, "max_universe": 900, "max_shadows": 150, "shadow_sample": 0.25, "retrain_every_s": 900, "xqueue_size": 40,
+    "gt_info_per_min": 6, "max_universe": 900, "max_shadows": 150, "shadow_sample": 0.25, "retrain_every_s": 900, "xqueue_size": 40,
     "mqtt_suffix": "/bot2/live", "publish_every_s": 3.0,
 }
 FIELDS_FILL = ["ts", "trade_id", "address", "symbol", "side", "reason", "price", "tokens", "notional_usd", "fees_usd", "slippage_usd", "cash_after"]
@@ -366,6 +366,10 @@ class Bot2:
             st_ = e.get("story") or {}; d = e.get("dex") or {}
             if not (e.get("sym") or st_.get("symbol")) or (d.get("liq_usd") or 0) < CFG["min_liq"]: continue
             if not self.is_memecoin(a, e): self.xq_skipped["not_memecoin"] += 1; continue
+            if not e.get("story"):
+                try: self.gather(a, e)          # coins skipped before evaluation (cooldown/stale) still get a category + handle
+                except Exception: pass
+            st_ = e.get("story") or {}
             held = a in self.st["positions"]
             pr = (2.0 if held else 0) + (e.get("prior") or 0) + (0.5 if e.get("safe") else 0) + min((d.get("vol_m5") or 0) / 50000, 1)
             sg = self.signals.get(a) or {}
