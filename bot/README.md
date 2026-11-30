@@ -158,3 +158,17 @@ It refuses to run with < 200 labeled rows.
   rules were added; they are managed by the v2 exits and tagged `rules_version: 1`.
 - Paper fills assume we get the observed GMGN price ± modeled slippage; real fills on thin pools are worse.
 - A win-rate target (e.g. 80%) is reported exactly as measured, never rounded up; small samples are noisy.
+
+## Where it runs now (since Nov 29, 2026, 9:15 PM CT): GitHub Actions, 24/7
+The box sleeps when idle, so box cron missed hours. The bot now runs on GitHub Actions in the public repo
+`lilkevvie/memecoin-dashboard` (workflow `.github/workflows/bot.yml`, code in `bot/`, driver `bot/runner.py`).
+Same code, same CFG, same Dec 6 7:15 PM CST stop on new buys; still paper-only, plain Python, zero AI calls.
+- One ~5h45m job at a time: monitor every minute, cycle every 5 min. Near the end it queues its successor
+  (concurrency group `paper-bot` = never two at once); a schedule at :07/:37 restarts the chain if it ever breaks.
+- Live state: branch `gh-pages`, folder `botstate/` (state/*.csv, state.json, status.json, watchlist.json), pushed every 10 min
+  together with the dashboard (gh-pages is the GitHub Pages source now).
+- Dataset (collector.db + decisions logs): release `bot-data`, asset `data-<UTC time>.tar.gz`, every 30 min (newest 2 kept).
+- Box cron for `cycle`/`monitor` (and publish_pages.sh) is commented out (`# moved-to-github-actions:`); the previous crontab
+  is in `crontab.before-actions.txt`. This folder is now only a mirror: run `./sync_from_actions.sh` (add `--full` for the db)
+  before `mpaper.py summary` / `datastats`.
+- Stop the bot: Actions tab -> paper-bot-24x7 -> "Disable workflow", then cancel the running run.
