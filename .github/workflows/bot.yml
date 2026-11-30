@@ -53,5 +53,6 @@ jobs:
       - name: install free Python libraries (websocket, MQTT live tracker, scikit-learn)
         run: python3 -m pip install --quiet --disable-pip-version-check websockets paho-mqtt scikit-learn numpy || echo "pip failed: runner falls back to legacy engine if fast.py cannot start"
       - name: run bot
-        env: { GMGN_API_KEY: "${{ secrets.GMGN_API_KEY }}" }   # optional; empty -> public demo key
+        env:
+          GMGN_API_KEY: ${{ secrets.GMGN_API_KEY }}   # optional; empty -> public demo key
         run: python3 -u bot/runner.py
