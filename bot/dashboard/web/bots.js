@@ -13,7 +13,7 @@
   function current() {
     const h = (location.hash || '').replace(/^#/, '').toLowerCase();
     if (BOT3_HASH.has(h) || h.startsWith('pred')) return 'bot3';
-    if (BOT2_HASH.has(h)) return 'bot2';
+    if (BOT2_HASH.has(h) || h.startsWith('b2')) return 'bot2';
     const q = new URLSearchParams(location.search).get('bot');
     if (q && KNOWN['bot' + q]) return 'bot' + q;
     if (q && KNOWN[q]) return q;

@@ -107,7 +107,7 @@ FAST = os.environ.get("FAST_ENGINE", "1") == "1"
 def code_hash():
     import hashlib
     h = hashlib.sha1()
-    for p in sorted(glob.glob(os.path.join(BOT, "*.py"))):
+    for p in sorted(glob.glob(os.path.join(BOT, "*.py")) + glob.glob(os.path.join(BOT, "bot2", "*.py"))):   # bot2 runs inside fast.py
         with open(p, "rb") as fh: h.update(fh.read())
     return h.hexdigest()
 

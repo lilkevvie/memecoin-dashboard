@@ -46,7 +46,12 @@
   <a href="#predRecent" class="bot3tab">Predictions</a>
   <a href="#predPatterns" class="bot3tab">Patterns</a>
   <a href="#predSignals" class="bot3tab">Signals</a>
-  <a href="#bot2Coming" class="bot2tab">Narrative</a>
+  <a href="#bot2Coming" class="bot2tab">Overview</a>
+  <a href="#b2Positions" class="bot2tab">Positions</a>
+  <a href="#b2Trades" class="bot2tab">Trades</a>
+  <a href="#b2Narr" class="bot2tab">Narratives</a>
+  <a href="#b2Learn" class="bot2tab">Learning</a>
+  <a href="#b2Sources" class="bot2tab">Research</a>
 </nav>
 <main id="app">
   <section id="warmup" class="card warm hidden"></section>
@@ -166,9 +171,34 @@
       <h2>Model results</h2>
       <div id="model"></div>
     </section>
-    <section id="bot2Coming" class="card span3 bot2sec">
-      <h2>Bot 2 · $10k narrative</h2>
-      <div class="muted small">This is the $10,000 practice-money research bot. It is being built in a separate workstream on this same dashboard. When it comes online it will show up here. It does not share cash with Bot 1, and it is paper only.</div>
+    <section id="bot2Coming" class="card span3 bot2sec hidden">
+      <h2>Bot 2 · $10k narrative scalper <span class="count" id="b2Age"></span></h2>
+      <div class="muted small" id="b2Note" style="margin:-4px 0 12px"></div>
+      <div class="statgrid" id="b2Head"></div>
+      <div id="b2Chart" style="margin-top:14px"></div>
+    </section>
+    <section id="b2Positions" class="card span3 bot2sec hidden">
+      <h2>Open trades <span class="count" id="b2PosCount">0</span></h2>
+      <div id="b2Pos"></div>
+    </section>
+    <section id="b2Trades" class="card span3 bot2sec hidden">
+      <h2>Closed trades <span class="count" id="b2TrCount">0</span></h2>
+      <div class="muted small" style="margin:-4px 0 12px">P&amp;L is after fees, priority fees and slippage at the pool price (same cost model as Bot 1).</div>
+      <div id="b2Tr"></div>
+    </section>
+    <section id="b2Narr" class="card span3 bot2sec hidden">
+      <h2>Which narratives work</h2>
+      <div class="muted small" style="margin:-4px 0 12px">Each coin's story is sorted into a category by keyword rules on its name, ticker and pump.fun description. Real trades and no-money shadow trades both count toward learning.</div>
+      <div id="b2NarrT"></div>
+    </section>
+    <section id="b2Learn" class="card span3 bot2sec hidden">
+      <h2>Learning (market + social)</h2>
+      <div id="b2LearnBody"></div>
+    </section>
+    <section id="b2Sources" class="card span3 bot2sec hidden">
+      <h2>Research sources</h2>
+      <div class="muted small" style="margin:-4px 0 12px">All free: Jupiter token lists (socials, holders, audit, organic score), pump.fun descriptions from the launch metadata, DexScreener profiles, X profile and post stats from fxtwitter, and Kevin's X search feed.</div>
+      <div id="b2SrcBody"></div>
     </section>
 
     <section id="predOverview" class="card span3 bot3sec">
@@ -214,6 +244,7 @@
 <script src="app.js?v=8"></script>
 <script src="vendor/mqtt.min.js?v=5.10.1" defer></script>
 <script src="live.js?v=8" defer></script>
+<script src="bot2.js?v=9" defer></script>
 <script src="bot3.js?v=8" defer></script>
 </body>
 </html>

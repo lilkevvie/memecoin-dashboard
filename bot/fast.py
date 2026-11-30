@@ -20,6 +20,10 @@ os.environ.setdefault("BOT_DIR", BOT)
 import mpaper as M
 import learn as L
 import wallets as WB
+try:
+    from bot2.book import Bot2           # bot2: separate $10k narrative book in the same process (bot/bot2/)
+except Exception as _ex:
+    Bot2 = None; _B2_ERR = _ex
 
 FAST = {
     "dex_batch": 30, "dex_workers": 3, "dex_rps": 3.0,               # ~180 req/min (limit 300) -> up to ~90 token updates/s
@@ -195,6 +199,11 @@ class Engine:
             except Exception: pass
         for a, p in self.st["positions"].items(): self.track(a, p.get("symbol"), "position")
         for a, s in self.shadows.items(): self.track(a, s.get("sym"), "shadow")
+        self.b2 = None
+        if Bot2 is None: M.log(f"[fast] bot2 unavailable: {_B2_ERR}")
+        else:
+            try: self.b2 = Bot2(self, lambda: STOP)
+            except Exception as ex: M.log(f"[fast] bot2 disabled: {ex}\n{traceback.format_exc()}"); self.b2 = None
 
     # ---------- registry
     def track(self, a, sym=None, src="feed"):
@@ -306,6 +315,9 @@ class Engine:
                         self.ws_last = now(); RATES["ws_events"].hit(); self.counts[f"ws_{k}"] += 1
                         mint = m.get("mint")
                         self.ev_buf.append((int(now()), k, mint, m.get("symbol"), num(m.get("marketCapSol")), m.get("pool"), m.get("traderPublicKey") if k == "create" else None))
+                        if self.b2 is not None:
+                            try: self.b2.on_ws(m)
+                            except Exception: ERR["bot2_ws"] += 1
                         if k == "migrate" and mint:
                             e = self.track(mint, None, "migration"); e["migrated_at"] = now()
             except Exception as e:
@@ -913,6 +925,7 @@ class Engine:
         M.log(f"[fast] engine start: {len(self.st['positions'])} open positions, {len(self.shadows)} shadows, cash ${self.st['cash']:.2f}")
         tasks = [self.gmgn_loop(), self.ws_loop(), self.discovery_loop(), self.jup_loop(), self.decide_loop(), self.position_loop(),
                  self.persist_loop(), self.publish_loop(), self.learn_loop()] + [self.dex_worker(i) for i in range(FAST["dex_workers"])]
+        if self.b2 is not None: tasks += self.b2.tasks(FAST["mqtt_topic"])     # guarded: a bot2 crash never stops bot1
         self.tasks = [asyncio.ensure_future(t) for t in tasks]
         while not STOP:
             await asyncio.sleep(1)
@@ -926,6 +939,7 @@ class Engine:
         if self.ev_buf: self.adb.executemany("INSERT INTO stream_events VALUES(?,?,?,?,?,?,?)", self.ev_buf)
         self.adb.commit()
         M.atomic_write(SHADOWS_FILE, json.dumps({"open": self.shadows, "closed_at": self.shadow_closed_at}, default=str))
+        if self.b2 is not None: self.b2.shutdown()
         for h, c in self.mq: c.loop_stop()
         M.log("[fast] engine stopped cleanly")
 
