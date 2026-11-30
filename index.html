@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memecoin Lab · Paper Trading</title>
+<meta name="description" content="Live dashboard for Kevin's memecoin paper-trading bot">
+<meta name="theme-color" content="#0b0f17">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Memecoin Lab">
+<link rel="stylesheet" href="app.css?v=2">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="icons/icon-192.png" alt="" class="logo">
+    <div>
+      <div class="title">Memecoin Lab</div>
+      <div class="sub"><span class="pill paper">Paper trading</span><span class="muted hide-sm"> · virtual money only</span></div>
+    </div>
+  </div>
+  <div class="live" id="live" title="Live status"><span class="dot"></span><span id="liveText">Connecting…</span></div>
+</header>
+<nav class="tabs" id="tabs">
+  <a href="#overview" class="on">Overview</a>
+  <a href="#positions">Positions</a>
+  <a href="#thoughts">Thoughts</a>
+  <a href="#watchlist">Watchlist</a>
+  <a href="#rugs">Rugs</a>
+  <a href="#trades">Trades</a>
+  <a href="#data">Data</a>
+</nav>
+<main id="app">
+  <section id="warmup" class="card warm hidden"></section>
+  <div class="botstrip hidden" id="botStrip"></div>
+
+  <div class="grid">
+    <section id="overview" class="card hero span2 hidden">
+      <div class="hero-top">
+        <div>
+          <div class="label">Virtual equity</div>
+          <div class="big" id="equity">–</div>
+          <div class="delta" id="equityDelta"></div>
+        </div>
+        <div class="goal">
+          <div class="label">Goal</div>
+          <div class="goalv">$<span id="startAmt">20</span> → $<span id="targetAmt">1,000</span></div>
+          <div class="muted small" id="multiple"></div>
+        </div>
+      </div>
+      <div class="progress"><div class="bar" id="goalBar"></div><div class="ticks"><span>$20</span><span>$100</span><span>$500</span><span>$1k</span></div></div>
+      <div class="muted small" id="goalNote"></div>
+      <div class="muted small hidden" id="feeLine" style="margin-top:4px"></div>
+      <div class="chart-wrap hidden" id="chartWrap">
+        <div class="chart-head"><span class="label">Equity curve</span><div class="seg" id="range"><button data-r="24">24h</button><button data-r="72">3d</button><button data-r="0" class="on">All</button></div></div>
+        <div id="chart" class="chart"></div>
+      </div>
+    </section>
+
+    <section class="card winrate hidden" id="winCard">
+      <div class="label">Win rate vs 80% target</div>
+      <div class="gauge" id="gauge"></div>
+      <div class="muted small center" id="winNote"></div>
+      <div class="wrows" id="winRows"></div>
+    </section>
+
+    <section class="card stats span3 hidden" id="statsCard">
+      <div class="statgrid" id="stats"></div>
+    </section>
+
+    <section id="positions" class="card span3 hidden">
+      <h2>Open positions <span class="count" id="posCount"></span></h2>
+      <div class="positions" id="posList"></div>
+    </section>
+
+    <section id="thoughts" class="card span2 hidden">
+      <h2>Live thoughts <span class="count" id="decCount"></span></h2>
+      <div class="chips" id="decFilter">
+        <button data-f="all" class="on">All</button><button data-f="buy">Buys</button><button data-f="sell">Sells</button><button data-f="hold">Holds</button><button data-f="skip">Skips</button><button data-f="rug">Rugs</button>
+      </div>
+      <div class="feed" id="feed"></div>
+      <button class="more hidden" id="feedMore">Show more</button>
+    </section>
+
+    <section id="watchlist" class="card hidden">
+      <h2>Watchlist <span class="count" id="wlCount"></span></h2>
+      <div class="muted small">Coins that passed all or almost all checks. Updated every cycle.</div>
+      <div class="wl" id="wl"></div>
+    </section>
+
+    <section id="rugs" class="card span2 hidden">
+      <h2>Rugs &amp; scams blocked <span class="count" id="rugCount"></span></h2>
+      <div class="muted small" id="rugNote" style="margin:-4px 0 12px"></div>
+      <div class="bars" id="rugReasons"></div>
+      <div class="ruglist" id="rugList"></div>
+    </section>
+
+    <section id="filtersCard" class="card hidden">
+      <h2>Why coins get skipped</h2>
+      <div class="muted small" style="margin:-4px 0 12px">Times each check failed, across every coin evaluated.</div>
+      <div class="bars" id="filterFails"></div>
+    </section>
+
+    <section id="trades" class="card span3 hidden">
+      <h2>Trade history <span class="count" id="trCount"></span></h2>
+      <div class="table-wrap"><table class="tbl" id="trTable"></table></div>
+    </section>
+
+    <section id="data" class="card span2 hidden">
+      <h2>Dataset &amp; learning</h2>
+      <div class="muted small" id="dsNote" style="margin:-4px 0 12px"></div>
+      <div class="statgrid small3" id="dsStats"></div>
+      <div id="dsSources"></div>
+      <div class="files" id="dsFiles"></div>
+    </section>
+
+    <section id="modelCard" class="card hidden">
+      <h2>Model results</h2>
+      <div id="model"></div>
+    </section>
+  </div>
+  <footer class="foot">
+    <div><strong>Paper trading.</strong> Every number here is simulated with live GMGN prices and real fees subtracted. No real money, no accounts, nothing that trades.</div>
+    <div class="muted small" id="srcNote"></div>
+  </footer>
+</main>
+<div id="sheet" class="sheet hidden"><div class="sheet-card" id="sheetCard"></div></div>
+<script src="app.js?v=2"></script>
+</body>
+</html>
