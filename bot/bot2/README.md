@@ -18,7 +18,7 @@ no orders, no paid services, no LLM. GMGN data is only what Bot 1's read-only ra
 ## Research sources (tested from a GitHub runner, Nov 30 2026)
 | Source | Works | Used for |
 |---|---|---|
-| Jupiter tokens v2 lists + search (`lite-api.jup.ag/tokens/v2`) | yes | universe, socials, holders, audit, organic score, 5m/1h flows |
+| Jupiter tokens v2 lists + search (`lite-api.jup.ag/tokens/v2`) | yes | universe, socials, holders, audit, organic score, 5m/1h flows (≤ 3 calls/min: the free limit is shared with Bot 1) |
 | pump.fun metadata via the IPFS `uri` in the PumpPortal create event | yes (`pump.mypinata.cloud`, fallbacks) | description = storyline, X/Telegram/website |
 | DexScreener token profiles + pair `info.socials` | yes | descriptions, links |
 | fxtwitter public API | yes (best effort, ≤ 12 calls/min, cached 6 h) | coin X account followers / age / posts, linked post likes / reposts / views |

@@ -83,7 +83,7 @@ class Bot2:
             except Exception: pass
         self.signals = {}; self.signals_meta = {"source": None, "updated_at": None, "coins": 0, "loaded_at": None, "error": None}
         self.src_ok = collections.Counter(); self.src_err = collections.Counter(); self.src_last_err = {}
-        self.entry_ts = collections.deque(maxlen=5000); self.recent = collections.deque(maxlen=80); self.counts = collections.Counter(); self.why_skip = collections.Counter()
+        self.entry_ts = collections.deque(maxlen=5000); self.recent = collections.deque(maxlen=80); self.jup_pause = 0; self.counts = collections.Counter(); self.why_skip = collections.Counter()
         self.dex_req = collections.deque(maxlen=400); self.started = now(); self.db = None; self.pub_seq = 0
         self.lock = threading.Lock(); self.last_eq_row = 0; self.recent_trades = collections.deque(maxlen=150)
         try:
@@ -148,16 +148,20 @@ class Bot2:
         fast_l = [p for p in R.JUP_LISTS if p.endswith("/5m")]; slow_l = [p for p in R.JUP_LISTS if p not in fast_l]
         while not self.eng_stop():
             t0 = now(); k += 1
-            paths = fast_l + [slow_l[(2 * k) % len(slow_l)], slow_l[(2 * k + 1) % len(slow_l)]]   # ~5 Jupiter calls/min (bot1 uses ~30)
+            # Jupiter lite is shared with bot1's price loop (~25-30 calls/min): bot2 stays at <=3 calls/min and backs off 2 min on any 429
+            allp = fast_l + slow_l; paths = [allp[(2 * k) % len(allp)], allp[(2 * k + 1) % len(allp)]]
             for path in paths:
+                if now() < self.jup_pause: break
                 try:
                     rows = await asyncio.to_thread(R.jup_list, path); self.src_ok["jupiter_lists"] += 1
                     for x in rows:
                         a = x.get("id")
                         if not a or a == M.SOL_MINT or (x.get("liquidity") or 0) < CFG["min_liq"] * 0.5: continue
                         e = self.u(a, x.get("symbol"), "jup:" + path); e["jup"] = x; e["jup_ts"] = now()
-                except Exception as ex: self.err("jupiter_lists", ex)
-                await asyncio.sleep(0.5)
+                except Exception as ex:
+                    self.err("jupiter_lists", ex)
+                    if "429" in str(ex): self.jup_pause = now() + 120
+                await asyncio.sleep(2)
             # GeckoTerminal trending pools pages 1-3 (free, rotating 1 call/min)
             try:
                 g = await asyncio.to_thread(R.get_json, f"https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page={1 + k % 3}")
@@ -183,15 +187,17 @@ class Bot2:
                                 elif "web" in t: m.setdefault("website", l.get("url"))
                 except Exception as ex: self.err("dexscreener_profiles", ex)
             # candidates missing Jupiter audit data -> batch search (20 per call)
-            need = [a for a, e in self.U.items() if now() - e["jup_ts"] > 600][:60]
+            need = sorted((a for a, e in self.U.items() if now() - e["jup_ts"] > 900), key=lambda a: self.U[a]["jup_ts"])[:20]
             for i in range(0, len(need), 20):
+                if now() < self.jup_pause: break
                 try:
                     for x in await asyncio.to_thread(R.jup_search, need[i:i + 20]):
                         e = self.U.get(x.get("id"))
                         if e: e["jup"] = x; e["jup_ts"] = now()
                     self.src_ok["jupiter_search"] += 1
-                except Exception as ex: self.err("jupiter_search", ex)
-                await asyncio.sleep(0.5)
+                except Exception as ex:
+                    self.err("jupiter_search", ex)
+                    if "429" in str(ex): self.jup_pause = now() + 120
             self.prune()
             await asyncio.sleep(max(5, CFG["jup_lists_every_s"] - (now() - t0)))
 

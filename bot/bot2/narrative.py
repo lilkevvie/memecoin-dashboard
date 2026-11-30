@@ -42,7 +42,8 @@ def handle_from(url):
     """'https://x.com/foo' -> ('foo', None); 'https://x.com/foo/status/123' -> ('foo', '123'); communities -> (None, None, 'community')."""
     u = str(url or "").strip()
     if not u: return None, None, None
-    m = re.search(r"(?:twitter\.com|x\.com)/([^/?#]+)(?:/status(?:es)?/(\d+))?", u, re.I)
+    ms = list(re.finditer(r"(?:twitter\.com|x\.com)/([^/?#:]+)(?:/status(?:es)?/(\d+))?", u, re.I))   # last match: handles "x.com/https://x.com/foo"
+    m = ms[-1] if ms else None
     if not m: return None, None, None
     h, sid = m.group(1), m.group(2)
     if h.lower() in ("i", "home", "search", "intent", "hashtag", "share"):
