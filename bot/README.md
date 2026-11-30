@@ -241,3 +241,10 @@ StalkChain itself is a paid MCP (plans from $29/month, $5 trial credit), so this
 * State: tables `wallets`, `wallet_follows`, `wallet_meta` in collector.db (backed up every 30 min); `wallets.json` for the dashboard
   ("Tracked wallets" panel) and the live feed.
 * Skipped (needs paid data or heavy RPC): token transfers between a trader's side wallets / OTC tracking, FOMO-app profiles, X posts.
+
+### Second video (Orangie, "Memecoins + Grok AI", Kevin Nov 30)
+Attention/narrative trading with a research bot. Applied on free data: **bot-flow filter** — no HOUND trigger when the last hour
+had >= 300 trades averaging under $12 each ("$10 a trade = volume bots, not real buyers"); `avg_trade_usd` is also a learning
+feature. Already covered: copycat/vamp ticker check (VAULT), mcap/liquidity ratio (learning feature), price moves (live tracker,
+stops/tiers), smart-money/KOL buys and whale sells (tracked wallets). Not applied (not free / not testable on paper): news,
+TikTok views, X buzz, Telegram/Discord group-chat digests, FOMO-app holder counts, holding 24 h through -50% swings.

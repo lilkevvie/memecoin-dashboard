@@ -356,12 +356,14 @@ class Engine:
             p = next((x for x in ps if x.get("pairAddress") == pin), None) if pin else None
             p = p or max(ps, key=lambda x: num((x.get("liquidity") or {}).get("usd")) or 0)
             liq = p.get("liquidity") or {}; tx = (p.get("txns") or {}).get("m5") or {}; vol = p.get("volume") or {}; ch = p.get("priceChange") or {}
+            tx1 = (p.get("txns") or {}).get("h1") or {}; n1 = (tx1.get("buys") or 0) + (tx1.get("sells") or 0)
             v5, v1 = num(vol.get("m5")), num(vol.get("h1")); b, s = tx.get("buys"), tx.get("sells")
             base, quote = num(liq.get("base")), num(liq.get("quote"))
             d = {"ts": t, "pair": p.get("pairAddress"), "dex": p.get("dexId"), "price": num(p.get("priceUsd")), "liq_usd": num(liq.get("usd")),
                  "base": base, "quote": quote, "k": base * quote if base and quote else None, "mcap": num(p.get("marketCap")) or num(p.get("fdv")),
                  "vol_m5": v5, "vol_h1": v1, "vol_ratio": (v5 / (v1 / 12)) if (v5 is not None and v1) else None,
-                 "buys_m5": b, "sells_m5": s, "bs_ratio": (b / max(s, 1)) if b is not None and s is not None else None,
+                 "buys_m5": b, "sells_m5": s, "txns_h1": n1 or None,
+                 "avg_trade_h1": (num(vol.get("h1")) / n1) if (n1 and num(vol.get("h1")) is not None) else None, "bs_ratio": (b / max(s, 1)) if b is not None and s is not None else None,
                  "chg_m5": num(ch.get("m5")), "chg_h1": num(ch.get("h1")), "chg_h6": num(ch.get("h6")),
                  "age_min": (t - p["pairCreatedAt"] / 1000) / 60 if p.get("pairCreatedAt") else None,
                  "symbol": (p.get("baseToken") or {}).get("symbol")}
@@ -448,12 +450,16 @@ class Engine:
         if la is None and e.get("dv"): la = e["dv"].get("liq_change_15m")
         vr = d.get("vol_ratio"); bs = None if d.get("buys_m5") is None else d["buys_m5"] > (d.get("sells_m5") or 0)
         vol_ok, liq_ok = M.ge(vr, C["hound_vol_ratio"]), M.ge(la, C["hound_liq_add"])
-        trig = bool((vol_ok or liq_ok) and bs)
+        at, n1 = d.get("avg_trade_h1"), d.get("txns_h1") or 0
+        # Orangie (Kevin's 2nd video): "$10 average per trade = volume bots, not real buyers" -> no trigger on bot flow
+        bot_flow = at is not None and n1 >= C["botflow_min_txns_h1"] and at < C["botflow_max_avg_usd"]
+        trig = bool((vol_ok or liq_ok) and bs and not bot_flow)
         g = "LIVE"
         return trig, [M.chk("live_vol5m_vs_1h_avg", None if vr is None else round(vr, 2), f">={C['hound_vol_ratio']}x (DexScreener, live)", vol_ok, g),
                       M.chk("live_liquidity_add_15m", None if la is None else round(la, 4), f">=+{C['hound_liq_add']:.0%}", liq_ok, g),
                       M.chk("live_buys_gt_sells_5m", None if d.get("buys_m5") is None else f"{d['buys_m5']}/{d.get('sells_m5')}", "buys > sells", bs, g),
-                      M.chk("live_trigger", trig, "volume spike OR liquidity add, with buy pressure", trig, g)]
+                      M.chk("real_flow_not_bots", None if at is None else round(at, 1), f"avg trade >= ${C['botflow_max_avg_usd']:.0f} over the last hour (when >= {C['botflow_min_txns_h1']} trades)", not bot_flow, g),
+                      M.chk("live_trigger", trig, "volume spike OR liquidity add, with buy pressure, not bot flow", trig, g)]
 
     def learned_block(self, e, feats, with_score=False):
         Lr = self.learn; cr = (e.get("tok") or {}).get("creator") or e.get("creator")

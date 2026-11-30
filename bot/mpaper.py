@@ -60,7 +60,9 @@ CFG = {
     "tw_window_min": 15, "tw_min_cluster": 2, "tw_promote_score": 60, "tw_demote_hit": 0.35, "tw_demote_min_n": 8,
     "tw_follow_tp": 0.25, "tw_follow_sl": -0.25, "tw_follow_hours": 2, "tw_follow_flat_win": 0.05,
     "tw_max_trades_7d": 3000, "tw_stats_refresh_h": 24, "tw_stats_every_s": 60,
-    "shadow_bonus_tracked": 0.35,   # SHADOW score when >= tw_min_cluster tracked wallets bought (vs 0.25 for the plain 3-wallet cluster)
+    "shadow_bonus_tracked": 0.35,
+    # Orangie video (Kevin Nov 30): tiny average trade size = volume bots (his example: ~$10/trade over 2.7K trades)
+    "botflow_max_avg_usd": 12.0, "botflow_min_txns_h1": 300,   # SHADOW score when >= tw_min_cluster tracked wallets bought (vs 0.25 for the plain 3-wallet cluster)
     # ECHO (bonus only, capped)
     "echo_max_share": 0.15,
     "min_score": 0.40,
