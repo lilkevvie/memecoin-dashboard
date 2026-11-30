@@ -11,7 +11,7 @@ no orders, no paid services, no LLM. GMGN data is only what Bot 1's read-only ra
 | Size per trade | min(0.5% of pool liquidity, 1.5% of equity, free cash − $200) → **~$150** (pools must be ≥ $30k, so price impact stays ≤ ~1% per side) |
 | Throughput | up to 10 entries/min, ≤ 120 open (cash binds first, ~60), 5-min re-entry cooldown per coin |
 | Costs | identical to Bot 1 (`mpaper.costs`): GMGN 1% + pump 1% + priority fee per side, 1% slippage (+2% on stops) + 2 × size / liquidity impact, filled at the observed pool price |
-| Safety (free data, unknown = fail) | Jupiter audit: mint + freeze authority revoked, not flagged suspicious, top holders ≤ 30%, dev ≤ 5%; pool ≥ $30k, mcap ≤ $30M, mcap/pool ≤ 30, ≥ 200 holders, pool ≥ 20 min old, no volume-bot flow, liquidity not falling > 10% in 5 min; GMGN honeypot / rug ratio / wash flags when present; deployers blocked after rug-type exits (Bot 1's list too) |
+| Safety (free data, unknown = fail) | Jupiter audit (or GMGN rank-feed audit fields when Jupiter has none): mint + freeze authority revoked, not flagged suspicious, top holders ≤ 30%, dev ≤ 5%; pool ≥ $30k, mcap ≤ $30M, mcap/pool ≤ 30, ≥ 200 holders, pool ≥ 20 min old, no volume-bot flow, liquidity not falling > 10% in 5 min; GMGN honeypot / rug ratio / wash flags when present; deployers blocked after rug-type exits (Bot 1's list too) |
 | Trigger | buys ≥ 0.9 × sells (5m), 5-min volume ≥ 0.5× the hourly pace, price −2% to +30% in 5m and not > 15% in the last minute |
 | Exits | stop −10%, sell half at +12%, rest on a 7% trail / back to entry / +30%; out if not +3% after 12 min; max 40 min; liquidity −30% or −25% tick = alarm exit |
 

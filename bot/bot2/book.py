@@ -371,17 +371,29 @@ class Bot2:
         fails = []
         def need(ok, why):
             if ok is not True: fails.append(why)
-        need(bool(j) and now() - e["jup_ts"] < 1800, "no Jupiter audit data yet")
-        need(au.get("mintAuthorityDisabled") is True, "mint authority not revoked/unknown")
-        need(au.get("freezeAuthorityDisabled") is True, "freeze authority not revoked/unknown")
-        if au.get("isSus"): fails.append("Jupiter flags it suspicious")
-        tp = num(au.get("topHoldersPercentage")); need(tp is not None and tp <= C["max_top_holders_pct"], f"top holders {tp}% > {C['max_top_holders_pct']}%")
-        db_ = num(au.get("devBalancePercentage"))
-        if db_ is not None and db_ > C["max_dev_bal_pct"]: fails.append(f"dev holds {db_:.1f}%")
+        jup_ok = bool(j) and now() - e["jup_ts"] < 1800
+        if jup_ok:          # Jupiter audit (preferred)
+            need(au.get("mintAuthorityDisabled") is True, "mint authority not revoked/unknown")
+            need(au.get("freezeAuthorityDisabled") is True, "freeze authority not revoked/unknown")
+            if au.get("isSus"): fails.append("Jupiter flags it suspicious")
+            tp = num(au.get("topHoldersPercentage")); need(tp is not None and tp <= C["max_top_holders_pct"], f"top holders {tp}% > {C['max_top_holders_pct']}%")
+            db_ = num(au.get("devBalancePercentage"))
+            if db_ is not None and db_ > C["max_dev_bal_pct"]: fails.append(f"dev holds {db_:.1f}%")
+            h = num(j.get("holderCount"))
+        elif gtok:          # fallback: GMGN rank-feed audit fields bot1 already fetched (read-only, no extra calls)
+            rm, rf = gtok.get("renounced_mint"), gtok.get("renounced_freeze_account")
+            need(rm is True or num(rm) == 1, "mint authority not revoked/unknown")
+            need(rf is True or num(rf) == 1, "freeze authority not revoked/unknown")
+            t10 = num(gtok.get("top_10_holder_rate")); need(t10 is not None and t10 * 100 <= C["max_top_holders_pct"], f"top-10 holders {t10}")
+            dv_ = num(gtok.get("dev_team_hold_rate"))
+            if dv_ is not None and dv_ * 100 > C["max_dev_bal_pct"]: fails.append(f"dev holds {dv_:.1%}")
+            h = num(gtok.get("holder_count"))
+        else:
+            fails.append("no audit data yet (Jupiter or GMGN)"); h = None
         liq = d.get("liq_usd") or 0; need(liq >= C["min_liq"], f"pool ${liq:,.0f} < ${C['min_liq']:,}")
         mc = d.get("mcap"); need(mc is not None and mc <= C["max_mcap"], "market cap too big/unknown")
         if mc and liq and mc / liq > C["max_mcap_liq"]: fails.append("market cap / pool too stretched")
-        h = num(j.get("holderCount")); need(h is not None and h >= C["min_holders"], f"holders {h} < {C['min_holders']}")
+        need(h is not None and h >= C["min_holders"], f"holders {h} < {C['min_holders']}")
         ag = d.get("age_min"); need(ag is not None and ag >= C["min_pair_age_min"], f"pool younger than {C['min_pair_age_min']} min")
         at, n1 = d.get("avg_trade_h1"), d.get("txns_h1") or 0
         if at is not None and n1 >= C["botflow_min_txns_h1"] and at < C["botflow_max_avg_usd"]: fails.append("volume-bot flow")
