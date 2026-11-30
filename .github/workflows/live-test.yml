@@ -1,0 +1,12 @@
+name: live-channel-test
+# One-off reachability/latency test for the realtime tracker channel (public MQTT over WSS) and free data APIs.
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q paho-mqtt websockets
+      - run: python3 bot/tools/live_test.py
