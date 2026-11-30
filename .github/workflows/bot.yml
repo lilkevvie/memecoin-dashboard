@@ -1,0 +1,54 @@
+name: paper-bot-24x7
+# Runs the PAPER memecoin bot around the clock (plain Python, no AI calls). One long job (~5h45m) at a time;
+# each run queues its successor near the end, and the schedule below restarts it if a chain ever breaks.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,37 * * * *"
+permissions:
+  contents: write   # gh-pages snapshot + release-asset backups
+  actions: write    # queue the successor run
+jobs:
+  gate:   # cheap check so the 30-min backup schedule doesn't pile up runs while a healthy run is going
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - id: g
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo go=true >> "$GITHUB_OUTPUT"; exit 0; fi
+          busy=$(gh run list -R "$GITHUB_REPOSITORY" -w bot.yml --json databaseId,status \
+                 --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status == \"in_progress\" or .status == \"queued\" or .status == \"waiting\" or .status == \"pending\")] | length")
+          echo "other active runs: $busy"
+          if [ "$busy" -gt 0 ]; then echo go=false >> "$GITHUB_OUTPUT"; else echo go=true >> "$GITHUB_OUTPUT"; fi
+  bot:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    concurrency: { group: paper-bot, cancel-in-progress: false }   # never two bots on the same state
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_MIN: "345"
+      CHAIN_AT_MIN: "330"
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1 }
+      - name: restore state (gh-pages snapshot) + dataset (latest release asset)
+        run: |
+          set -e
+          gh auth setup-git
+          git fetch -q --depth=1 origin gh-pages
+          mkdir -p bot/state bot/data bot/logs
+          git archive FETCH_HEAD botstate | tar -x -C "$RUNNER_TEMP"
+          cp -r "$RUNNER_TEMP/botstate/." bot/
+          test -s bot/state/state.json
+          a=$(gh release view bot-data --json assets --jq '[.assets[].name | select(startswith("data-"))] | sort | last')
+          test -n "$a"; echo "restoring $a"
+          gh release download bot-data -p "$a" -D "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP/$a" -C bot && rm "$RUNNER_TEMP/$a"
+          python3 bot/mpaper.py summary; python3 bot/mpaper.py datastats
+      - name: run bot
+        run: python3 -u bot/runner.py

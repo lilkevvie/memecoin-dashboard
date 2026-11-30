@@ -1,0 +1,8 @@
+__pycache__/
+bot/state/
+bot/data/
+bot/logs/
+bot/decisions.jsonl
+bot/status.json
+bot/watchlist.json
+bot/dashboard/publish/

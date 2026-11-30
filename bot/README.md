@@ -1,0 +1,160 @@
+# Memecoin PAPER trader + data collector (Solana, GMGN read-only)
+
+**Paper only.** No wallet, no GMGN account, no funding, no orders, no LLM calls. The code has no swap or
+order functions. It uses GMGN's *public demo key* (`gmgn_solbscbaseethmonadtron`, published in the
+gmgn-skills README) against read-only endpoints: `/v1/market/rank`, `/v1/trenches`, `/v1/token/security`,
+`/v1/token/info`, `/v1/market/token_kline`, `/v1/user/smartmoney`, `/v1/user/kol`, `/v1/trade/gas_price`.
+
+Folder: `/workspace/memecoin-paper` (all state lives here; nothing in dist/build/out/.cache).
+
+## Commands
+```
+cd /workspace/memecoin-paper
+python3 mpaper.py cycle       # one full cycle (what cron runs every 5 min)
+python3 mpaper.py monitor     # position monitor (cron runs every minute; 3 ticks 20 s apart)
+python3 mpaper.py summary     # equity vs $20, trades, win rate, costs, best/worst, open positions
+python3 mpaper.py datastats   # dataset size / growth
+venv/bin/python train_eval.py --target rug_24h   # or runner_6h | up_1h | rug_1h (offline model eval)
+./setup_scheduler.sh          # (re)install cron + crontab; idempotent
+```
+Standard-library Python only for the bot (system `/usr/bin/python3`). `venv/` (scikit-learn, pandas) is
+only for `train_eval.py`.
+
+## Schedule
+- `*/5 * * * *  mpaper.py cycle` -> `logs/cron.log`
+- `* * * * *    mpaper.py monitor` -> `logs/monitor.log` (makes zero API calls when nothing is open)
+- A file lock (`state/.cycle.lock`) prevents overlap; re-running is safe (idempotent: cooldowns stop
+  re-buys, outcomes are labeled once, state is written atomically).
+- Paper **entries stop** after `paper_entries_until` = 2026-12-07T01:15Z (Sun Dec 6, 7:15 PM CST, one week).
+  After that, exits and data collection keep running until cron is removed (`crontab -r`).
+
+**If the box is replaced/restarted:** cron is not started by the box automatically (PID 1 is tini, no systemd).
+Run `cd /workspace/memecoin-paper && ./setup_scheduler.sh` — it reinstalls cron if missing, starts the daemon,
+and writes both crontab lines. State/ledger/DB in this folder survive; `venv/` may need
+`python3 -m venv venv && venv/bin/pip install scikit-learn pandas`.
+
+## GMGN rate limits (why 5 min)
+Docs (gmgn-skills `docs/cli-usage.md`): leaky bucket, Free plan rate/capacity 5/5, per-route weights; repeated
+429s escalate to bans up to 5 min. The demo key is **shared with everyone**, and we observed
+`x-ratelimit-remaining` of 1-3 out of 5. So: >=1.3 s between calls, max 50 calls per cycle, and a cycle
+stops cleanly on any 429 (`note=rate_limited` in equity.csv). Typical cycle uses 10-40 calls.
+
+## Strategy rules (all thresholds in `CFG` at the top of mpaper.py)
+Candidates each cycle: GMGN trending 1m/5m/1h (100 each) + Trenches "completed". Rule groups:
+
+**VAULT – strict gate. Missing/UNKNOWN data = reject.**
+Cheap stage (from feed data): mint authority revoked; freeze authority revoked; honeypot flag 0 (if the
+feed lacks it, it is marked `deferred` and the security endpoint check below is still required);
+top-10 holders < 25%; dev-team hold < 5%; bundled-buy share <= 5% (`bundler_rate`; a literal 0 would reject
+nearly everything — configurable); insider share <= 10%; sniper share <= 5%; rug_ratio <= 0.30;
+not wash-trading; **no copycat ticker** (no other token with the same ticker seen in our DB in the
+last 7 days with >= 2x this market cap — limited to coins we've seen); liquidity >= $15k;
+market cap $30k–$5M; holders >= 300; age >= 30 min.
+Deep stage (max 4 tokens/cycle, 2 calls each: security + info): LP locked >= 90% or burned
+(bonding-curve tokens have no LP -> UNKNOWN -> reject); sell possible (honeypot 0 and can_not_sell 0);
+no blacklist; sell tax < 5%; creator wallet hold < 5%.
+
+**HOUND – entry trigger (required).** 5-min volume >= 3x the average 5-min volume of the last hour
+(`volume_5m / (volume_1h/12)` from token info) **or** liquidity +10% vs ~15 min ago (our snapshots);
+plus 5-min buy volume > sell volume.
+
+**SHADOW – bonus only.** >= 3 distinct GMGN smart-money/KOL wallets buying the token in the last 10 min
+(from `/v1/user/smartmoney` + `/v1/user/kol` feeds stored each cycle; wallets tagged `arbitrager` ignored).
+One wallet adds nothing. *Limitation:* those feeds return only the latest ~50 trades and we poll every
+5 min, so clusters are under-counted.
+
+**ECHO – bonus only, capped at 0.15 of score.** Holder growth >= 5% in ~15 min; socials present and not
+reused (twitter/website dup <= 1). Never a trigger.
+
+**Score** = HOUND up to 0.60 (volume ratio scaled 0..0.40 at 6x, +0.20 liquidity add) + SHADOW 0.25 + ECHO <= 0.15.
+Buy requires: all VAULT pass, HOUND trigger, buy pressure, score >= 0.40, free slot, cooldown clear.
+
+**Sizing.** $20 virtual bankroll, $5 per entry (all buy costs come out of the $5), max 3 open, never
+spends more than free cash. 6 h cooldown per token.
+
+**CASHOUT – exits.** Hard stop -25% until tier 1. Sell 1/3 of the original position at +25%, +60%,
++120% (last tier sells the remainder). After tier 1 the stop moves to break-even (entry price), then trails
+20% below the peak (never below break-even). Time exit after 6 h. Stops fill at the **actual observed
+price** at the check (so gaps below -25% are realized), plus stop slippage.
+
+**ALARM – emergency exits (close everything)**, checked every cycle and by the monitor every ~20 s:
+- liquidity pulled: pool depth `sqrt(base_reserve*quote_reserve)` down >= 2% vs the last reading or vs
+  entry. (We use pool k, not USD liquidity, because USD liquidity moves with price; a pool-address change
+  resets the baseline instead of firing.)
+- dev sold/moved: creator token balance down >1% from entry, or status changed from `creator_hold`.
+- price -10% vs 1 minute ago while 1-min volume < 1/5 of 5-min volume (falling volume).
+- data unreadable: 2 failed/incomplete reads in a row -> close at last price minus 5% haircut.
+  (HTTP 429 on the shared demo key is NOT counted as unreadable.)
+
+## Cost model (applied to every simulated buy and sell)
+- GMGN fee 1% of notional (third-party guides quoting docs.gmgn.ai fee page).
+- pump.fun fee 1% when the token is pump-launched (address ends in `pump` or launchpad=pump), on curve
+  **or** on PumpSwap — conservative; exact PumpSwap fee not verified.
+- Priority fee 0.001 SOL per transaction (GMGN "low" setting) at the live SOL price from
+  `/v1/trade/gas_price` (`native_token_usd_price`), ~$0.07.
+- Slippage = 1% base + 2 × trade_size / pool liquidity (constant-product price impact), +2% extra on
+  stop/alarm sells, capped at 50%.
+- Not modeled: Jito tips, failed transactions, token-account rent, MEV beyond the slippage base.
+- Equity marks open positions at **liquidation value net of estimated exit costs** (honest, lower).
+- Win = closed position with net P&L > 0 after all costs (partial sells summed per position).
+
+## Files for the dashboard (stable names and schemas)
+All in `/workspace/memecoin-paper`. Times are ISO-8601 UTC (`+00:00`). Written atomically where noted.
+
+1. **`decisions.jsonl`** – append-only, one JSON object per token evaluated / position checked:
+   `{"ts", "cycle_id", "address", "symbol", "source", "price", "verdict": "buy|skip|hold|sell",
+     "reason": "plain English", "rules": {"VAULT": [check...], "HOUND": [check...], "SHADOW": [check...],
+     "ECHO": [check...], "ALARM": [check...], "SCORE": {"total", "parts": {"hound","shadow","echo"}, "min_to_buy"}}}`
+   where `check = {"group", "name", "value", "rule", "status": "pass|fail|unknown|deferred", "pass": bool}`.
+   Groups appear only when evaluated (e.g. HOUND/SCORE only after deep checks; ALARM on position checks).
+   `source` is the feed (`rank_1m|rank_5m|rank_1h|trenches_completed`) or `cycle|monitor` for positions.
+   Rotated to `logs/decisions_<unix>.jsonl` when > 25 MB.
+2. **`watchlist.json`** (atomic, rewritten each cycle) – coins close to passing:
+   `{"updated_at", "count", "items": [{"address","symbol","score"(null if deep checks not run),"passed","total",
+     "pass_ratio","failing":[ "GROUP.name" ],"price","liquidity","market_cap","holders","chg_5m","chg_1h","top10","source"}]}`
+   (top 25; sorted by score, then pass_ratio, then liquidity).
+3. **`status.json`** (atomic) – `{"updated_at","mode":"PAPER","cycle","note","api_calls","tokens_seen","new_tokens",
+   "outcomes_labeled","sol_usd","equity","cash","open_positions","closed_trades"}`.
+4. **`state/state.json`** (atomic) – cash, `positions{address: {...entry_price, tokens_left, tiers_done, peak,
+   last_price, entry_k, ...}}`, cooldowns, `fees_paid_total`, `sol_usd`, `cycles`.
+5. **`state/equity.csv`** – `ts,cash,positions_value_net,equity,open_positions,closed_trades,api_calls,note`
+   (one row per cycle, plus a row when the monitor closes a position).
+6. **`state/fills.csv`** – every simulated fill: `ts,trade_id,address,symbol,side,reason,price,tokens,notional_usd,
+   gmgn_fee_usd,pump_fee_usd,priority_fee_usd,slippage_usd,cash_delta_usd,cash_after`.
+7. **`state/trades.csv`** – closed positions: `trade_id,address,symbol,opened_at,closed_at,entry_price,cost_usd,
+   proceeds_usd,pnl_usd,pnl_pct,fees_usd,exit_reasons,hold_minutes`.
+8. `logs/bot.log`, `logs/cron.log`, `logs/monitor.log` – text logs.
+
+## Dataset (`data/collector.db`, SQLite, WAL)
+- `tokens` – one row per token ever seen: first sighting time/source/price/liquidity/mcap, creator,
+  launchpad, socials, `label_priority` (see outcomes).
+- `snapshots` – one row per token per cycle with ~50 numeric features (price, liquidity, mcap, holders,
+  volume/swaps, price changes, top10/insider/rat/bundler/sniper/dev/creator shares, dev history
+  `creator_created_count`/`creator_created_open_ratio`, fresh-wallet/bot/entrapment rates, smart/KOL
+  counts, rug_ratio, honeypot, wash, mint/freeze renounced, curve progress, socials presence and dup counts,
+  twitter rename/delete counts, CTO/dexscreener flags, image_dup, callout counts, age) plus derived
+  `holder_growth_15m, liq_change_15m, copycat_flag, sm_buyers_window, kol_buyers_window`. Raw JSON kept on
+  the first sighting only.
+- `enrich` – deep-check data for VAULT survivors: 5m/1h volumes and ratio, buy/sell volume, pool reserves/k,
+  LP lock %, burn status, taxes, honeypot/can_not_sell, dev balance/status, creator_open_count,
+  twitter_create_token_count, smart/renowned wallet counts, score, raw security/info JSON.
+- `sm_trades` – smart-money/KOL trades seen (tx, kind, maker, token, side, time, usd, tags).
+- `outcomes` – per labeled token, anchored at first sighting price `p0`/`t0`: `p_15m, p_1h` (+ max/min in 1h,
+  from 1m candles, labeled ~65 min after t0) and `p_6h, p_24h` (+ max/min 6h/24h from 15m candles, labeled
+  ~24h05m after t0); returns; `rug_1h` = p_1h <= 20% of p0; `rug_24h` = p_24h <= 10% of p0;
+  `runner_6h` = 6h high >= 2x p0. `status_*` = `ok` or `no_trades` (no candles -> price assumed unchanged).
+  1h labels come free from our own snapshots when the token stayed in the feeds (`status_1h=ok_snapshots`,
+  max/min then coarse, 5-min resolution); otherwise up to 28 kline calls per cycle, priority-1 first, oldest first.
+  Priority 1 = seen in trending or liquidity >= $5k at first sighting; priority 2 = 15% deterministic sample
+  of the rest (sha1 of address); priority 0 = never labeled. If the labeling queue backs up, `datastats`
+  shows it as "pending 1h labels".
+
+`train_eval.py` joins each token's first snapshot to its outcome, splits by time (older 70% train / newest
+30% test), fits sklearn HistGradientBoosting, and prints AUC/precision/recall + permutation importances.
+It refuses to run with < 200 labeled rows.
+
+## Honest caveats
+- Trade ids 1–3 were opened at 7:19 PM CST under the first (looser) v1 filters, before the VAULT/HOUND
+  rules were added; they are managed by the v2 exits and tagged `rules_version: 1`.
+- Paper fills assume we get the observed GMGN price ± modeled slippage; real fills on thin pools are worse.
+- A win-rate target (e.g. 80%) is reported exactly as measured, never rounded up; small samples are noisy.
