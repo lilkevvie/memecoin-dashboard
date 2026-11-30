@@ -111,7 +111,7 @@ def mark_scored(c, pid, lab, end_price, scored_ts=None):
 
 
 def open_preds(c):
-    cols = [d[0] for d in c.execute("PRAGMA table_info(predictions)")]
+    cols = [d[1] for d in c.execute("PRAGMA table_info(predictions)")]   # name (d[0] is the column index)
     rows = c.execute("SELECT * FROM predictions WHERE scored_ts IS NULL").fetchall()
     return [dict(zip(cols, r)) for r in rows]
 
@@ -124,7 +124,7 @@ def scored_rows(c, since=None, in_sample=0, limit=None):
     q += " ORDER BY scored_ts"
     if limit:
         q += " LIMIT ?"; args.append(int(limit))
-    cols = [d[0] for d in c.execute("PRAGMA table_info(predictions)")]
+    cols = [d[1] for d in c.execute("PRAGMA table_info(predictions)")]   # name (d[0] is the column index)
     return [dict(zip(cols, r)) for r in c.execute(q, args)]
 
 

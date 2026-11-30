@@ -943,6 +943,39 @@ class Engine:
         for h, c in self.mq: c.loop_stop()
         M.log("[fast] engine stopped cleanly")
 
+def predictor_code_version():
+    import glob, hashlib
+    h = hashlib.sha1()
+    for p in sorted(glob.glob(os.path.join(BOT, "predictor", "*.py"))):
+        with open(p, "rb") as fh: h.update(fh.read())
+    return h.hexdigest()[:12]
+
+def restart_stale_predictor():
+    """A running bot3 keeps its old code forever (detached, holds its lock). If its code version (written by
+    predictor/run.py at start; missing = older build) differs from the code on disk, SIGTERM it and wait for
+    the lock so the spawn below starts the new code. Never touches bot1/bot2."""
+    st = os.path.join(BOT, "bot3"); lockp = os.path.join(st, ".run.lock")
+    try: pid = int(open(lockp).read().strip() or 0)
+    except Exception: return
+    if not pid: return
+    try: os.kill(pid, 0)
+    except Exception: return
+    try: running = open(os.path.join(st, ".code_version")).read().strip()
+    except Exception: running = None
+    if running == predictor_code_version(): return
+    M.log(f"[fast] bot3 predictor pid {pid} runs old code ({running}) -> restarting it")
+    import fcntl, signal as _sig
+    try: os.kill(pid, _sig.SIGTERM)
+    except Exception: return
+    fh = open(lockp, "a")
+    for _ in range(90):
+        try: fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB); fcntl.flock(fh, fcntl.LOCK_UN); break
+        except BlockingIOError: time.sleep(1)
+    else:
+        try: os.kill(pid, _sig.SIGKILL); time.sleep(2)
+        except Exception: pass
+    fh.close()
+
 def ensure_predictor():
     """Spawn bot3 if it isn't already running. Failures never affect this engine.
     The child takes an exclusive lock and exits 0 if a predictor is already up (including one
@@ -950,6 +983,7 @@ def ensure_predictor():
     try:
         os.makedirs(os.path.join(BOT, "logs"), exist_ok=True)
         os.makedirs(os.path.join(BOT, "bot3"), exist_ok=True)
+        restart_stale_predictor()
         subprocess.Popen([sys.executable, "-u", os.path.join(BOT, "predictor", "run.py")], cwd=BOT,
                          stdout=open(os.path.join(BOT, "logs", "predictor.out"), "a"),
                          stderr=subprocess.STDOUT, start_new_session=True)

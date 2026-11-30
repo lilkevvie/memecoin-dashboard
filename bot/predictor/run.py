@@ -21,6 +21,14 @@ def main():
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         lock.seek(0); lock.write(str(os.getpid())); lock.truncate(); lock.flush()
+        try:   # code version of this process, so fast.py can restart a predictor left running on old code
+            import glob, hashlib
+            h = hashlib.sha1()
+            for p in sorted(glob.glob(os.path.join(HERE, "*.py"))):
+                with open(p, "rb") as fh: h.update(fh.read())
+            with open(os.path.join(paths.STATE, ".code_version"), "w") as fh: fh.write(h.hexdigest()[:12])
+        except Exception:
+            pass
     except BlockingIOError:
         print(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
               "[bot3] another predictor is running; exiting", flush=True)
