@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Memecoin Lab · Paper Trading</title>
-<meta name="description" content="Live dashboard for Kevin's memecoin paper-trading bot">
-<meta name="theme-color" content="#0b0f17">
+<meta name="description" content="Live dashboard for Kevin's three memecoin paper-trading bots">
+<meta name="theme-color" content="#0d1117">
 <meta name="color-scheme" content="dark">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -14,51 +14,45 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Memecoin Lab">
-<link rel="stylesheet" href="app.css?v=8">
+<link rel="stylesheet" href="app.css?v=11">
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <img src="icons/icon-192.png" alt="" class="logo">
-    <div>
-      <div class="title">Memecoin Lab</div>
-      <div class="sub"><span class="pill paper">Paper trading</span><span class="muted hide-sm"> · virtual money only</span></div>
-    </div>
+<header class="top" id="top">
+  <div class="toprow">
+    <a class="brand" href="#home" data-go="home">
+      <img src="icons/icon-192.png" alt="" class="logo">
+      <span class="title">Memecoin Lab</span>
+      <span class="pill paper">Paper trading</span>
+    </a>
+    <div class="live hidden" id="live" title="Bot 1 live feed"><span class="dot"></span><span id="liveText">Connecting…</span></div>
+    <button type="button" class="installbtn hidden" id="installBtn">Install app</button>
   </div>
-  <div class="live" id="live" title="Live status"><span class="dot"></span><span id="liveText">Connecting…</span></div>
+  <nav class="botnav" id="botNav" aria-label="Choose a bot">
+    <button type="button" data-bot="home" class="bn-home"><span class="bn-name">Home</span><span class="bn-stat">all bots</span></button>
+    <button type="button" data-bot="bot1"><span class="bn-name"><i class="sdot" id="bn-dot-bot1"></i>Bot 1</span><span class="bn-stat" id="bn-stat-bot1">$50 trader</span></button>
+    <button type="button" data-bot="bot2"><span class="bn-name"><i class="sdot" id="bn-dot-bot2"></i>Bot 2</span><span class="bn-stat" id="bn-stat-bot2">$10k narrative</span></button>
+    <button type="button" data-bot="bot3"><span class="bn-name"><i class="sdot" id="bn-dot-bot3"></i>Bot 3</span><span class="bn-stat" id="bn-stat-bot3">Predictor</span></button>
+  </nav>
+  <nav class="secnav" id="secNav" aria-label="Sections">
+    <span data-b="bot1"><a href="#b1-account">Account</a><a href="#b1-positions">Positions</a><a href="#b1-trades">Trades</a><a href="#b1-activity">Activity</a><a href="#b1-learning">Learning</a><a href="#b1-safety">Safety</a><a href="#b1-rules">Rules</a></span>
+    <span data-b="bot2"><a href="#b2-account">Account</a><a href="#b2-positions">Positions</a><a href="#b2-trades">Trades</a><a href="#b2-narr">Narratives &amp; X</a><a href="#b2-learning">Learning</a><a href="#b2-rules">Rules</a></span>
+    <span data-b="bot3"><a href="#b3-accuracy">Accuracy</a><a href="#b3-predictions">Predictions</a><a href="#b3-patterns">Patterns</a></span>
+  </nav>
 </header>
-<nav class="botnav" id="botNav" aria-label="Which bot">
-  <button type="button" data-bot="bot1" class="on">Bot 1<span class="hide-sm"> · $50 trader</span></button>
-  <button type="button" data-bot="bot2">Bot 2<span class="hide-sm"> · $10k narrative</span></button>
-  <button type="button" data-bot="bot3">Bot 3<span class="hide-sm"> · Predictor</span></button>
-</nav>
-<nav class="tabs" id="tabs">
-  <a href="#overview" class="on">Overview</a>
-  <a href="#positions">Positions</a>
-  <a href="#thoughts">Thoughts</a>
-  <a href="#watchlist">Watchlist</a>
-  <a href="#rugs">Rugs</a>
-  <a href="#trades">Trades</a>
-  <a href="#walletsCard">Wallets</a>
-  <a href="#learning">Learning</a>
-  <a href="#data">Data</a>
-  <a href="#predOverview" class="bot3tab">Predictor</a>
-  <a href="#predRecent" class="bot3tab">Predictions</a>
-  <a href="#predPatterns" class="bot3tab">Patterns</a>
-  <a href="#predSignals" class="bot3tab">Signals</a>
-  <a href="#bot2Coming" class="bot2tab">Overview</a>
-  <a href="#b2Positions" class="bot2tab">Positions</a>
-  <a href="#b2Trades" class="bot2tab">Trades</a>
-  <a href="#b2Narr" class="bot2tab">Narratives</a>
-  <a href="#b2Learn" class="bot2tab">Learning</a>
-  <a href="#b2Sources" class="bot2tab">Research</a>
-</nav>
 <main id="app">
-  <section id="warmup" class="card warm hidden"></section>
-  <div class="botstrip hidden" id="botStrip"></div>
-
+  <section id="warmup" class="card warm hidden" data-b="bot1"></section>
   <div class="grid">
-    <section id="overview" class="card hero span2 hidden">
+    <section id="home" data-b="home" class="homewrap">
+      <div class="home-intro"><h1>All three bots</h1><p class="muted">Practice money only. Tap a bot to open it.</p></div>
+      <div class="homegrid" id="homeCards">
+        <a class="botcard" href="#bot1" data-go="bot1" id="hc-bot1"></a>
+        <a class="botcard" href="#bot2" data-go="bot2" id="hc-bot2"></a>
+        <a class="botcard" href="#bot3" data-go="bot3" id="hc-bot3"></a>
+      </div>
+    </section>
+    <div class="pagehead span3" id="b1-account" data-b="bot1"><h1>Bot 1 · $50 trader</h1><p class="muted">Small-account scalper. Buys safe memecoins on volume spikes and learns from every trade.</p></div>
+    <div class="botstrip hidden span3" id="botStrip" data-b="bot1"></div>
+    <section data-b="bot1" id="overview" class="card hero hidden span2">
       <div class="hero-top">
         <div>
           <div class="label">Virtual equity</div>
@@ -79,75 +73,42 @@
         <div id="chart" class="chart"></div>
       </div>
     </section>
-
-    <section class="card winrate hidden" id="winCard">
+    <section data-b="bot1" class="card winrate hidden span1" id="winCard">
       <div class="label">Win rate vs 80% target</div>
       <div class="gauge" id="gauge"></div>
       <div class="muted small center" id="winNote"></div>
       <div class="wrows" id="winRows"></div>
     </section>
-
-    <section class="card stats span3 hidden" id="statsCard">
+    <section data-b="bot1" class="card stats hidden span3" id="statsCard">
       <div class="statgrid" id="stats"></div>
     </section>
-
-    <section id="engineCard" class="card span3 hidden">
-      <h2>Realtime engine <span class="count" id="engAge"></span></h2>
-      <div class="muted small" id="engNote" style="margin:-4px 0 12px"></div>
-      <div class="statgrid" id="engStats"></div>
-    </section>
-
-    <section id="positions" class="card span3 hidden">
+    <div class="anchor span3" id="b1-positions" data-b="bot1"></div>
+    <section data-b="bot1" id="positions" class="card hidden span3">
       <h2>Open positions <span class="count" id="posCount"></span></h2>
       <div class="positions" id="posList"></div>
     </section>
-
-    <section id="thoughts" class="card span2 hidden">
-      <h2>Live thoughts <span class="count" id="decCount"></span></h2>
+    <div class="anchor span3" id="b1-trades" data-b="bot1"></div>
+    <section data-b="bot1" id="trades" class="card hidden span3">
+      <h2>Closed trades <span class="count" id="trCount"></span></h2>
+      <div class="table-wrap"><table class="tbl" id="trTable"></table></div>
+      <button class="more hidden" id="trMore">Show all</button>
+    </section>
+    <div class="anchor span3" id="b1-activity" data-b="bot1"></div>
+    <section data-b="bot1" id="thoughts" class="card hidden span2">
+      <h2>Live decisions <span class="count" id="decCount"></span></h2>
       <div class="chips" id="decFilter">
         <button data-f="all" class="on">All</button><button data-f="buy">Buys</button><button data-f="sell">Sells</button><button data-f="hold">Holds</button><button data-f="skip">Skips</button><button data-f="rug">Rugs</button>
       </div>
       <div class="feed" id="feed"></div>
       <button class="more hidden" id="feedMore">Show more</button>
     </section>
-
-    <section id="watchlist" class="card hidden">
+    <section data-b="bot1" id="watchlist" class="card hidden span1">
       <h2>Watchlist <span class="count" id="wlCount"></span></h2>
       <div class="muted small">Coins that passed all or almost all checks. Updated every cycle.</div>
       <div class="wl" id="wl"></div>
     </section>
-
-    <section id="rugs" class="card span2 hidden">
-      <h2>Rugs &amp; scams blocked <span class="count" id="rugCount"></span></h2>
-      <div class="muted small" id="rugNote" style="margin:-4px 0 12px"></div>
-      <div class="bars" id="rugReasons"></div>
-      <div class="ruglist" id="rugList"></div>
-    </section>
-
-    <section id="filtersCard" class="card hidden">
-      <h2>Why coins get skipped</h2>
-      <div class="muted small" style="margin:-4px 0 12px">Times each check failed, across every coin evaluated.</div>
-      <div class="bars" id="filterFails"></div>
-    </section>
-
-    <section id="trades" class="card span3 hidden">
-      <h2>Trade history <span class="count" id="trCount"></span></h2>
-      <div class="table-wrap"><table class="tbl" id="trTable"></table></div>
-    </section>
-
-    <section id="walletsCard" class="card span3 hidden">
-      <h2>Tracked wallets <span class="count" id="twCount"></span></h2>
-      <div class="muted small" id="twNote" style="margin:-4px 0 12px"></div>
-      <div class="statgrid" id="twStats"></div>
-      <div class="label" style="margin:14px 0 8px">Wallets (best first)</div>
-      <div class="table-wrap"><table class="tbl" id="twTable"></table></div>
-      <div class="label" style="margin:14px 0 8px">Clusters: several tracked wallets buying the same coin</div>
-      <div class="feed" id="twClusters"></div>
-      <div class="label" style="margin:14px 0 8px">Promoted / demoted</div>
-      <div class="feed" id="twChanges"></div>
-    </section>
-
-    <section id="learning" class="card span3 hidden">
+    <div class="anchor span3" id="b1-learning" data-b="bot1"></div>
+    <section data-b="bot1" id="learning" class="card hidden span3">
       <h2>What the bot has learned <span class="count" id="lrnCount"></span></h2>
       <div class="muted small" id="lrnNote" style="margin:-4px 0 12px"></div>
       <div class="statgrid" id="lrnStats"></div>
@@ -158,93 +119,126 @@
       <div class="label" style="margin:14px 0 8px">Model</div>
       <div class="muted small" id="lrnModel"></div>
     </section>
-
-    <section id="data" class="card span2 hidden">
-      <h2>Dataset &amp; learning</h2>
+    <section data-b="bot1" id="data" class="card hidden span2 fold">
+      <h2>Dataset </h2>
       <div class="muted small" id="dsNote" style="margin:-4px 0 12px"></div>
       <div class="statgrid small3" id="dsStats"></div>
       <div id="dsSources"></div>
       <div class="files" id="dsFiles"></div>
     </section>
-
-    <section id="modelCard" class="card hidden">
-      <h2>Model results</h2>
+    <section data-b="bot1" id="modelCard" class="card hidden span1 fold">
+      <h2>Model details </h2>
       <div id="model"></div>
     </section>
-    <section id="bot2Coming" class="card span3 bot2sec hidden">
-      <h2>Bot 2 · $10k narrative scalper <span class="count" id="b2Age"></span></h2>
+    <div class="anchor span3" id="b1-safety" data-b="bot1"></div>
+    <section data-b="bot1" id="rugs" class="card hidden span2 fold">
+      <h2>Rugs &amp; scams blocked <span class="count" id="rugCount"></span></h2>
+      <div class="muted small" id="rugNote" style="margin:-4px 0 12px"></div>
+      <div class="bars" id="rugReasons"></div>
+      <div class="ruglist" id="rugList"></div>
+    </section>
+    <section data-b="bot1" id="filtersCard" class="card hidden span1 fold">
+      <h2>Why coins get skipped</h2>
+      <div class="muted small" style="margin:-4px 0 12px">Times each check failed, across every coin evaluated.</div>
+      <div class="bars" id="filterFails"></div>
+    </section>
+    <section data-b="bot1" id="walletsCard" class="card hidden span3 fold">
+      <h2>Tracked wallets <span class="count" id="twCount"></span></h2>
+      <div class="muted small" id="twNote" style="margin:-4px 0 12px"></div>
+      <div class="statgrid" id="twStats"></div>
+      <div class="label" style="margin:14px 0 8px">Wallets (best first)</div>
+      <div class="table-wrap"><table class="tbl" id="twTable"></table></div>
+      <div class="label" style="margin:14px 0 8px">Clusters: several tracked wallets buying the same coin</div>
+      <div class="feed" id="twClusters"></div>
+      <div class="label" style="margin:14px 0 8px">Promoted / demoted</div>
+      <div class="feed" id="twChanges"></div>
+    </section>
+    <div class="anchor span3" id="b1-rules" data-b="bot1"></div>
+    <section data-b="bot1" id="engineCard" class="card hidden span3 fold">
+      <h2>Realtime engine <span class="count" id="engAge"></span></h2>
+      <div class="muted small" id="engNote" style="margin:-4px 0 12px"></div>
+      <div class="statgrid" id="engStats"></div>
+    </section>
+    <div class="pagehead span3" id="b2-account" data-b="bot2"><h1>Bot 2 · $10k narrative scalper</h1><p class="muted">Separate $10,000 book. Reads each coin's story, community and X activity alongside the market.</p></div>
+    <section data-b="bot2" id="bot2Coming" class="card hidden span3">
+      <h2>Account <span class="count" id="b2Age"></span></h2>
       <div class="muted small" id="b2Note" style="margin:-4px 0 12px"></div>
       <div class="statgrid" id="b2Head"></div>
       <div id="b2Chart" style="margin-top:14px"></div>
     </section>
-    <section id="b2Positions" class="card span3 bot2sec hidden">
-      <h2>Open trades <span class="count" id="b2PosCount">0</span></h2>
+    <div class="anchor span3" id="b2-positions" data-b="bot2"></div>
+    <section data-b="bot2" id="b2Positions" class="card hidden span3">
+      <h2>Open positions <span class="count" id="b2PosCount">0</span></h2>
       <div id="b2Pos"></div>
     </section>
-    <section id="b2Trades" class="card span3 bot2sec hidden">
+    <div class="anchor span3" id="b2-trades" data-b="bot2"></div>
+    <section data-b="bot2" id="b2Trades" class="card hidden span3">
       <h2>Closed trades <span class="count" id="b2TrCount">0</span></h2>
       <div class="muted small" style="margin:-4px 0 12px">P&amp;L is after fees, priority fees and slippage at the pool price (same cost model as Bot 1).</div>
       <div id="b2Tr"></div>
     </section>
-    <section id="b2Narr" class="card span3 bot2sec hidden">
+    <div class="anchor span3" id="b2-narr" data-b="bot2"></div>
+    <section data-b="bot2" id="b2Narr" class="card hidden span3">
       <h2>Which narratives work</h2>
-      <div class="muted small" style="margin:-4px 0 12px">Each coin's story is sorted into a category by keyword rules on its name, ticker and pump.fun description. Real trades and no-money shadow trades both count toward learning.</div>
+      <div class="muted small" style="margin:-4px 0 12px">Each coin is sorted into a narrative from its name, ticker, description (pump.fun, GeckoTerminal, DexScreener) and X posts. Real trades and no-money practice trades both count toward learning.</div>
       <div id="b2NarrT"></div>
     </section>
-    <section id="b2Learn" class="card span3 bot2sec hidden">
-      <h2>Learning (market + social)</h2>
-      <div id="b2LearnBody"></div>
-    </section>
-    <section id="b2Sources" class="card span3 bot2sec hidden">
-      <h2>Research sources</h2>
-      <div class="muted small" style="margin:-4px 0 12px">All free: Jupiter token lists (socials, holders, audit, organic score), pump.fun descriptions from the launch metadata, DexScreener profiles, X profile and post stats from fxtwitter, and Kevin's X search feed.</div>
+    <section data-b="bot2" id="b2Sources" class="card hidden span3 fold">
+      <h2>Research sources &amp; X feed </h2>
+      <div class="muted small" style="margin:-4px 0 12px">All free: Jupiter and GeckoTerminal token data, pump.fun and DexScreener descriptions, X profile and post stats (fxtwitter) and Kevin's X search feed.</div>
       <div id="b2SrcBody"></div>
     </section>
-
-    <section id="predOverview" class="card span3 bot3sec">
-      <h2>Bot 3 · Predictor <span class="count" id="predAge"></span></h2>
+    <div class="anchor span3" id="b2-learning" data-b="bot2"></div>
+    <section data-b="bot2" id="b2Learn" class="card hidden span3">
+      <h2>What Bot 2 has learned </h2>
+      <div id="b2LearnBody"></div>
+    </section>
+    <div class="anchor span3" id="b2-rules" data-b="bot2"></div>
+    <section id="b2Rules" data-b="bot2" class="card span3 fold"><h2>Trading rules</h2><div id="b2RulesBody"></div></section>
+    <div class="pagehead span3" id="b3-accuracy" data-b="bot3"><h1>Bot 3 · Predictor</h1><p class="muted">Predicts where coins go next and scores itself. Never trades.</p></div>
+    <section data-b="bot3" id="predOverview" class="card span3">
+      <h2>How accurate is it? <span class="count" id="predAge"></span></h2>
       <div class="muted small" id="predNote" style="margin:-4px 0 12px"></div>
       <div class="statgrid" id="predHead"></div>
       <div id="predLive" style="margin-top:16px"></div>
-      <div id="predHist" style="margin-top:16px"></div>
     </section>
-
-    <section id="predCalib" class="card span3 bot3sec">
+    <section data-b="bot3" id="predHistCard" class="card span3 fold"><h2>Historical test results</h2><div class="muted small" style="margin:-4px 0 12px">Walk-forward tests on stored price history, scored out-of-sample.</div><div id="predHist"></div></section>
+    <section data-b="bot3" id="predCalib" class="card span3 fold">
       <h2>Accuracy over time &amp; calibration</h2>
       <div class="muted small" style="margin:-4px 0 12px">Charts use out-of-sample scores only. The dashed line on a calibration plot is perfect calibration.</div>
       <div id="predCharts"></div>
     </section>
-
-    <section id="predRecent" class="card span3 bot3sec">
+    <div class="anchor span3" id="b3-predictions" data-b="bot3"></div>
+    <section data-b="bot3" id="predRecent" class="card span3">
       <h2>Predictions vs outcomes</h2>
       <div class="muted small" style="margin:-4px 0 12px">Every call is written before the horizon passes. “Correct” means the predicted direction matched the price at the end of the horizon.</div>
       <div class="feed" id="predRecentList"></div>
     </section>
-
-    <section id="predPatterns" class="card span3 bot3sec">
-      <h2>Pattern library</h2>
-      <div class="muted small" style="margin:-4px 0 12px">Named path shapes and how often they actually went up, hit +25% before −25%, or rugged, by horizon. Historical rates are from walk-forward windows; live rates are from scored predictions after this bot started.</div>
-      <div id="predPatternsList"></div>
-    </section>
-
-    <section id="predSignals" class="card span3 bot3sec">
+    <section data-b="bot3" id="predSignals" class="card span3">
       <h2>High-confidence calls</h2>
       <div class="muted small" id="predSignalsNote" style="margin:-4px 0 12px"></div>
       <div class="feed" id="predSignalsList"></div>
     </section>
+    <div class="anchor span3" id="b3-patterns" data-b="bot3"></div>
+    <section data-b="bot3" id="predPatterns" class="card span3 fold">
+      <h2>Pattern library</h2>
+      <div class="muted small" style="margin:-4px 0 12px">Named path shapes and how often they actually went up, hit +25% before −25%, or rugged, by horizon. Historical rates are from walk-forward windows; live rates are from scored predictions after this bot started.</div>
+      <div id="predPatternsList"></div>
+    </section>
   </div>
   <footer class="foot">
-    <div><strong>Paper trading.</strong> Every number here is simulated with live GMGN prices and real fees subtracted. No real money, no accounts, nothing that trades.</div>
+    <div><strong>Paper trading.</strong> All three bots use virtual money. Prices are live and real fees and slippage are subtracted, but nothing here trades real funds. Times are Chicago time (CT).</div>
     <div class="muted small" id="liveNote"></div>
     <div class="muted small" id="srcNote"></div>
   </footer>
 </main>
 <div id="sheet" class="sheet hidden"><div class="sheet-card" id="sheetCard"></div></div>
-<script src="bots.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="bots.js?v=11"></script>
+<script src="app.js?v=11"></script>
 <script src="vendor/mqtt.min.js?v=5.10.1" defer></script>
-<script src="live.js?v=8" defer></script>
-<script src="bot2.js?v=10" defer></script>
-<script src="bot3.js?v=8" defer></script>
+<script src="live.js?v=11" defer></script>
+<script src="bot2.js?v=11" defer></script>
+<script src="bot3.js?v=11" defer></script>
+<script src="ui.js?v=11" defer></script>
 </body>
 </html>

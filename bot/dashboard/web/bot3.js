@@ -48,6 +48,7 @@
     }
     return P[name];
   }
+  window.mclB3 = () => ({ P, live, fresh: freshLive() });
   async function poll() {
     if (document.body.dataset.bot && document.body.dataset.bot !== 'bot3' && lastPoll && Date.now() - lastPoll < 60000) return;
     const entries = await Promise.all(FILES.map(async n => [n, await fetchOne(n)]));

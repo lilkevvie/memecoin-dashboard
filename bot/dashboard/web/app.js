@@ -2,6 +2,7 @@
 const $ = s => document.querySelector(s);
 const POLL_MS = 10000;
 let API = '/api/summary';  // falls back to ./summary.json when served as static files
+let trLimit = 12;
 let D = null, etag = null, lastOk = 0, decFilter = 'all', decLimit = 60, chartRange = 0;
 
 // ---------- formatting
@@ -36,7 +37,8 @@ function ago(ts) {
   if (s < 86400) return Math.floor(s/3600) + 'h ago';
   return Math.floor(s/86400) + 'd ago';
 }
-const tfmt = ts => ts ? new Date(ts*1000).toLocaleString(undefined, {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) : '–';
+const TZ = 'America/Chicago';
+const tfmt = ts => ts ? new Date(ts*1000).toLocaleString('en-US', {timeZone: TZ, month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) + ' CT' : '–';
 const short = a => a ? (a.length > 12 ? a.slice(0,4) + '…' + a.slice(-4) : a) : '';
 const tokLink = (t, inner) => t.address ? `<a class="tok" href="https://gmgn.ai/sol/token/${encodeURIComponent(t.address)}" target="_blank" rel="noopener">${inner}</a>` : inner;
 const symOf = t => esc(t.symbol || t.name || short(t.address) || '?');
@@ -48,6 +50,10 @@ function fmtVal(v) {
   if (typeof v === 'object') return JSON.stringify(v).slice(0, 60);
   return String(v).slice(0, 60);
 }
+const EXITS = {cashout_tier1: 'Took profit (tier 1)', cashout_tier2: 'Took profit (tier 2)', cashout_tier3: 'Took profit (tier 3)', dead_money_exit: 'Not moving, closed',
+  alarm_fast_drop_falling_volume: 'Fast drop on falling volume', time_exit: 'Max hold time', hard_stop: 'Stop loss', trailing_stop: 'Trailing stop', trail_stop: 'Trailing stop',
+  stop_loss: 'Stop loss', rug_exit: 'Rug alarm', liquidity_pulled: 'Liquidity pulled'};
+const exitPlain = r => String(r || '').split(/,\s*(?![^()]*\))/).filter(Boolean).map(x => { const m = x.trim().match(/^([a-z0-9_]+)(\((.*)\))?$/i); if (!m) return x.trim(); const nm = EXITS[m[1]] || (m[1].charAt(0).toUpperCase() + m[1].slice(1)).replace(/_/g, ' '); return nm + (m[3] ? ` (${m[3]})` : ''); }).join(' · ');
 const pretty = k => String(k).replace(/_/g, ' ').replace(/^([A-Z]+)\./, (m, g) => g + ' · ');
 
 // ---------- data
@@ -178,8 +184,9 @@ function render() {
   const tr = D.trades || [];
   show('#trades', tr.length > 0);
   $('#trCount').textContent = tr.length;
-  $('#trTable').innerHTML = `<thead><tr><th>Coin</th><th>Closed</th><th class="r">Entry</th><th class="r">Held</th><th class="r">In</th><th class="r">Out</th><th class="r">P&amp;L</th><th class="r">%</th><th class="r">Fees</th><th>Why</th></tr></thead><tbody>` +
-    tr.slice(0, 150).map(t => `<tr><td>${tokLink(t, `<b>${symOf(t)}</b>`)}</td><td class="muted">${tfmt(t.closed)}</td><td class="r">${price(t.entry_price)}</td><td class="r muted">${isNum(t.hold_min) ? (t.hold_min >= 60 ? (t.hold_min/60).toFixed(1) + 'h' : Math.round(t.hold_min) + 'm') : '–'}</td><td class="r">${usd(t.size_usd,2)}</td><td class="r">${usd(t.proceeds_usd,2)}</td><td class="r ${cls(t.pnl_usd)}">${susd(t.pnl_usd)}</td><td class="r ${cls(t.pnl_pct)}">${pct(t.pnl_pct)}</td><td class="r muted">${usd(t.fees,2)}</td><td class="muted">${esc(t.reason || '')}</td></tr>`).join('') + '</tbody>';
+  $('#trTable').innerHTML = `<thead><tr><th>Coin</th><th>Closed (CT)</th><th class="r">Entry price</th><th class="r">Held</th><th class="r">Bought for</th><th class="r">Sold for</th><th class="r">P&amp;L</th><th class="r">P&amp;L %</th><th class="r">Fees</th><th>Exit reason</th></tr></thead><tbody>` +
+    tr.slice(0, trLimit).map(t => `<tr><td>${tokLink(t, `<b>${symOf(t)}</b>`)}</td><td class="muted">${tfmt(t.closed)}</td><td class="r">${price(t.entry_price)}</td><td class="r muted">${isNum(t.hold_min) ? (t.hold_min >= 60 ? (t.hold_min/60).toFixed(1) + 'h' : Math.round(t.hold_min) + 'm') : '–'}</td><td class="r">${usd(t.size_usd,2)}</td><td class="r">${usd(t.proceeds_usd,2)}</td><td class="r ${cls(t.pnl_usd)}">${susd(t.pnl_usd)}</td><td class="r ${cls(t.pnl_pct)}">${pct(t.pnl_pct)}</td><td class="r muted">${usd(t.fees,2)}</td><td class="muted wide">${esc(exitPlain(t.reason))}</td></tr>`).join('') + '</tbody>';
+  show('#trMore', tr.length > 12); $('#trMore').textContent = trLimit > 12 ? 'Show fewer' : `Show all ${tr.length}`;
 
   // dataset
   const ds = D.dataset;
@@ -204,11 +211,8 @@ function render() {
   show('#modelCard', !!D.model);
   if (D.model) $('#model').innerHTML = `<div class="muted small" style="margin-bottom:8px">${esc(D.model.file)} · ${ago(D.model.updated)}</div>` + modelHtml(D.model.data || {});
 
-  // nav: hide tabs for hidden sections
-  document.querySelectorAll('#tabs a').forEach(a => { const el = $(a.getAttribute('href')); a.classList.toggle('off', !el || el.classList.contains('hidden')); });
-  if (!hasAcct) $('#tabs a[href="#overview"]').classList.add('off');
   const b = D.bot || {};
-  $('#srcNote').textContent = b.cycle ? `Bot cycle #${b.cycle} · runs every ${b.interval_min} min · last run ${tfmt(b.last_cycle)}${b.started ? ' · started ' + tfmt(b.started) : ''}${b.entries_until ? ' · practice run ends ' + tfmt(b.entries_until) : ''}` : 'Waiting for the bot\u2019s first cycle.';
+  $('#srcNote').textContent = b.cycle ? `Bot cycle #${b.cycle} · runs every ${b.interval_min < 1 ? Math.round(b.interval_min * 60) + ' s' : b.interval_min + ' min'} · last run ${tfmt(b.last_cycle)}${b.started ? ' · started ' + tfmt(b.started) : ''}${b.entries_until ? ' · practice run ends ' + tfmt(b.entries_until) : ''}` : 'Waiting for the bot\u2019s first cycle.';
   const bs = $('#botStrip');
   show(bs, !!b.cycle);
   if (b.cycle) {
@@ -279,7 +283,7 @@ function drawChart() {
   const line = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join('');
   const up = ys[ys.length-1] >= D.start_bankroll; const col = up ? '#22d39a' : '#ff5c7a';
   const grid = [0, .25, .5, .75, 1].map(f => { const v = y0 + (y1 - y0) * f; return `<line x1="${padL}" x2="${W-padR}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f2a3d"/><text x="${padL-6}" y="${Y(v)+4}" fill="#5d6a80" font-size="10.5" text-anchor="end">$${v.toFixed(v < 100 ? 2 : 0)}</text>`; }).join('');
-  const xt = [0, .5, 1].map(f => { const t = x0 + (x1 - x0) * f; return `<text x="${X(t)}" y="${H-5}" fill="#5d6a80" font-size="10.5" text-anchor="${f===0?'start':f===1?'end':'middle'}">${new Date(t*1000).toLocaleString(undefined, (x1 - x0) < 36*3600 ? {hour:'numeric', minute:'2-digit'} : {month:'short', day:'numeric', hour:'numeric'})}</text>`; }).join('');
+  const xt = [0, .5, 1].map(f => { const t = x0 + (x1 - x0) * f; return `<text x="${X(t)}" y="${H-5}" fill="#5d6a80" font-size="10.5" text-anchor="${f===0?'start':f===1?'end':'middle'}">${new Date(t*1000).toLocaleString('en-US', (x1 - x0) < 36*3600 ? {timeZone: TZ, hour:'numeric', minute:'2-digit'} : {timeZone: TZ, month:'short', day:'numeric', hour:'numeric'})}</text>`; }).join('');
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
     ${grid}${xt}<line x1="${padL}" x2="${W-padR}" y1="${Y(D.start_bankroll)}" y2="${Y(D.start_bankroll)}" stroke="#ffb547" stroke-dasharray="4 4" stroke-opacity=".6"/>
     <path d="${line}L${X(x1)},${H-padB}L${X(x0)},${H-padB}Z" fill="url(#g)"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>
@@ -327,14 +331,13 @@ function drawGauge(wr, target, s) {
 // ---------- events
 $('#decFilter').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; decFilter = b.dataset.f; decLimit = 60; document.querySelectorAll('#decFilter button').forEach(x => x.classList.toggle('on', x === b)); renderFeed(); });
 $('#feedMore').addEventListener('click', () => { decLimit += 60; renderFeed(); });
+$('#trMore').addEventListener('click', () => { trLimit = trLimit > 12 ? 12 : 1000; render(); $('#trMore').textContent = trLimit > 12 ? 'Show fewer' : 'Show all'; });
 $('#feed').addEventListener('click', e => { const r = e.target.closest('.dec'); if (r && !e.target.closest('a')) openDecision(D.decisions[+r.dataset.i]); });
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
 $('#range').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; chartRange = +b.dataset.r; document.querySelectorAll('#range button').forEach(x => x.classList.toggle('on', x === b)); drawChart(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => D && drawChart(), 150); });
-// highlight active tab while scrolling
-const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
-document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+window.mclB1 = () => D;
 document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
 setInterval(liveBadge, 1000);
 setInterval(() => { if (!document.hidden) poll(); }, POLL_MS);

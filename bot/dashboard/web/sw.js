@@ -1,7 +1,7 @@
 // Memecoin Lab service worker: app shell cached for fast start/offline;
 // live data (/api/*) always goes to the network.
-const CACHE = 'mclab-v10';
-const SHELL = ['./', 'app.css?v=8', 'app.js?v=8', 'live.js?v=8', 'bots.js?v=8', 'bot3.js?v=8', 'bot2.js?v=9', 'vendor/mqtt.min.js?v=5.10.1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'mclab-v11';
+const SHELL = ['./', 'app.css?v=11', 'app.js?v=11', 'live.js?v=11', 'bots.js?v=11', 'bot3.js?v=11', 'bot2.js?v=11', 'ui.js?v=11', 'vendor/mqtt.min.js?v=5.10.1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

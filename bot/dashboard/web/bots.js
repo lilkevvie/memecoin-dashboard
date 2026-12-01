@@ -1,50 +1,53 @@
 'use strict';
-// Bot selector: bot1 = $50 paper trader, bot2 = $10k narrative (other workstream), bot3 = Predictor.
-// Switching only shows/hides sections; it never talks to the trading engines.
+// View switcher: home (all three bots) · bot1 ($50 trader) · bot2 ($10k narrative) · bot3 (Predictor).
+// Switching only shows/hides parts of the page; it never talks to the trading engines.
 (function () {
-  const KNOWN = {
-    bot1: { label: 'Bot 1', sub: '$50 trader' },
-    bot2: { label: 'Bot 2', sub: '$10k narrative' },
-    bot3: { label: 'Bot 3', sub: 'Predictor' }
-  };
-  const BOT3_HASH = new Set(['bot3', 'predictor', 'predoverview', 'predcalib', 'predrecent', 'predpatterns', 'predsignals']);
-  const BOT2_HASH = new Set(['bot2', 'bot2coming', 'narrative']);
-
+  const VIEWS = ['home', 'bot1', 'bot2', 'bot3'];
+  const FIRST = { home: 'home', bot1: 'b1-account', bot2: 'b2-account', bot3: 'b3-accuracy' };
+  function viewOfHash() {
+    const h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    if (!h) return null;
+    if (VIEWS.includes(h.toLowerCase())) return h.toLowerCase();
+    const el = document.getElementById(h);
+    const host = el && el.closest('[data-b]');
+    if (host && VIEWS.includes(host.dataset.b)) return host.dataset.b;
+    const l = h.toLowerCase();                       // old links (#predOverview, #b2Trades, #overview …)
+    if (l.startsWith('pred')) return 'bot3';
+    if (l.startsWith('b2') || l === 'narrative') return 'bot2';
+    return null;
+  }
   function current() {
-    const h = (location.hash || '').replace(/^#/, '').toLowerCase();
-    if (BOT3_HASH.has(h) || h.startsWith('pred')) return 'bot3';
-    if (BOT2_HASH.has(h) || h.startsWith('b2')) return 'bot2';
+    const v = viewOfHash(); if (v) return v;
     const q = new URLSearchParams(location.search).get('bot');
-    if (q && KNOWN['bot' + q]) return 'bot' + q;
-    if (q && KNOWN[q]) return q;
-    try { const s = localStorage.getItem('mcl-bot'); if (s && KNOWN[s]) return s; } catch (e) {}
-    return 'bot1';
+    if (q && VIEWS.includes('bot' + q)) return 'bot' + q;
+    if (q && VIEWS.includes(q)) return q;
+    return 'home';
   }
   function apply(id, fromUser) {
-    if (!KNOWN[id]) id = 'bot1';
+    if (!VIEWS.includes(id)) id = 'home';
+    const changed = document.body.dataset.bot !== id;
     document.body.dataset.bot = id;
-    document.querySelectorAll('#botNav button').forEach(b => b.classList.toggle('on', b.dataset.bot === id));
-    try { localStorage.setItem('mcl-bot', id); } catch (e) {}
+    document.querySelectorAll('#botNav button').forEach(b => { const on = b.dataset.bot === id; b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'page' : 'false'); });
     if (fromUser) {
-      const first = id === 'bot3' ? 'predOverview' : id === 'bot2' ? 'bot2Coming' : 'overview';
-      const el = document.getElementById(first);
-      if (el) {
-        if (location.hash !== '#' + first) history.replaceState(null, '', '#' + first);
-        el.scrollIntoView({ block: 'start' });
-      }
+      const hash = id === 'home' ? '#home' : '#' + id;
+      if (location.hash !== hash) history.pushState(null, '', hash);
+      window.scrollTo({ top: 0 });
     }
-    document.dispatchEvent(new CustomEvent('botchange', { detail: { bot: id } }));
+    if (changed || fromUser) document.dispatchEvent(new CustomEvent('botchange', { detail: { bot: id } }));
   }
   window.mclSetBot = apply;
   window.mclBot = current;
-  document.addEventListener('DOMContentLoaded', () => {
-    const nav = document.getElementById('botNav');
-    if (nav) nav.addEventListener('click', e => {
-      const b = e.target.closest('button');
-      if (!b || !b.dataset.bot) return;
-      apply(b.dataset.bot, true);
-    });
-    apply(current(), false);
+  document.addEventListener('click', e => {
+    const b = e.target.closest('#botNav button[data-bot], [data-go]');
+    if (!b) return;
+    e.preventDefault();
+    apply(b.dataset.bot || b.dataset.go, true);
   });
-  window.addEventListener('hashchange', () => apply(current(), false));
+  document.addEventListener('DOMContentLoaded', () => {
+    apply(current(), false);
+    const h = (location.hash || '').slice(1);
+    if (h && !VIEWS.includes(h.toLowerCase())) { const el = document.getElementById(h); if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 50); }
+  });
+  window.addEventListener('hashchange', () => { apply(current(), false); });
+  window.addEventListener('popstate', () => { apply(current(), false); });
 })();

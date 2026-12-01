@@ -1,7 +1,7 @@
 {
   "name": "Memecoin Lab \u2014 Paper Trading",
   "short_name": "Memecoin Lab",
-  "description": "Live dashboard for the memecoin paper-trading bot: equity, trades, thoughts, watchlist and rugs caught.",
+  "description": "Live dashboard for three memecoin paper-trading bots: a $50 trader, a $10k narrative trader and a predictor.",
   "id": "./",
   "start_url": "./?source=pwa",
   "scope": "./",
@@ -11,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#0b0f17",
-  "theme_color": "#0b0f17",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
   "categories": [
     "finance"
   ],

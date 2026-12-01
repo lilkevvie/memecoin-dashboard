@@ -22,8 +22,11 @@
   const active = () => document.body.dataset.bot === 'bot2';
   const SECS = ['bot2Coming', 'b2Positions', 'b2Trades', 'b2Narr', 'b2Learn', 'b2Sources'];
 
+  let b2Lim = 12;
+  document.addEventListener('click', e => { if (e.target && e.target.id === 'b2More') { b2Lim = b2Lim > 12 ? 12 : 1000; lastRender = 0; render(); } });
+  window.mclB2 = () => ({ S, live, fresh: fresh() });
   async function poll() {
-    if (!active() && S) return;
+    if (!active() && S && document.body.dataset.bot !== 'home') return;
     for (const b of (base ? [base] : BASES)) {
       try {
         const r = await fetch(b + 'summary.json?t=' + Math.floor(Date.now() / 30000), {cache: 'no-cache'});
@@ -48,72 +51,102 @@
       <div class="muted small">dashed line = $10,000 start · ${pts.length} points</div>`;
   }
 
+  const CT = ts => ts ? new Date(ts * 1000).toLocaleString('en-US', {timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit'}) : '–';
+  const SRC = {geckoterminal_trending: 'GeckoTerminal trending', jupiter_lists: 'Jupiter token lists', jupiter_search: 'Jupiter search',
+    dexscreener_prices: 'DexScreener prices', dexscreener_profiles: 'DexScreener profiles', geckoterminal_token_info: 'GeckoTerminal coin descriptions',
+    pumpfun_ipfs_metadata: 'pump.fun descriptions', fxtwitter: 'X profiles & posts (fxtwitter)', x_signals_side_channel: "Kevin's X search feed"};
+  const CAT = {meme_trend: 'Meme / trend', ai: 'AI', animal: 'Animal', political: 'Political', celebrity: 'Celebrity', culture: 'Culture',
+    finance: 'Finance', news: 'News', charity: 'Charity', character: 'Character / mascot', unknown: 'Unlabeled'};
+  const cat = c => CAT[c] || (c ? String(c).replace(/_/g, ' ') : '–');
+  const EXIT = [[/^stop/, 'Stop loss'], [/^take_profit_1/, 'Sold half at profit'], [/^take_profit_2/, 'Take profit'], [/^trail_stop/, 'Trailing stop'],
+    [/^back_to_entry/, 'Back to entry'], [/^time_flat/, 'Flat too long'], [/^max_hold/, 'Max hold time'], [/^alarm_liquidity/, 'Liquidity pulled'],
+    [/^alarm_price/, 'Price collapse'], [/^stale/, 'No price data']];
+  const exitTxt = r => { const last = String(r || '').split('|').slice(-1)[0].trim(); const m = EXIT.find(([re]) => re.test(last)); const val = (last.match(/\(([-+]?[\d.]+%)/) || [])[1]; return m ? m[1] + (val ? ` (${val.replace('-', '−')})` : '') : last.replace(/_/g, ' '); };
+  const FEAT = {vol_ratio: '5-min volume vs hourly pace', bs_ratio: 'buys vs sells (5 min)', chg_m5: '5-min price change', chg_h1: '1-hour price change', chg_h6: '6-hour price change',
+    liq_usd: 'pool liquidity', mcap_usd: 'market cap', mcap_liq_ratio: 'market cap / pool', rise_1m: 'rise in the last minute', holders: 'holders', top_holders_pct: 'top-holder share',
+    organic_buy_share: 'organic buy share', net_buyers_5m: 'net buyers (5 min)', pair_age_min: 'pool age', social_score: 'social score', x_followers: 'X followers', desc_words: 'description length'};
+  const feat = f => FEAT[f] || (String(f).startsWith('cat_') ? 'narrative: ' + cat(String(f).slice(4)) : String(f).replace(/_/g, ' '));
+  const bars = list => { if (!list.length) return '<div class="muted small">Nothing yet.</div>'; const mx = Math.max(...list.map(x => x[1])); return '<div class="bars">' + list.map(([k, v]) => `<div class="brow"><span class="n" title="${esc(k)}">${esc(k)}</span><span class="t"><i style="width:${(v / mx * 100).toFixed(1)}%"></i></span><span class="c">${v.toLocaleString('en-US')}</span></div>`).join('') + '</div>'; };
+  const cleanSkip = k => { const t = String(k).replace(/[\d.]+%?/g, '').replace(/^trigger:\s*/, '').replace(/\s+/g, ' ').trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
+
   function render() {
-    if (Date.now() - lastRender < 400) return; lastRender = Date.now();
+    if (Date.now() - lastRender < 400) { clearTimeout(render.t); render.t = setTimeout(render, 450); return; } lastRender = Date.now();
     const on = active();
-    SECS.forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('hidden', !on); });
+    SECS.concat(['b2Rules']).forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('hidden', !on); });
     if (!on) return;
     const A = Object.assign({}, (S && S.account) || {}, fresh() ? live.account : {});
     const cfg = (S && S.config) || {};
-    const when = fresh() ? '<span class="up">live</span>' : S ? 'snapshot ' + ago(tsOf(S.generated_at)) : 'waiting for the first snapshot…';
-    $('#b2Age').innerHTML = when;
+    $('#b2Age').innerHTML = fresh() ? '<span class="up">live</span>' : S ? 'updated ' + ago(tsOf(S.generated_at)) : 'loading…';
+    const note = $('#b2Note'); if (note) note.classList.add('hidden');
     $('#b2Head').innerHTML = [
-      stat('Virtual equity', usd(A.equity), `<span class="${cls(A.pnl_usd)}">${sgn(A.pnl_usd)} (${pc(A.pnl_pct, 2)})</span> vs $10,000`),
-      stat('Cash', usd(A.cash, 0), `${usd(A.positions_value, 0)} in ${A.open_positions ?? 0} open trades`),
-      stat('Trades / hour', (A.entries_last_hour ?? '–').toLocaleString(), `${A.entries_last_10m ?? 0} in the last 10 min`),
-      stat('Closed trades', (A.closed_trades ?? 0).toLocaleString(), A.win_rate == null ? 'win rate after the first exits' : `win rate ${(A.win_rate * 100).toFixed(1)}%`),
-      stat('Realized P&L', `<span class="${cls(A.realized_pnl)}">${sgn(A.realized_pnl)}</span>`, `fees + slippage paid ${usd(A.fees_paid, 0)}`),
-      stat('Volume traded', usd(A.volume_usd, 0), `${A.shadows_open ?? 0} no-money shadow trades open`)].join('');
-    $('#b2Note').textContent = `Separate $10,000 practice book (does not share cash with Bot 1). Up to ~${Math.round((cfg.size_pct_equity || 0.015) * 100 * 10) / 10}% of equity per trade and never more than ${((cfg.size_pct_liq || 0.005) * 100).toFixed(1)}% of the pool (pools ≥ $${Math.round((cfg.min_liq || 30000) / 1000)}k), so a trade is ~$150. Exits: stop ${Math.round((cfg.stop || -0.1) * 100)}%, half at +${Math.round((cfg.tp1 || 0.12) * 100)}%, rest on a ${Math.round((cfg.trail || 0.07) * 100)}% trail or +${Math.round((cfg.tp2 || 0.3) * 100)}%, ${cfg.flat_min ? `out if flat after ${cfg.flat_min} min, ` : ''}max ${cfg.max_hold_min || 120} min, ${cfg.cooldown_min || 120}-min cooldown per coin. Entries need +8% in 5 min with buys ≥ 1.5× sells (looser triggers lost money after fees in the backtest). Same fees/slippage model as Bot 1.`;
+      stat('Equity', usd(A.equity), `<span class="${cls(A.pnl_usd)}">${sgn(A.pnl_usd)} (${pc(A.pnl_pct, 1)})</span> vs $10,000 start`),
+      stat('Cash', usd(A.cash, 0), `${usd(A.positions_value, 0)} in ${A.open_positions ?? 0} open positions`),
+      stat('Closed trades', (A.closed_trades ?? 0).toLocaleString('en-US'), A.win_rate == null ? 'win rate after the first exits' : `win rate ${(A.win_rate * 100).toFixed(1)}%`),
+      stat('Realized P&L', `<span class="${cls(A.realized_pnl)}">${sgn(A.realized_pnl, 0)}</span>`, `fees + slippage ${usd(A.fees_paid, 0)}`),
+      stat('Entries last hour', (A.entries_last_hour ?? '–').toLocaleString('en-US'), `${A.entries_last_10m ?? 0} in the last 10 min`),
+      stat('Volume traded', usd(A.volume_usd, 0), `${A.shadows_open ?? 0} practice "shadow" trades open`)].join('');
     $('#b2Chart').innerHTML = spark(S && S.equity_curve);
+    // rules (plain English, from the live config)
+    const P2 = v => isNum(v) ? Math.round(v * 100) + '%' : '–';
+    $('#b2RulesBody').innerHTML = `<dl class="rules">
+      <div><dt>Size per trade</dt><dd>up to ${P2(cfg.size_pct_equity)} of equity and never more than ${((cfg.size_pct_liq || 0.005) * 100).toFixed(1)}% of the pool (about $150)</dd></div>
+      <div><dt>Which coins</dt><dd>pools of at least $${Math.round((cfg.min_liq || 30000) / 1000)}k that pass every safety check (mint and freeze revoked, holder spread, no rug history)</dd></div>
+      <div><dt>Entry</dt><dd>price up 8–30% in 5 minutes with buys at least 1.5× sells</dd></div>
+      <div><dt>Stop loss</dt><dd>${P2(cfg.stop)}</dd></div>
+      <div><dt>Take profit</dt><dd>sell half at +${P2(cfg.tp1)}, the rest on a ${P2(cfg.trail)} trailing stop or at +${P2(cfg.tp2)}</dd></div>
+      <div><dt>Time limits</dt><dd>${cfg.flat_min ? `exit if flat after ${cfg.flat_min} min, ` : ''}max ${cfg.max_hold_min || 120} min per trade, ${cfg.cooldown_min || 120}-min wait before re-buying the same coin</dd></div>
+      <div><dt>Costs</dt><dd>same fees and slippage model as Bot 1</dd></div></dl>`;
     // positions
     const P = (fresh() && live.positions && live.positions.length) ? live.positions : ((S && S.positions) || []);
     $('#b2PosCount').textContent = A.open_positions ?? P.length;
-    $('#b2Pos').innerHTML = P.length ? `<div class="table-wrap"><table class="tbl"><tr><th>Coin</th><th>Story</th><th class="r">Size</th><th class="r">P&L</th><th class="r">Age</th><th class="r">Pool</th></tr>` +
-      P.map(p => `<tr><td>${tok(p.a, p.sym)}${p.tp1 ? ' <span class="pill paper">½ sold</span>' : ''}</td><td class="muted">${esc(p.cat || '')}</td><td class="r">${usd(p.cost, 0)}</td>
-        <td class="r ${cls(p.pnl_pct)}">${pc(p.pnl_pct)}</td><td class="r">${isNum(p.age_min) ? p.age_min.toFixed(0) + 'm' : '–'}</td><td class="r">${isNum(p.liq) ? '$' + Math.round(p.liq / 1000) + 'k' : '–'}</td></tr>`).join('') + '</table></div>'
-      : '<div class="muted small">No open trades right now.</div>';
+    $('#b2Pos').innerHTML = P.length ? `<div class="table-wrap"><table class="tbl"><thead><tr><th>Coin</th><th>Narrative</th><th class="r">Size</th><th class="r">P&amp;L</th><th class="r">Held</th><th class="r">Pool</th></tr></thead><tbody>` +
+      P.map(p => `<tr><td>${tok(p.a, p.sym)}${p.tp1 ? ' <span class="tag">half sold</span>' : ''}</td><td class="muted">${esc(cat(p.cat))}</td><td class="r">${usd(p.cost, 0)}</td>
+        <td class="r ${cls(p.pnl_pct)}">${pc(p.pnl_pct)}</td><td class="r">${isNum(p.age_min) ? p.age_min.toFixed(0) + ' min' : '–'}</td><td class="r">${isNum(p.liq) ? '$' + Math.round(p.liq / 1000) + 'k' : '–'}</td></tr>`).join('') + '</tbody></table></div>'
+      : '<div class="empty">No open positions right now.</div>';
     // trades
     const T = (S && S.trades) || [];
-    $('#b2TrCount').textContent = (A.closed_trades ?? T.length).toLocaleString();
-    $('#b2Tr').innerHTML = T.length ? `<div class="table-wrap"><table class="tbl"><tr><th>Coin</th><th>Story</th><th class="r">Size</th><th class="r">P&L</th><th class="r">Held</th><th>Exit</th><th class="r">Closed</th></tr>` +
-      T.slice(0, 80).map(t => { const p = n(t.pnl_usd), pp = n(t.pnl_pct); return `<tr><td>${tok(t.address, t.symbol)}</td><td class="muted">${esc(t.category || '')}</td><td class="r">${usd(n(t.cost_usd), 0)}</td>
-        <td class="r ${cls(p)}">${sgn(p)} <span class="muted small">${isNum(pp) ? pc(pp * 100) : ''}</span></td><td class="r">${n(t.hold_minutes) ?? '–'}m</td><td class="muted small">${esc(String(t.exit_reasons || '').split('|').slice(-1)[0])}</td><td class="r muted small">${ago(tsOf(t.closed_at))}</td></tr>`; }).join('') + '</table></div>'
-      : '<div class="muted small">No closed trades yet.</div>';
+    $('#b2TrCount').textContent = (A.closed_trades ?? T.length).toLocaleString('en-US');
+    $('#b2Tr').innerHTML = T.length ? `<div class="table-wrap"><table class="tbl"><thead><tr><th>Coin</th><th>Narrative</th><th class="r">Size</th><th class="r">P&amp;L</th><th class="r">P&amp;L %</th><th class="r">Held</th><th>Exit reason</th><th class="r">Closed (CT)</th></tr></thead><tbody>` +
+      T.slice(0, b2Lim).map(t => { const p = n(t.pnl_usd), pp = n(t.pnl_pct); return `<tr><td>${tok(t.address, t.symbol)}</td><td class="muted">${esc(cat(t.category))}</td><td class="r">${usd(n(t.cost_usd), 0)}</td>
+        <td class="r ${cls(p)}">${sgn(p)}</td><td class="r ${cls(pp)}">${isNum(pp) ? pc(pp * 100) : '–'}</td><td class="r">${n(t.hold_minutes) ?? '–'} min</td><td class="muted wide">${esc(exitTxt(t.exit_reasons))}</td><td class="r muted">${CT(tsOf(t.closed_at))}</td></tr>`; }).join('') + '</tbody></table></div>'
+      + (T.length > 12 ? `<button class="more" id="b2More">${b2Lim > 12 ? 'Show fewer' : 'Show all ' + T.length}</button>` : '')
+      : '<div class="empty">No closed trades yet.</div>';
     // narratives
     const L = (S && S.learning) || {}, NR = L.narratives || {}, ob = (S && S.open_by_category) || {};
-    const cats = Object.keys(Object.assign({}, NR, ob)).sort((a, b) => ((NR[b] || {}).real || {}).n - ((NR[a] || {}).real || {}).n || 0);
-    $('#b2NarrT').innerHTML = cats.length ? `<div class="table-wrap"><table class="tbl"><tr><th>Narrative</th><th class="r">Open</th><th class="r">Trades</th><th class="r">Win</th><th class="r">Avg P&L</th><th class="r">Shadows</th><th class="r">Shadow avg</th></tr>` +
-      cats.map(c => { const r = (NR[c] || {}).real || {}, s = (NR[c] || {}).shadow || {}; return `<tr><td>${esc(c)}</td><td class="r">${ob[c] || 0}</td><td class="r">${r.n || 0}</td><td class="r">${r.n ? (r.win_rate * 100).toFixed(0) + '%' : '–'}</td>
-        <td class="r ${cls(r.avg_pnl_pct)}">${r.n ? pc(r.avg_pnl_pct) : '–'}</td><td class="r">${s.n || 0}</td><td class="r ${cls(s.avg_pnl_pct)}">${s.n ? pc(s.avg_pnl_pct) : '–'}</td></tr>`; }).join('') + '</table></div>'
-      : '<div class="muted small">Narrative stats appear after the first trades close.</div>';
+    const cats = Object.keys(Object.assign({}, NR, ob)).sort((a, b) => (((NR[b] || {}).real || {}).n || 0) - (((NR[a] || {}).real || {}).n || 0));
+    $('#b2NarrT').innerHTML = cats.length ? `<div class="table-wrap"><table class="tbl"><thead><tr><th>Narrative</th><th class="r">Open now</th><th class="r">Trades</th><th class="r">Win rate</th><th class="r">Avg P&amp;L</th><th class="r">Practice trades</th><th class="r">Practice avg</th></tr></thead><tbody>` +
+      cats.map(c => { const r = (NR[c] || {}).real || {}, s = (NR[c] || {}).shadow || {}; return `<tr><td><b>${esc(cat(c))}</b></td><td class="r">${ob[c] || 0}</td><td class="r">${r.n || 0}</td><td class="r">${r.n ? (r.win_rate * 100).toFixed(0) + '%' : '–'}</td>
+        <td class="r ${cls(r.avg_pnl_pct)}">${r.n ? pc(r.avg_pnl_pct) : '–'}</td><td class="r">${s.n || 0}</td><td class="r ${cls(s.avg_pnl_pct)}">${s.n ? pc(s.avg_pnl_pct) : '–'}</td></tr>`; }).join('') + '</tbody></table></div>'
+      : '<div class="empty">Narrative stats appear after the first trades close.</div>';
     // learning
     const m = L.model || {}, st = L.stats || {};
     const rules = (L.rules || []);
     $('#b2LearnBody').innerHTML = `<div class="statgrid">${[
-      stat('Labeled rows', (st.rows ?? 0).toLocaleString(), `${st.real_rows ?? 0} real trades + shadows`),
-      stat('Model', esc(m.status || 'waiting'), m.auc_test != null ? `test AUC ${m.auc_test} · social share ${m.social_weight_share != null ? Math.round(m.social_weight_share * 100) + '%' : '–'}` : esc(m.why || '')),
-      stat('Rules active', st.rules_active ?? 0, `${st.rules_probation ?? 0} on probation`),
+      stat('Trades learned from', (st.rows ?? 0).toLocaleString('en-US'), `${st.real_rows ?? 0} real + practice trades`),
+      stat('Model', esc(m.status || 'waiting'), m.auc_test != null ? `test score ${m.auc_test} · social weight ${m.social_weight_share != null ? Math.round(m.social_weight_share * 100) + '%' : '–'}` : 'needs more trades'),
+      stat('Rules switched on', st.rules_active ?? 0, `${st.rules_probation ?? 0} being tested`),
       stat('Blocked deployers', st.blocked_creators ?? 0, 'after rug-type exits')].join('')}</div>
-      ${m.top_factors ? '<div class="label" style="margin-top:14px">What the model weighs most</div><div class="feed" style="max-height:none">' + m.top_factors.map(f => `<div class="small"><span class="${f.direction === 'helps' ? 'up' : 'down'}">${f.direction}</span> · ${esc(f.feature)} <span class="muted">(${f.kind}, ${f.weight})</span></div>`).join('') + '</div>' : ''}
-      ${m.why ? `<div class="muted small" style="margin-top:8px">${esc(m.why)}${m.test_avg_pnl_all_pct != null ? ` · out-of-sample: all ${pc(m.test_avg_pnl_all_pct)} vs kept ${pc(m.test_avg_pnl_kept_pct)}` : ''}</div>` : ''}
-      <div class="label" style="margin-top:14px">Rules</div>
-      ${rules.length ? rules.map(r => `<div class="rule small"><span class="rst ${esc(r.status)}">${esc(r.status)}</span> ${esc(r.id)} · ${esc(r.plain)}</div>`).join('') : '<div class="muted small">No rules yet. Each losing trade proposes one; it is used only after it holds up on older and newer trades.</div>'}
-      <div class="label" style="margin-top:14px">Latest post-mortems</div>
-      ${(L.postmortems || []).slice(0, 8).map(p => `<div class="small"><span class="${cls(p.pnl_usd)}">${sgn(p.pnl_usd)}</span> ${esc(p.symbol)} <span class="muted">(${esc(p.category || '')})</span> · ${esc(p.lesson)}</div>`).join('') || '<div class="muted small">None yet.</div>'}`;
-    // research sources + X side channel + activity
+      ${m.why ? `<p class="muted small">${esc(m.why)}${m.test_avg_pnl_all_pct != null ? ` · out-of-sample: all ${pc(m.test_avg_pnl_all_pct)} vs kept ${pc(m.test_avg_pnl_kept_pct)}` : ''}</p>` : ''}
+      ${m.top_factors ? '<h3 class="sub">What the model weighs most</h3><ul class="plain">' + m.top_factors.map(f => `<li><span class="${f.direction === 'helps' ? 'up' : 'down'}">${f.direction === 'helps' ? 'helps' : 'hurts'}</span> ${esc(feat(f.feature))} <span class="muted">(${esc(f.kind)})</span></li>`).join('') + '</ul>' : ''}
+      <h3 class="sub">Rules</h3>
+      ${rules.length ? rules.map(r => `<div class="rule"><span class="rst ${esc(r.status)}">${esc(r.status)}</span><div>${esc(r.plain)}</div></div>`).join('') : '<div class="muted small">No rules yet. Each losing trade proposes one; it is only used after it holds up on older and newer trades.</div>'}
+      <h3 class="sub">Latest lessons</h3>
+      ${(L.postmortems || []).slice(0, 6).map(p => `<div class="rule"><span class="${cls(p.pnl_usd)} num">${sgn(p.pnl_usd)}</span><div><b>${esc(p.symbol)}</b> <span class="muted">${esc(cat(p.category))}</span> · ${esc(p.lesson)}</div></div>`).join('') || '<div class="muted small">None yet.</div>'}`;
+    // research sources + X feed + activity
     const src = (S && S.sources) || {}, x = (S && S.x_side_channel) || {}, sk = (S && S.skip_reasons) || {};
     const E = Object.assign({}, (S && S.engine) || {}, fresh() ? live.engine : {});
+    const agg = {}; Object.entries(sk).forEach(([k, v]) => { const c = cleanSkip(k); agg[c] = (agg[c] || 0) + v; });
     $('#b2SrcBody').innerHTML = `<div class="statgrid">${[
-      stat('Coins watched', (E.universe ?? '–').toLocaleString(), `${E.fresh_20s ?? '–'} priced in the last 20s`),
-      stat('Own price calls', `${E.dex_req_per_min ?? 0}/min`, 'DexScreener (shares the free feeds with Bot 1)'),
-      stat('X search feed', x.coins ? `${x.coins} coins` : 'not connected', x.updated_at ? 'updated ' + ago(tsOf(x.updated_at)) : 'waiting for x_signals.json'),
-      stat('Checks so far', (E.evals_total ?? 0).toLocaleString(), `up ${E.uptime_min ?? 0} min`)].join('')}</div>
-      <div class="table-wrap" style="margin-top:12px"><table class="tbl"><tr><th>Free source</th><th class="r">OK</th><th class="r">Errors</th><th>Last error</th></tr>${Object.entries(src).map(([k, v]) => `<tr><td>${esc(k.replace(/_/g, ' '))}</td><td class="r">${v.ok}</td><td class="r">${v.errors}</td><td class="muted small">${esc(v.last_error || '')}</td></tr>`).join('')}</table></div>
-      <div class="label" style="margin-top:14px">Why coins were skipped</div>
-      ${Object.entries(sk).map(([k, v]) => `<div class="small">${esc(k)} <span class="muted">× ${v.toLocaleString()}</span></div>`).join('') || '<div class="muted small">–</div>'}
-      <div class="label" style="margin-top:14px">Latest activity</div>
-      <div class="feed">${(((fresh() && live.recent) || (S && S.recent)) || []).slice(0, 25).map(d => `<div class="small"><span class="badge ${d.verdict === 'buy' ? 'b-buy' : 'b-skip'}">${esc(d.verdict)}</span> ${tok(d.address, d.symbol)} · ${esc(d.reason)} <span class="muted">${ago(d.ts)}</span></div>`).join('')}</div>`;
+      stat('Coins watched', (E.universe ?? '–').toLocaleString('en-US'), `${E.fresh_20s ?? '–'} priced in the last 20 s`),
+      stat('X search feed', x.coins ? `${x.coins} coins` : 'no data yet', x.updated_at ? 'updated ' + ago(tsOf(x.updated_at)) : 'checked every 5 min'),
+      stat('Coins checked', (E.evals_total ?? 0).toLocaleString('en-US'), `engine up ${E.uptime_min ?? 0} min`),
+      stat('Price requests', `${E.dex_req_per_min ?? 0} / min`, 'DexScreener')].join('')}</div>
+      <h3 class="sub">Free data sources</h3>
+      <div class="table-wrap"><table class="tbl"><thead><tr><th>Source</th><th class="r">Worked</th><th class="r">Failed</th><th>Last problem</th></tr></thead><tbody>${Object.entries(src).map(([k, v]) => `<tr><td>${esc(SRC[k] || k.replace(/_/g, ' '))}</td><td class="r">${(v.ok || 0).toLocaleString('en-US')}</td><td class="r ${v.errors ? 'down' : ''}">${v.errors || 0}</td><td class="muted">${esc((v.last_error || '').replace(/^HTTPError: HTTP Error /, 'HTTP ')) || '–'}</td></tr>`).join('')}</tbody></table></div>
+      <h3 class="sub">Why coins were skipped</h3>
+      ${bars(Object.entries(agg).sort((a, b) => b[1] - a[1]).slice(0, 10))}
+      <h3 class="sub">Latest decisions</h3>
+      <div class="feed">${(((fresh() && live.recent) || (S && S.recent)) || []).slice(0, 20).map(d => `<div class="dec"><span class="badge ${d.verdict === 'buy' ? 'b-buy' : 'b-skip'}">${esc(d.verdict)}</span><div><div class="meta"><span><b>${tok(d.address, d.symbol)}</b></span><span>${ago(d.ts)}</span></div><div class="why">${esc(d.reason)}</div></div></div>`).join('') || '<div class="muted small">–</div>'}</div>`;
   }
 
   function connect() {
