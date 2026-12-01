@@ -14,8 +14,9 @@
   const age = ts => { if (!ts) return 'no data yet'; const s = Math.max(0, Date.now() / 1000 - ts); return s < 60 ? Math.floor(s) + 's ago' : s < 3600 ? Math.floor(s / 60) + ' min ago' : s < 86400 ? Math.floor(s / 3600) + ' h ago' : Math.floor(s / 86400) + ' d ago'; };
   const ct = ts => ts ? new Date(ts * 1000).toLocaleString('en-US', {timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit'}) + ' CT' : '';
   // live = pushed within 2 min, recent = latest 10-min snapshot, stale = older than 30 min
-  const state = ts => !ts ? 'off' : (Date.now() / 1000 - ts) < 120 ? 'live' : (Date.now() / 1000 - ts) < 1800 ? 'recent' : 'stale';
-  const stateTxt = { live: 'Live', recent: 'Snapshot', stale: 'Stale', off: 'Waiting' };
+  // st-live = realtime feed (< 30 s), st-fresh = updated in the last 15 min, st-recent = < 30 min, st-stale = older
+  const state = ts => { if (!ts) return 'st-off'; const a = Date.now() / 1000 - ts; return a < 30 ? 'st-live' : a < 900 ? 'st-fresh' : a < 1800 ? 'st-recent' : 'st-stale'; };
+  const stTxt = ts => { const s = state(ts); return s === 'st-live' ? 'Live' : s === 'st-off' ? 'Waiting for data' : s === 'st-stale' ? 'Stale · ' + age(ts) : 'Updated ' + age(ts); };
 
   function bot1() {
     const D = (typeof window.mclB1 === 'function') ? window.mclB1() : null;
@@ -44,8 +45,8 @@
 
   function moneyCard(id, name, sub, b, extra) {
     const st = state(b && b.ts);
-    if (!b) return `<div class="bc-top"><span class="bc-name">${name}</span><span class="stpill off">Loading…</span></div><div class="bc-sub muted">${sub}</div>`;
-    return `<div class="bc-top"><span class="bc-name">${name}</span><span class="stpill ${st}"><i></i>${stateTxt[st]} · ${age(b.ts)}</span></div>
+    if (!b) return `<div class="bc-top"><span class="bc-name">${name}</span><span class="stpill st-off">Loading…</span></div><div class="bc-sub muted">${sub}</div>`;
+    return `<div class="bc-top"><span class="bc-name">${name}</span><span class="stpill ${st}"><i></i>${stTxt(b.ts)}</span></div>
       <div class="bc-sub muted">${sub}</div>
       <div class="bc-main"><span class="bc-big">${money(b.equity, b.equity >= 1000 ? 0 : 2)}</span>
         <span class="bc-delta ${cls(b.pnl)}">${smoney(b.pnl, Math.abs(b.pnl || 0) >= 1000 ? 0 : 2)} <span>(${spct(b.pnlPct)})</span></span></div>
@@ -61,9 +62,9 @@
   function predCard(b) {
     const name = 'Bot 3 · Predictor', sub = 'Predicts price moves and scores itself. Never trades.';
     const st = state(b && b.ts);
-    if (!b) return `<div class="bc-top"><span class="bc-name">${name}</span><span class="stpill off">Loading…</span></div><div class="bc-sub muted">${sub}</div>`;
+    if (!b) return `<div class="bc-top"><span class="bc-name">${name}</span><span class="stpill st-off">Loading…</span></div><div class="bc-sub muted">${sub}</div>`;
     const accOk = isNum(b.acc) && isNum(b.base) ? b.acc > b.base : null, brOk = isNum(b.brier) && isNum(b.bbrier) ? b.brier < b.bbrier : null;
-    return `<div class="bc-top"><span class="bc-name">${name}</span><span class="stpill ${st}"><i></i>${stateTxt[st]} · ${age(b.ts)}</span></div>
+    return `<div class="bc-top"><span class="bc-name">${name}</span><span class="stpill ${st}"><i></i>${stTxt(b.ts)}</span></div>
       <div class="bc-sub muted">${sub}</div>
       <div class="bc-main"><span class="bc-big">${isNum(b.acc) ? (b.acc * 100).toFixed(1) + '%' : '–'}</span>
         <span class="bc-delta ${accOk === null ? 'flat' : accOk ? 'up' : 'down'}">${isNum(b.base) ? 'vs ' + (b.base * 100).toFixed(1) + '% baseline' : 'no live scores yet'}</span></div>
