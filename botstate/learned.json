@@ -1,0 +1,1213 @@
+{
+ "updated_at": 1796504316,
+ "blocked_creators": {
+  "2ewGMLdbEjsVJb5fivVfjCDVyCE6EvzyWwFxpahhuttw": {
+   "ts": 1796037083,
+   "why": "rug-type exit (alarm_dev_sold_or_moved)",
+   "trade_id": 11,
+   "symbol": "PTY"
+  }
+ },
+ "blocked_tokens": {
+  "AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT": {
+   "until": 1796278413,
+   "why": "lost -0.91 on trade #6",
+   "symbol": "STEADY"
+  },
+  "Ao6rgPZBa12yHaT6Eaa7W35qDq1Zx3xuvKiNXmppump": {
+   "until": 1796296283,
+   "why": "lost -1.05 on trade #11",
+   "symbol": "PTY"
+  },
+  "hf34pZHnV4entu9bdp4pFEmeKpivEUeSUhASgWopump": {
+   "until": 1796298737,
+   "why": "lost -0.48 on trade #7",
+   "symbol": "MUMU"
+  },
+  "EdhTCqUxXRWQcUd5Fonyz9rapHAB6mABAuVkmPrtpump": {
+   "until": 1796304199,
+   "why": "lost -0.78 on trade #8",
+   "symbol": "UNITY"
+  },
+  "4Cnk9EPnW5ixfLZatCPJjDB1PUtcRpVVgTQukm9epump": {
+   "until": 1796304433,
+   "why": "lost -1.17 on trade #9",
+   "symbol": "DADDY"
+  },
+  "7R4MP6VX7n3RMNhL9zsk5Zu5ibZvwq8npUYnRq7epump": {
+   "until": 1796304631,
+   "why": "lost -2.60 on trade #10",
+   "symbol": "Singularity"
+  },
+  "A8S9fxEkm1Fy17HUT13xNnKvUuSDk5JMn4XkNgfgpump": {
+   "until": 1796305413,
+   "why": "lost -1.84 on trade #14",
+   "symbol": "SUMI"
+  },
+  "B8bkqfwkisTKcEQHpVZp5YeH5Wii2GWzjRiK4f7Cpump": {
+   "until": 1796311201,
+   "why": "lost -2.72 on trade #13",
+   "symbol": "BABOON"
+  },
+  "ckBHNWPaobDmTV99G3ntR3f258g5m9Lr2Lin9mxpump": {
+   "until": 1796311227,
+   "why": "lost -3.54 on trade #16",
+   "symbol": "JAMCAT"
+  },
+  "PwHLtUjn3bkTyq53AcVjrsxnoQHUjXgoivXptNrpump": {
+   "until": 1796319351,
+   "why": "lost -1.75 on trade #19",
+   "symbol": "CS16"
+  },
+  "FZxHLUGiGchY5uvvoeqh1EKiXTrGdN67WUBhUc1fLoat": {
+   "until": 1796322479,
+   "why": "lost -0.01 on trade #12",
+   "symbol": "PUSSY"
+  },
+  "FNxVZo25dGerP4Tw49f4aHg9xac5qw1FER9F7EzK9cTs": {
+   "until": 1796322609,
+   "why": "lost -0.55 on trade #21",
+   "symbol": "HWAN"
+  },
+  "eL5fUxj2J4CiQsmW85k5FG9DvuQjjUoBHoQBi2Kpump": {
+   "until": 1796326761,
+   "why": "lost -0.68 on trade #15",
+   "symbol": "UFD"
+  },
+  "9HHrikqNLYvfXzxtNV8pvPLrWbDGG4mZkVpaKBcvgLyu": {
+   "until": 1796326761,
+   "why": "lost -0.62 on trade #17",
+   "symbol": "buddy"
+  },
+  "34As1e1Kop9zBvu5e84kjg452Uigq8krcoGEJiWRpump": {
+   "until": 1796326761,
+   "why": "lost -1.14 on trade #20",
+   "symbol": "UHI"
+  },
+  "GtDfJKk62DKwdBmmHh7s3fMmzvwirdgjtLg2PVHq43bt": {
+   "until": 1796326761,
+   "why": "lost -1.53 on trade #22",
+   "symbol": "SIMPS"
+  },
+  "3J1MYQPC2VFPfwzshXLiKYwyUF5xo9xxzH1dNjpd62kF": {
+   "until": 1796331794,
+   "why": "lost -0.28 on trade #23",
+   "symbol": "KEK"
+  },
+  "9zqre5sRRdFvKqyTyvEd1jcKDRF4g47s7mZSGUnQpump": {
+   "until": 1796338516,
+   "why": "lost -1.43 on trade #25",
+   "symbol": "boob"
+  },
+  "G4zwEA9NSd3nMBbEj31MMPq2853Brx2oGsKzex3ebonk": {
+   "until": 1796350334,
+   "why": "lost -0.46 on trade #28",
+   "symbol": "MOMO"
+  },
+  "69LjZUUzxj3Cb3Fxeo1X4QpYEQTboApkhXTysPpbpump": {
+   "until": 1796373632,
+   "why": "lost -0.82 on trade #29",
+   "symbol": "CODEC"
+  },
+  "CiPW8uAEpCjModvotGtEJ3fLLVfY5RQBEcUnT4Kcpump": {
+   "until": 1796379539,
+   "why": "lost -2.17 on trade #30",
+   "symbol": "GATEBREAKE"
+  },
+  "HtTYHz1Kf3rrQo6AqDLmss7gq5WrkWAaXn3tupUZbonk": {
+   "until": 1796388695,
+   "why": "lost -0.44 on trade #32",
+   "symbol": "KORI"
+  },
+  "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump": {
+   "until": 1796390854,
+   "why": "lost -0.73 on trade #33",
+   "symbol": "Pois"
+  },
+  "B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111": {
+   "until": 1796392821,
+   "why": "lost -0.24 on trade #34",
+   "symbol": "LEAN"
+  },
+  "Bmg5a2f4qWkkftSavq9w4fdn1aNkEnKERguLm7bKdyRj": {
+   "until": 1796398780,
+   "why": "lost -1.47 on trade #36",
+   "symbol": "SLOP"
+  },
+  "KMnDBXcPXoz6oMJW5XG4tXdwSWpmWEP2RQM1Uujpump": {
+   "until": 1796403908,
+   "why": "lost -0.91 on trade #37",
+   "symbol": "FIGHT"
+  },
+  "2oQNkePakuPbHzrVVkQ875WHeewLHCd2cAwfwiLQbonk": {
+   "until": 1796406770,
+   "why": "lost -0.52 on trade #39",
+   "symbol": "AOL"
+  },
+  "GKg5RfhuCVprXSyESwpNznuzrWD5mCmjeg1eb1LejyZP": {
+   "until": 1796409005,
+   "why": "lost -1.98 on trade #40",
+   "symbol": "PRV"
+  },
+  "569Mcff7sfW4C1JryZN67YUYjNfE6zMhX1Sx4co8pump": {
+   "until": 1796410314,
+   "why": "lost -2.18 on trade #41",
+   "symbol": "GROKTIMUS"
+  },
+  "Fh7mLxtPAysdvHcMcJ37A3vc6WvBVh7JVDwxmwk6pump": {
+   "until": 1796426049,
+   "why": "lost -4.58 on trade #44",
+   "symbol": "GBACK"
+  },
+  "nxPqZ4F7ux8Vph5NFu25rEP6Kx9Gr1U6Fmj36Rjpump": {
+   "until": 1796426289,
+   "why": "lost -1.09 on trade #43",
+   "symbol": "Dacity"
+  },
+  "13wggeqG3pBU2zo89Fdt2J8YufATCYrKZxYXJwPpkVHw": {
+   "until": 1796426588,
+   "why": "lost -1.18 on trade #45",
+   "symbol": "RIPBUFFET"
+  },
+  "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump": {
+   "until": 1796432047,
+   "why": "lost -2.94 on trade #46",
+   "symbol": "XMAS"
+  },
+  "6AUURRdHb9TrfPHv9AMofa8NEVoZDXcsbWKcUBpFSRXs": {
+   "until": 1796432249,
+   "why": "lost -0.47 on trade #47",
+   "symbol": "CYPHERCAT"
+  },
+  "9Pfync3ejPC9eHqVzq3nYQJAhyhjqpnB9UsaSfLxpump": {
+   "until": 1796439551,
+   "why": "lost -0.55 on trade #48",
+   "symbol": "KET"
+  },
+  "AtortPA9SVbkKmdzu5zg4jxgkR4howvPshorA9jYbonk": {
+   "until": 1796444316,
+   "why": "lost -0.52 on trade #49",
+   "symbol": "IKUN"
+  },
+  "4FdojUmXeaFMBG6yUaoufAC5Bz7u9AwnSAMizkx5pump": {
+   "until": 1796470636,
+   "why": "lost -0.81 on trade #51",
+   "symbol": "core"
+  },
+  "AviKHWoXAHcpRnCX3cH38fHtjjn11aL9Pqjid3sZpump": {
+   "until": 1796497091,
+   "why": "lost -2.00 on trade #53",
+   "symbol": "zazu"
+  },
+  "HU4p5DG7Mh2f5YNr368SziociRYec5vQcDJNWFfopump": {
+   "until": 1796504670,
+   "why": "lost -1.50 on trade #54",
+   "symbol": "BUFFETT"
+  },
+  "6XhzSy3VTTkwqMUSQsStM3ncGy6ozcPnzLVmv4HZ64cC": {
+   "until": 1796508213,
+   "why": "lost -1.56 on trade #55",
+   "symbol": "STONKINU"
+  },
+  "8svfExWi5beeCMEw7qJcyESWjGnstBtacJ4NjECzpump": {
+   "until": 1796512434,
+   "why": "lost -1.14 on trade #56",
+   "symbol": "BLACKOUT"
+  }
+ },
+ "rules": [
+  {
+   "feature": "entrapment",
+   "op": "<=",
+   "threshold": 0.00315,
+   "id": "R1",
+   "status": "probation",
+   "created_at": 1796060151,
+   "source": "loss on trade #19 CS16",
+   "evidence": {
+    "older": {
+     "blocked": 20,
+     "rest": 156,
+     "blocked_avg_pnl_pct": 1.92,
+     "rest_avg_pnl_pct": -7.17,
+     "blocked_win": 0.55,
+     "rest_win": 0.212
+    },
+    "newer": {
+     "blocked": 16,
+     "rest": 102,
+     "blocked_avg_pnl_pct": -18.18,
+     "rest_avg_pnl_pct": -6.45,
+     "blocked_win": 0.125,
+     "rest_win": 0.157
+    }
+   },
+   "plain": "skip when entrapment share is at most 0.00315",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "smart_degen",
+   "op": ">=",
+   "threshold": 209.0,
+   "id": "R2",
+   "status": "probation",
+   "created_at": 1796063279,
+   "source": "loss on trade #12 PUSSY",
+   "evidence": {
+    "older": {
+     "blocked": 7,
+     "rest": 169,
+     "blocked_avg_pnl_pct": -5.12,
+     "rest_avg_pnl_pct": -6.18,
+     "blocked_win": 0.143,
+     "rest_win": 0.254
+    },
+    "newer": {
+     "blocked": 13,
+     "rest": 105,
+     "blocked_avg_pnl_pct": -7.9,
+     "rest_avg_pnl_pct": -8.05,
+     "blocked_win": 0.077,
+     "rest_win": 0.162
+    }
+   },
+   "plain": "skip when smart wallets holding is at least 209",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "bot_degen",
+   "op": ">=",
+   "threshold": 0.3684,
+   "id": "R3",
+   "status": "probation",
+   "created_at": 1796063409,
+   "source": "loss on trade #21 HWAN",
+   "evidence": {
+    "older": {
+     "blocked": 25,
+     "rest": 151,
+     "blocked_avg_pnl_pct": -3.73,
+     "rest_avg_pnl_pct": -6.53,
+     "blocked_win": 0.44,
+     "rest_win": 0.219
+    },
+    "newer": {
+     "blocked": 10,
+     "rest": 108,
+     "blocked_avg_pnl_pct": -10.68,
+     "rest_avg_pnl_pct": -7.79,
+     "blocked_win": 0.1,
+     "rest_win": 0.157
+    }
+   },
+   "plain": "skip when bot share is at least 0.368",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "liq_usd",
+   "op": ">=",
+   "threshold": 413343.74,
+   "id": "R4",
+   "status": "probation",
+   "created_at": 1796067561,
+   "source": "loss on trade #15 UFD",
+   "evidence": {
+    "older": {
+     "blocked": 4,
+     "rest": 172
+    },
+    "newer": {
+     "blocked": 6,
+     "rest": 112,
+     "blocked_avg_pnl_pct": -6.25,
+     "rest_avg_pnl_pct": -8.13,
+     "blocked_win": 0.0,
+     "rest_win": 0.161
+    }
+   },
+   "plain": "skip when liquidity ($) is at least 413,344",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "rug_ratio",
+   "op": ">=",
+   "threshold": 0.104119,
+   "id": "R5",
+   "status": "probation",
+   "created_at": 1796067561,
+   "source": "loss on trade #17 buddy",
+   "evidence": {
+    "older": {
+     "blocked": 72,
+     "rest": 104,
+     "blocked_avg_pnl_pct": -8.17,
+     "rest_avg_pnl_pct": -4.73,
+     "blocked_win": 0.097,
+     "rest_win": 0.356
+    },
+    "newer": {
+     "blocked": 67,
+     "rest": 51,
+     "blocked_avg_pnl_pct": -6.65,
+     "rest_avg_pnl_pct": -9.86,
+     "blocked_win": 0.119,
+     "rest_win": 0.196
+    }
+   },
+   "plain": "skip when GMGN rug ratio is at least 0.104",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "chg_m5",
+   "op": ">=",
+   "threshold": 6.715,
+   "id": "R6",
+   "status": "probation",
+   "created_at": 1796067561,
+   "source": "loss on trade #22 SIMPS",
+   "evidence": {
+    "older": {
+     "blocked": 49,
+     "rest": 127,
+     "blocked_avg_pnl_pct": -5.96,
+     "rest_avg_pnl_pct": -6.2,
+     "blocked_win": 0.306,
+     "rest_win": 0.228
+    },
+    "newer": {
+     "blocked": 19,
+     "rest": 99,
+     "blocked_avg_pnl_pct": -15.61,
+     "rest_avg_pnl_pct": -6.58,
+     "blocked_win": 0.158,
+     "rest_win": 0.152
+    }
+   },
+   "plain": "skip when price change 5m (%) is at least 6.71",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "tw_shared_funder",
+   "op": ">=",
+   "threshold": 10.5,
+   "id": "R7",
+   "status": "probation",
+   "created_at": 1796120339,
+   "source": "loss on trade #30 GATEBREAKE",
+   "evidence": {
+    "older": {
+     "blocked": 3,
+     "rest": 173
+    },
+    "newer": {
+     "blocked": 0,
+     "rest": 118
+    }
+   },
+   "plain": "skip when buyers sharing one funder is at least 10.5",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "sm_buyers",
+   "op": ">=",
+   "threshold": 1.5,
+   "id": "R8",
+   "status": "probation",
+   "created_at": 1796131654,
+   "source": "loss on trade #33 Pois",
+   "evidence": {
+    "older": {
+     "blocked": 10,
+     "rest": 166,
+     "blocked_avg_pnl_pct": -12.52,
+     "rest_avg_pnl_pct": -5.75,
+     "blocked_win": 0.2,
+     "rest_win": 0.253
+    },
+    "newer": {
+     "blocked": 1,
+     "rest": 117
+    }
+   },
+   "plain": "skip when smart buyers 10m is at least 1.5",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "tw_score_sum",
+   "op": ">=",
+   "threshold": 31.9,
+   "id": "R9",
+   "status": "probation",
+   "created_at": 1796139580,
+   "source": "loss on trade #36 SLOP",
+   "evidence": {
+    "older": {
+     "blocked": 5,
+     "rest": 171,
+     "blocked_avg_pnl_pct": -21.32,
+     "rest_avg_pnl_pct": -5.69,
+     "blocked_win": 0.0,
+     "rest_win": 0.257
+    },
+    "newer": {
+     "blocked": 0,
+     "rest": 118
+    }
+   },
+   "plain": "skip when tracked-wallet score sum is at least 31.9",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "renowned",
+   "op": ">=",
+   "threshold": 75.0,
+   "id": "R10",
+   "status": "probation",
+   "created_at": 1796144708,
+   "source": "loss on trade #37 FIGHT",
+   "evidence": {
+    "older": {
+     "blocked": 12,
+     "rest": 164,
+     "blocked_avg_pnl_pct": -10.8,
+     "rest_avg_pnl_pct": -5.79,
+     "blocked_win": 0.0,
+     "rest_win": 0.268
+    },
+    "newer": {
+     "blocked": 14,
+     "rest": 104,
+     "blocked_avg_pnl_pct": -7.79,
+     "rest_avg_pnl_pct": -8.07,
+     "blocked_win": 0.0,
+     "rest_win": 0.173
+    }
+   },
+   "plain": "skip when KOL wallets holding is at least 75",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "rise_1m",
+   "op": ">=",
+   "threshold": 0.259975,
+   "id": "R11",
+   "status": "probation",
+   "created_at": 1796149805,
+   "source": "loss on trade #40 PRV",
+   "evidence": {
+    "older": {
+     "blocked": 4,
+     "rest": 172
+    },
+    "newer": {
+     "blocked": 3,
+     "rest": 115
+    }
+   },
+   "plain": "skip when price rise in the last 1 min is at least 0.26",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "score",
+   "op": ">=",
+   "threshold": 0.51125,
+   "id": "R12",
+   "status": "probation",
+   "created_at": 1796151114,
+   "source": "loss on trade #41 GROKTIMUS",
+   "evidence": {
+    "older": {
+     "blocked": 18,
+     "rest": 158,
+     "blocked_avg_pnl_pct": -10.28,
+     "rest_avg_pnl_pct": -5.66,
+     "blocked_win": 0.278,
+     "rest_win": 0.247
+    },
+    "newer": {
+     "blocked": 0,
+     "rest": 118
+    }
+   },
+   "plain": "skip when entry score is at least 0.511",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "mcap_usd",
+   "op": ">=",
+   "threshold": 1948829.5,
+   "id": "R13",
+   "status": "probation",
+   "created_at": 1796166849,
+   "source": "loss on trade #44 GBACK",
+   "evidence": {
+    "older": {
+     "blocked": 17,
+     "rest": 159,
+     "blocked_avg_pnl_pct": -9.25,
+     "rest_avg_pnl_pct": -5.8,
+     "blocked_win": 0.176,
+     "rest_win": 0.258
+    },
+    "newer": {
+     "blocked": 20,
+     "rest": 98,
+     "blocked_avg_pnl_pct": -10.85,
+     "rest_avg_pnl_pct": -7.46,
+     "blocked_win": 0.05,
+     "rest_win": 0.173
+    }
+   },
+   "plain": "skip when market cap ($) is at least 1,948,830",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "pair_age_min",
+   "op": ">=",
+   "threshold": 685932.557783,
+   "id": "R14",
+   "status": "probation",
+   "created_at": 1796211436,
+   "source": "loss on trade #51 core",
+   "evidence": {
+    "older": {
+     "blocked": 34,
+     "rest": 142,
+     "blocked_avg_pnl_pct": -8.23,
+     "rest_avg_pnl_pct": -5.63,
+     "blocked_win": 0.088,
+     "rest_win": 0.289
+    },
+    "newer": {
+     "blocked": 41,
+     "rest": 77,
+     "blocked_avg_pnl_pct": -7.19,
+     "rest_avg_pnl_pct": -8.49,
+     "blocked_win": 0.073,
+     "rest_win": 0.195
+    }
+   },
+   "plain": "skip when pool age (min) is at least 685,933",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "sniper",
+   "op": ">=",
+   "threshold": 0.009415,
+   "id": "R15",
+   "status": "retired",
+   "created_at": 1796253234,
+   "source": "loss on trade #56 BLACKOUT",
+   "evidence": {
+    "older": {
+     "blocked": 5,
+     "rest": 114,
+     "blocked_avg_pnl_pct": -11.37,
+     "rest_avg_pnl_pct": -3.84,
+     "blocked_win": 0.2,
+     "rest_win": 0.298
+    },
+    "newer": {
+     "blocked": 6,
+     "rest": 74,
+     "blocked_avg_pnl_pct": -13.57,
+     "rest_avg_pnl_pct": -8.76,
+     "blocked_win": 0.0,
+     "rest_win": 0.189
+    }
+   },
+   "plain": "skip when sniper share is at least 0.00941",
+   "checked_at": 1796304257,
+   "fails": 2,
+   "retired_at": 1796304257
+  }
+ ],
+ "model": {
+  "status": "shadow",
+  "n": 294,
+  "n_test": 89,
+  "auc_test": 0.668,
+  "threshold": 0.3486,
+  "test_avg_pnl_all_pct": -8.95,
+  "test_avg_pnl_kept_pct": -14.78,
+  "test_kept": 15,
+  "trained_at": 1796504316,
+  "why": "not used: did not beat taking every trade out-of-sample",
+  "feats": [
+   "live_vol_ratio",
+   "live_buy_sell_ratio",
+   "chg_m5",
+   "chg_h1",
+   "chg_h6",
+   "liq_usd",
+   "mcap_usd",
+   "mcap_liq_ratio",
+   "pair_age_min",
+   "holders",
+   "top10",
+   "insider",
+   "bundler",
+   "sniper",
+   "rug_ratio",
+   "dev_hold",
+   "smart_degen",
+   "renowned",
+   "holder_growth_15m",
+   "liq_change_15m",
+   "fresh_wallet",
+   "bot_degen",
+   "entrapment",
+   "creator_created",
+   "sm_buyers",
+   "kol_buyers",
+   "has_socials",
+   "score",
+   "hour_utc",
+   "tw_buyers",
+   "tw_score_sum",
+   "tw_shared_funder",
+   "avg_trade_usd",
+   "rise_1m"
+  ],
+  "mu": [
+   7.20966004074044,
+   4.210189310419406,
+   9.914536585365852,
+   146.71995121951213,
+   197.89609756097562,
+   87087.14000000003,
+   735274.9195121952,
+   7.424281001896592,
+   341917.4405589089,
+   5146.324390243903,
+   0.1917009756097561,
+   0.0016009756097560975,
+   0.023131707317073192,
+   0.0012975913307317081,
+   0.10423504895581256,
+   0.0011969052487804876,
+   65.35121951219512,
+   17.746341463414634,
+   0.2456295170163584,
+   0.17053258681942862,
+   9.75609756097561e-07,
+   0.16330658536585377,
+   0.29830390243902466,
+   1.0,
+   0.2975609756097561,
+   0.0,
+   0.9951219512195122,
+   0.4683970731707306,
+   12.053658536585365,
+   0.024390243902439025,
+   1.586341463414634,
+   0.44390243902439025,
+   130.1545717218289,
+   0.019887249962742732
+  ],
+  "sd": [
+   3.803121211409342,
+   6.518225750379487,
+   55.346751555191396,
+   1064.7926136581582,
+   1090.856916587917,
+   101266.14689256658,
+   953464.5649301175,
+   5.298766822597338,
+   394874.0706713123,
+   8243.006125573023,
+   0.0465771774849316,
+   0.009513020552053662,
+   0.016528388572162312,
+   0.004534896078961104,
+   0.11815214655461002,
+   0.00427674012749849,
+   73.37915940577513,
+   30.297291978809845,
+   1.532373162276447,
+   0.2557101871969087,
+   1.3934494494717786e-05,
+   0.14929128801154187,
+   0.2252461411041972,
+   1.0,
+   1.0703288313679977,
+   1.0,
+   0.06967247247358879,
+   0.08692422487133537,
+   6.185115790898126,
+   0.15425744683748185,
+   10.039653515568684,
+   2.2895359824366346,
+   507.1403079837671,
+   0.05945368898478949
+  ],
+  "med": [
+   6.7921129418095365,
+   2.6563926940639266,
+   0.9,
+   1.17,
+   1.26,
+   50601.11,
+   367446.5,
+   6.124786184496292,
+   189989.36051061354,
+   2307.5,
+   0.199,
+   0.0,
+   0.0257,
+   0.0,
+   0.0,
+   0.0,
+   47.0,
+   5.0,
+   0.01563636363636367,
+   0.12453742139308999,
+   0.0,
+   0.11075,
+   0.3061,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   0.4725,
+   12.0,
+   0.0,
+   0.0,
+   0.0,
+   75.77428571428571,
+   0.0
+  ],
+  "coef": [
+   0.09260914219293236,
+   -0.05996605129429762,
+   0.035802582828216196,
+   0.5623471269671122,
+   0.032519724558034625,
+   -0.2687429408842017,
+   -0.28590471462553785,
+   0.19192737595015766,
+   0.1249049299394123,
+   -0.180561358591852,
+   0.4664689797213459,
+   -0.3344319661640021,
+   -0.002629180915345122,
+   -0.2695739837897545,
+   -0.5229102051049876,
+   -0.2070790823304904,
+   -0.32437121866982094,
+   -0.13382403546090407,
+   0.5177527148303416,
+   -0.14441446414689163,
+   0.03554140312155347,
+   0.08758185031000446,
+   -0.12326769655804737,
+   0.0,
+   -0.025278216803198493,
+   0.0,
+   -0.035541403121553565,
+   -0.3065123297427768,
+   0.08271989371206326,
+   -0.2963559904108482,
+   -0.294347452503513,
+   0.10205282133704255,
+   0.4004367999399268,
+   0.2522313040576574
+  ],
+  "intercept": -1.4240778066045843,
+  "top_factors": [
+   {
+    "feature": "price change 1h (%)",
+    "direction": "helps",
+    "weight": 0.562
+   },
+   {
+    "feature": "GMGN rug ratio",
+    "direction": "hurts",
+    "weight": -0.523
+   },
+   {
+    "feature": "holder growth 15m",
+    "direction": "helps",
+    "weight": 0.518
+   },
+   {
+    "feature": "top-10 holder share",
+    "direction": "helps",
+    "weight": 0.466
+   },
+   {
+    "feature": "average trade size last hour ($)",
+    "direction": "helps",
+    "weight": 0.4
+   },
+   {
+    "feature": "insider share",
+    "direction": "hurts",
+    "weight": -0.334
+   }
+  ]
+ },
+ "postmortems": [
+  {
+   "ts": 1796253234,
+   "trade_id": 56,
+   "symbol": "BLACKOUT",
+   "pnl_usd": -1.1376,
+   "exit": "dead_money_exit(-6.7%)",
+   "lesson": "won't buy BLACKOUT again for 72h; new candidate rule R15: skip when sniper share is at least 0.00941 (needs proof on past trades before it's used)"
+  },
+  {
+   "ts": 1796249013,
+   "trade_id": 55,
+   "symbol": "STONKINU",
+   "pnl_usd": -1.5582,
+   "exit": "alarm_fast_drop_falling_volume",
+   "lesson": "won't buy STONKINU again for 72h; similar rule on GMGN rug ratio already exists"
+  },
+  {
+   "ts": 1796245470,
+   "trade_id": 54,
+   "symbol": "BUFFETT",
+   "pnl_usd": -1.4969,
+   "exit": "alarm_fast_drop_falling_volume",
+   "lesson": "won't buy BUFFETT again for 72h; similar rule on entry score already exists"
+  },
+  {
+   "ts": 1796237891,
+   "trade_id": 53,
+   "symbol": "zazu",
+   "pnl_usd": -1.9977,
+   "exit": "alarm_fast_drop_falling_volume",
+   "lesson": "won't buy zazu again for 72h; similar rule on tracked-wallet score sum already exists"
+  },
+  {
+   "ts": 1796234064,
+   "trade_id": 52,
+   "symbol": "BUFFETT",
+   "pnl_usd": 0.4008,
+   "exit": "cashout_tier1(+25%)|alarm_fast_drop_falling_volume",
+   "lesson": "Win +0.40: kept the rules that let it in."
+  },
+  {
+   "ts": 1796211436,
+   "trade_id": 51,
+   "symbol": "core",
+   "pnl_usd": -0.8139,
+   "exit": "dead_money_exit(-2.4%)",
+   "lesson": "won't buy core again for 72h; new candidate rule R14: skip when pool age (min) is at least 685,933 (needs proof on past trades before it's used)"
+  },
+  {
+   "ts": 1796192696,
+   "trade_id": 50,
+   "symbol": "LAURA",
+   "pnl_usd": 0.1132,
+   "exit": "cashout_tier1(+25%)|trail_or_breakeven_stop(-1.1%)",
+   "lesson": "Win +0.11: kept the rules that let it in."
+  },
+  {
+   "ts": 1796185116,
+   "trade_id": 49,
+   "symbol": "IKUN",
+   "pnl_usd": -0.5208,
+   "exit": "dead_money_exit(-1.1%)",
+   "lesson": "won't buy IKUN again for 72h; similar rule on KOL wallets holding already exists"
+  },
+  {
+   "ts": 1796180351,
+   "trade_id": 48,
+   "symbol": "KET",
+   "pnl_usd": -0.5522,
+   "exit": "dead_money_exit(-0.2%)",
+   "lesson": "won't buy KET again for 72h; similar rule on liquidity ($) already exists"
+  },
+  {
+   "ts": 1796173049,
+   "trade_id": 47,
+   "symbol": "CYPHERCAT",
+   "pnl_usd": -0.4668,
+   "exit": "alarm_fast_drop_falling_volume",
+   "lesson": "won't buy CYPHERCAT again for 72h; similar rule on GMGN rug ratio already exists"
+  },
+  {
+   "ts": 1796172847,
+   "trade_id": 46,
+   "symbol": "XMAS",
+   "pnl_usd": -2.9448,
+   "exit": "hard_stop(-26.8%)",
+   "lesson": "won't buy XMAS again for 72h; no single feature separated this loss from the winners yet (not enough winners to compare)"
+  },
+  {
+   "ts": 1796167388,
+   "trade_id": 45,
+   "symbol": "RIPBUFFET",
+   "pnl_usd": -1.1843,
+   "exit": "alarm_tracked_wallets_selling",
+   "lesson": "won't buy RIPBUFFET again for 72h; similar rule on tracked-wallet score sum already exists"
+  },
+  {
+   "ts": 1796167089,
+   "trade_id": 43,
+   "symbol": "Dacity",
+   "pnl_usd": -1.0943,
+   "exit": "dead_money_exit(-7.3%)",
+   "lesson": "won't buy Dacity again for 72h; similar rule on smart wallets holding already exists"
+  },
+  {
+   "ts": 1796166849,
+   "trade_id": 44,
+   "symbol": "GBACK",
+   "pnl_usd": -4.5831,
+   "exit": "alarm_fast_drop_falling_volume",
+   "lesson": "won't buy GBACK again for 72h; new candidate rule R13: skip when market cap ($) is at least 1,948,830 (needs proof on past trades before it's used)"
+  },
+  {
+   "ts": 1796158009,
+   "trade_id": 42,
+   "symbol": "CYPHERCAT",
+   "pnl_usd": 3.2848,
+   "exit": "cashout_tier1(+25%)|cashout_tier2(+60%)|trail_or_breakeven_stop(+57.1%)",
+   "lesson": "Win +3.28: kept the rules that let it in."
+  },
+  {
+   "ts": 1796151114,
+   "trade_id": 41,
+   "symbol": "GROKTIMUS",
+   "pnl_usd": -2.1807,
+   "exit": "alarm_fast_drop_falling_volume",
+   "lesson": "won't buy GROKTIMUS again for 72h; new candidate rule R12: skip when entry score is at least 0.511 (needs proof on past trades before it's used)"
+  },
+  {
+   "ts": 1796149805,
+   "trade_id": 40,
+   "symbol": "PRV",
+   "pnl_usd": -1.9834,
+   "exit": "alarm_fast_drop_falling_volume",
+   "lesson": "won't buy PRV again for 72h; new candidate rule R11: skip when price rise in the last 1 min is at least 0.26 (needs proof on past trades before it's used)"
+  },
+  {
+   "ts": 1796147570,
+   "trade_id": 39,
+   "symbol": "AOL",
+   "pnl_usd": -0.517,
+   "exit": "dead_money_exit(-1.0%)",
+   "lesson": "won't buy AOL again for 72h; similar rule on KOL wallets holding already exists"
+  },
+  {
+   "ts": 1796144708,
+   "trade_id": 37,
+   "symbol": "FIGHT",
+   "pnl_usd": -0.9087,
+   "exit": "dead_money_exit(-3.5%)",
+   "lesson": "won't buy FIGHT again for 72h; new candidate rule R10: skip when KOL wallets holding is at least 75 (needs proof on past trades before it's used)"
+  },
+  {
+   "ts": 1796143780,
+   "trade_id": 38,
+   "symbol": "GROKTIMUS",
+   "pnl_usd": 0.1568,
+   "exit": "cashout_tier1(+25%)|trail_or_breakeven_stop(+4.4%)",
+   "lesson": "Win +0.16: kept the rules that let it in."
+  },
+  {
+   "ts": 1796139580,
+   "trade_id": 36,
+   "symbol": "SLOP",
+   "pnl_usd": -1.4687,
+   "exit": "alarm_fast_drop_falling_volume",
+   "lesson": "won't buy SLOP again for 72h; new candidate rule R9: skip when tracked-wallet score sum is at least 31.9 (needs proof on past trades before it's used)"
+  },
+  {
+   "ts": 1796134542,
+   "trade_id": 35,
+   "symbol": "KarenBench",
+   "pnl_usd": 0.2963,
+   "exit": "dead_money_exit(+9.9%)",
+   "lesson": "Win +0.30: kept the rules that let it in."
+  },
+  {
+   "ts": 1796133621,
+   "trade_id": 34,
+   "symbol": "LEAN",
+   "pnl_usd": -0.2404,
+   "exit": "dead_money_exit(+1.9%)",
+   "lesson": "won't buy LEAN again for 72h; no single feature separated this loss from the winners yet (not enough winners to compare)"
+  },
+  {
+   "ts": 1796131654,
+   "trade_id": 33,
+   "symbol": "Pois",
+   "pnl_usd": -0.7314,
+   "exit": "dead_money_exit(-1.9%)",
+   "lesson": "won't buy Pois again for 72h; new candidate rule R8: skip when smart buyers 10m is at least 1.5 (needs proof on past trades before it's used)"
+  },
+  {
+   "ts": 1796129495,
+   "trade_id": 32,
+   "symbol": "KORI",
+   "pnl_usd": -0.4441,
+   "exit": "dead_money_exit(-0.2%)",
+   "lesson": "won't buy KORI again for 72h; similar rule on liquidity ($) already exists"
+  },
+  {
+   "ts": 1796125187,
+   "trade_id": 31,
+   "symbol": "CS",
+   "pnl_usd": 0.8305,
+   "exit": "cashout_tier1(+25%)|alarm_fast_drop_falling_volume",
+   "lesson": "Win +0.83: kept the rules that let it in."
+  },
+  {
+   "ts": 1796120339,
+   "trade_id": 30,
+   "symbol": "GATEBREAKE",
+   "pnl_usd": -2.1656,
+   "exit": "alarm_fast_drop_falling_volume",
+   "lesson": "won't buy GATEBREAKE again for 72h; new candidate rule R7: skip when buyers sharing one funder is at least 10.5 (needs proof on past trades before it's used)"
+  },
+  {
+   "ts": 1796114432,
+   "trade_id": 29,
+   "symbol": "CODEC",
+   "pnl_usd": -0.8169,
+   "exit": "dead_money_exit(-2.4%)",
+   "lesson": "won't buy CODEC again for 72h; similar rule on GMGN rug ratio already exists"
+  },
+  {
+   "ts": 1796091134,
+   "trade_id": 28,
+   "symbol": "MOMO",
+   "pnl_usd": -0.4636,
+   "exit": "dead_money_exit(-0.4%)",
+   "lesson": "won't buy MOMO again for 72h; similar rule on GMGN rug ratio already exists"
+  },
+  {
+   "ts": 1796085887,
+   "trade_id": 27,
+   "symbol": "LEAN",
+   "pnl_usd": 0.3957,
+   "exit": "cashout_tier1(+25%)|alarm_fast_drop_falling_volume",
+   "lesson": "Win +0.40: kept the rules that let it in."
+  },
+  {
+   "ts": 1796081773,
+   "trade_id": 26,
+   "symbol": "NEVERDOOM",
+   "pnl_usd": 0.3269,
+   "exit": "dead_money_exit(+8.4%)",
+   "lesson": "Win +0.33: kept the rules that let it in."
+  },
+  {
+   "ts": 1796079316,
+   "trade_id": 25,
+   "symbol": "boob",
+   "pnl_usd": -1.4326,
+   "exit": "dead_money_exit(-9.4%)",
+   "lesson": "won't buy boob again for 72h; similar rule on GMGN rug ratio already exists"
+  },
+  {
+   "ts": 1796078726,
+   "trade_id": 24,
+   "symbol": "core",
+   "pnl_usd": 0.0106,
+   "exit": "dead_money_exit(+7.0%)",
+   "lesson": "Win +0.01: kept the rules that let it in."
+  },
+  {
+   "ts": 1796072594,
+   "trade_id": 23,
+   "symbol": "KEK",
+   "pnl_usd": -0.2799,
+   "exit": "dead_money_exit(+1.6%)",
+   "lesson": "won't buy KEK again for 72h; similar rule on GMGN rug ratio already exists"
+  },
+  {
+   "ts": 1796067561,
+   "trade_id": 22,
+   "symbol": "SIMPS",
+   "pnl_usd": -1.5251,
+   "exit": "dead_money_exit(-12.6%)",
+   "lesson": "won't buy SIMPS again for 72h; new candidate rule R6: skip when price change 5m (%) is at least 6.71 (needs proof on past trades before it's used)"
+  },
+  {
+   "ts": 1796067561,
+   "trade_id": 20,
+   "symbol": "UHI",
+   "pnl_usd": -1.1449,
+   "exit": "dead_money_exit(-6.2%)",
+   "lesson": "won't buy UHI again for 72h; similar rule on GMGN rug ratio already exists"
+  },
+  {
+   "ts": 1796067561,
+   "trade_id": 17,
+   "symbol": "buddy",
+   "pnl_usd": -0.6186,
+   "exit": "dead_money_exit(-0.2%)",
+   "lesson": "won't buy buddy again for 72h; new candidate rule R5: skip when GMGN rug ratio is at least 0.104 (needs proof on past trades before it's used)"
+  },
+  {
+   "ts": 1796067561,
+   "trade_id": 15,
+   "symbol": "UFD",
+   "pnl_usd": -0.681,
+   "exit": "dead_money_exit(-0.9%)",
+   "lesson": "won't buy UFD again for 72h; new candidate rule R4: skip when liquidity ($) is at least 413,344 (needs proof on past trades before it's used)"
+  },
+  {
+   "ts": 1796063409,
+   "trade_id": 21,
+   "symbol": "HWAN",
+   "pnl_usd": -0.5462,
+   "exit": "alarm_fast_drop_falling_volume",
+   "lesson": "won't buy HWAN again for 72h; new candidate rule R3: skip when bot share is at least 0.368 (needs proof on past trades before it's used)"
+  },
+  {
+   "ts": 1796063279,
+   "trade_id": 12,
+   "symbol": "PUSSY",
+   "pnl_usd": -0.0116,
+   "exit": "time_exit(+4.8%)",
+   "lesson": "won't buy PUSSY again for 72h; new candidate rule R2: skip when smart wallets holding is at least 209 (needs proof on past trades before it's used)"
+  }
+ ],
+ "research": {
+  "age_minutes": {
+   "n": 35,
+   "avg_pnl_pct": -6.85,
+   "win_rate": 0.457
+  },
+  "holders": {
+   "n": 8,
+   "avg_pnl_pct": -7.63,
+   "win_rate": 0.25
+  },
+  "liquidity_usd": {
+   "n": 207,
+   "avg_pnl_pct": -8.0,
+   "win_rate": 0.251
+  },
+  "market_cap_usd": {
+   "n": 14,
+   "avg_pnl_pct": -18.5,
+   "win_rate": 0.071
+  },
+  "top10_share": {
+   "n": 117,
+   "avg_pnl_pct": -9.0,
+   "win_rate": 0.162
+  }
+ },
+ "stats": {
+  "shadow_trades": 241,
+  "shadow_win_rate": 0.2074688796680498,
+  "shadow_avg_pnl_pct": -6.64,
+  "real_trades_logged": 53,
+  "rules_active": 0,
+  "rules_probation": 14,
+  "blocked_creators": 1,
+  "blocked_tokens": 3,
+  "retrained_at": 1796504316,
+  "cluster_shadow_trades": 0,
+  "cluster_shadow_win_rate": null,
+  "cluster_shadow_avg_pnl_pct": null
+ }
+}

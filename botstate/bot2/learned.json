@@ -1,0 +1,1608 @@
+{
+ "updated_at": 1796505103,
+ "blocked_creators": {
+  "ZXezTa6K1KEtbZwodqu6ScPWraVVdu1Y1AjotR5se5p": {
+   "ts": 1796151378,
+   "why": "rug-type exit (alarm_price_collapse(-28%))",
+   "symbol": "GROKTIMUS"
+  },
+  "F1FfHEK3ZmSa6NZhwo4bPHmkF2PxUyo8wa5BJDy9FzyP": {
+   "ts": 1796165212,
+   "why": "rug-type exit (alarm_liquidity_pulled(-32%))",
+   "symbol": "FI"
+  },
+  "EeHMzzzeUJrRoBmm7Y26LTyYAgqkZECG9g4TEm36Rt4e": {
+   "ts": 1796166779,
+   "why": "rug-type exit (alarm_price_collapse(-42%))",
+   "symbol": "RIPBUFFET"
+  },
+  "9PQgUa8CLJG66gFtNaDFEbDw5mft4M2MXfyvLYjppyRL": {
+   "ts": 1796172910,
+   "why": "rug-type exit (alarm_price_collapse(-27%))",
+   "symbol": "XMAS"
+  },
+  "chudc2GnxyW2V7nmLA9bkrzFmKkvPyTfN7V7Uu6XG6o": {
+   "ts": 1796176644,
+   "why": "rug-type exit (alarm_liquidity_pulled(-31%))",
+   "symbol": "Warren"
+  },
+  "FzaKKXhhU7ba76NJ9fffoa5Gt4LhSnME1rcMxrrwT4Dw": {
+   "ts": 1796188109,
+   "why": "rug-type exit (alarm_price_collapse(-39%))",
+   "symbol": "Bepe"
+  },
+  "3gUF7WLwtYoCADYqGK1zqnH1RPcjo9UQW1yhr9i3un1i": {
+   "ts": 1796227186,
+   "why": "rug-type exit (alarm_price_collapse(-34%))",
+   "symbol": "Pear"
+  },
+  "ELCbsRnfUn4XeogFY1YC7QZQb1eqtDVkrAVHHkwhcQay": {
+   "ts": 1796231874,
+   "why": "rug-type exit (alarm_price_collapse(-33%))",
+   "symbol": "HEYCLAUDIA"
+  },
+  "J7cFUBNjhgfktroSa9KRYm2WpBzw5Y3qJS94JtabUQXU": {
+   "ts": 1796235088,
+   "why": "rug-type exit (take_profit_1(+22.3%))",
+   "symbol": "RUGRIOT"
+  },
+  "FcSCwPNo9jEi6T2hpJyS6Qyf7gnbCQBMRp9j4EQq4G58": {
+   "ts": 1796262642,
+   "why": "rug-type exit (alarm_price_collapse(-38%))",
+   "symbol": "S-CLAUDIA"
+  },
+  "5KhMUK6yK6FtDkXVmS5Tdy3Jnkd8yuRuUKWQKmGua1WV": {
+   "ts": 1796320445,
+   "why": "rug-type exit (take_profit_1(+20.4%))",
+   "symbol": "SQL"
+  },
+  "EGGuvXireJ5CVbpBpkAFNFeo3x9yBG16P6ztQGcrYP9n": {
+   "ts": 1796327453,
+   "why": "rug-type exit (alarm_price_collapse(-34%))",
+   "symbol": "QAI"
+  },
+  "AcU7BK4Ec6WLx9nxXA4Dtx6E6S2MqCwratn1WjxsX3ae": {
+   "ts": 1796352898,
+   "why": "rug-type exit (alarm_price_collapse(-31%))",
+   "symbol": "OPCAT"
+  },
+  "2LAkDY1T6beTNh8C9JRSu3ZoRTbstJvtSm3qbv1neYfG": {
+   "ts": 1796353168,
+   "why": "rug-type exit (alarm_price_collapse(-44%))",
+   "symbol": "CHOO"
+  },
+  "5ajxRUwJV3ATJSXjQ43xjyqiZekUwovBfz5upx426KKW": {
+   "ts": 1796361925,
+   "why": "rug-type exit (alarm_price_collapse(-28%))",
+   "symbol": "SQI"
+  },
+  "QNRW3KCJ8HDg5k14PcAfWo8pTxrizeevkiuUfQxJ6Ax": {
+   "ts": 1796416066,
+   "why": "rug-type exit (alarm_price_collapse(-35%))",
+   "symbol": "GI"
+  },
+  "6tNkPVFtUCBEhAThc4e79mjTBSDuKpRhycZ9TdKTTRtX": {
+   "ts": 1796428862,
+   "why": "rug-type exit (alarm_price_collapse(-26%))",
+   "symbol": "Jesus"
+  },
+  "FJ8zn872sVYUpUm7fYKz9QfSTH224rUCBifeJSUp6T6b": {
+   "ts": 1796465622,
+   "why": "rug-type exit (alarm_price_collapse(-44%))",
+   "symbol": "UNITY"
+  }
+ },
+ "blocked_tokens": {
+  "daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or": {
+   "until": 1796506475,
+   "why": "lost -33.07 (stop(-35.7%))",
+   "symbol": "INFINITE"
+  }
+ },
+ "rules": [
+  {
+   "feature": "pair_age_min",
+   "op": ">=",
+   "threshold": 873454.646851,
+   "id": "N13",
+   "status": "probation",
+   "created_at": 1796465622,
+   "source": "loss on #550 UNITY",
+   "evidence": {
+    "older": {
+     "blocked": 429,
+     "rest": 3455,
+     "blocked_avg_pnl_pct": -6.28,
+     "rest_avg_pnl_pct": -6.73,
+     "blocked_win": 0.021,
+     "rest_win": 0.184
+    },
+    "newer": {
+     "blocked": 456,
+     "rest": 2134,
+     "blocked_avg_pnl_pct": -5.96,
+     "rest_avg_pnl_pct": -7.44,
+     "blocked_win": 0.066,
+     "rest_win": 0.183
+    }
+   },
+   "plain": "skip when pool age (min) is at least 873,455",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "copycats",
+   "op": ">=",
+   "threshold": 45.0,
+   "id": "N11",
+   "status": "probation",
+   "created_at": 1796468900,
+   "source": "loss on #549 Jesus",
+   "evidence": {
+    "older": {
+     "blocked": 87,
+     "rest": 3797,
+     "blocked_avg_pnl_pct": -9.99,
+     "rest_avg_pnl_pct": -6.61,
+     "blocked_win": 0.299,
+     "rest_win": 0.163
+    },
+    "newer": {
+     "blocked": 146,
+     "rest": 2444,
+     "blocked_avg_pnl_pct": -8.55,
+     "rest_avg_pnl_pct": -7.1,
+     "blocked_win": 0.315,
+     "rest_win": 0.153
+    }
+   },
+   "plain": "skip when same-ticker copycats seen is at least 45",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "x_engagement",
+   "op": ">=",
+   "threshold": 8656.5,
+   "id": "N11",
+   "status": "probation",
+   "created_at": 1796470826,
+   "source": "loss on #548 pill",
+   "evidence": {
+    "older": {
+     "blocked": 29,
+     "rest": 3855,
+     "blocked_avg_pnl_pct": -7.31,
+     "rest_avg_pnl_pct": -6.68,
+     "blocked_win": 0.241,
+     "rest_win": 0.166
+    },
+    "newer": {
+     "blocked": 52,
+     "rest": 2538,
+     "blocked_avg_pnl_pct": -12.65,
+     "rest_avg_pnl_pct": -7.07,
+     "blocked_win": 0.154,
+     "rest_win": 0.162
+    }
+   },
+   "plain": "skip when X engagement on mentions is at least 8,656",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "gm_dex_ad",
+   "op": ">=",
+   "threshold": 0.5,
+   "id": "N11",
+   "status": "probation",
+   "created_at": 1796476009,
+   "source": "loss on #551 Chadmas",
+   "evidence": {
+    "older": {
+     "blocked": 172,
+     "rest": 3712,
+     "blocked_avg_pnl_pct": -5.82,
+     "rest_avg_pnl_pct": -6.73,
+     "blocked_win": 0.134,
+     "rest_win": 0.168
+    },
+    "newer": {
+     "blocked": 145,
+     "rest": 2445,
+     "blocked_avg_pnl_pct": -6.95,
+     "rest_avg_pnl_pct": -7.2,
+     "blocked_win": 0.193,
+     "rest_win": 0.16
+    }
+   },
+   "plain": "skip when paid DexScreener ad (GMGN) is at least 0.5",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "avg_trade_usd",
+   "op": ">=",
+   "threshold": 173.382121,
+   "id": "N12",
+   "status": "probation",
+   "created_at": 1796479102,
+   "source": "loss on #554 Wasabi",
+   "evidence": {
+    "older": {
+     "blocked": 307,
+     "rest": 3577,
+     "blocked_avg_pnl_pct": -5.14,
+     "rest_avg_pnl_pct": -6.82,
+     "blocked_win": 0.176,
+     "rest_win": 0.166
+    },
+    "newer": {
+     "blocked": 177,
+     "rest": 2413,
+     "blocked_avg_pnl_pct": -6.79,
+     "rest_avg_pnl_pct": -7.21,
+     "blocked_win": 0.107,
+     "rest_win": 0.166
+    }
+   },
+   "plain": "skip when average trade size last hour ($) is at least 173",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "jup_organic",
+   "op": ">=",
+   "threshold": 78.471894,
+   "id": "N13",
+   "status": "probation",
+   "created_at": 1796481057,
+   "source": "loss on #556 P=NIS",
+   "evidence": {
+    "older": {
+     "blocked": 39,
+     "rest": 3845,
+     "blocked_avg_pnl_pct": -7.27,
+     "rest_avg_pnl_pct": -6.68,
+     "blocked_win": 0.41,
+     "rest_win": 0.164
+    },
+    "newer": {
+     "blocked": 58,
+     "rest": 2532,
+     "blocked_avg_pnl_pct": -8.77,
+     "rest_avg_pnl_pct": -7.15,
+     "blocked_win": 0.31,
+     "rest_win": 0.159
+    }
+   },
+   "plain": "skip when Jupiter organic score is at least 78.5",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "top_holders_pct",
+   "op": "<=",
+   "threshold": 8.8333,
+   "id": "N12",
+   "status": "probation",
+   "created_at": 1796490398,
+   "source": "loss on #568 BRUH",
+   "evidence": {
+    "older": {
+     "blocked": 62,
+     "rest": 3822,
+     "blocked_avg_pnl_pct": -9.45,
+     "rest_avg_pnl_pct": -6.64,
+     "blocked_win": 0.113,
+     "rest_win": 0.167
+    },
+    "newer": {
+     "blocked": 34,
+     "rest": 2556,
+     "blocked_avg_pnl_pct": -5.32,
+     "rest_avg_pnl_pct": -7.21,
+     "blocked_win": 0.206,
+     "rest_win": 0.162
+    }
+   },
+   "plain": "skip when top-holder share (%) is at most 8.83",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "top_holders_pct",
+   "op": ">=",
+   "threshold": 27.595854,
+   "id": "N12",
+   "status": "probation",
+   "created_at": 1796493773,
+   "source": "loss on #573 Poop",
+   "evidence": {
+    "older": {
+     "blocked": 255,
+     "rest": 3629,
+     "blocked_avg_pnl_pct": -6.88,
+     "rest_avg_pnl_pct": -6.67,
+     "blocked_win": 0.161,
+     "rest_win": 0.167
+    },
+    "newer": {
+     "blocked": 214,
+     "rest": 2376,
+     "blocked_avg_pnl_pct": -6.59,
+     "rest_avg_pnl_pct": -7.23,
+     "blocked_win": 0.15,
+     "rest_win": 0.163
+    }
+   },
+   "plain": "skip when top-holder share (%) is at least 27.6",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "score_prior",
+   "op": ">=",
+   "threshold": 0.55905,
+   "id": "N12",
+   "status": "probation",
+   "created_at": 1796498701,
+   "source": "loss on #575 FEELSGOOD",
+   "evidence": {
+    "older": {
+     "blocked": 185,
+     "rest": 3699,
+     "blocked_avg_pnl_pct": -5.98,
+     "rest_avg_pnl_pct": -6.72,
+     "blocked_win": 0.216,
+     "rest_win": 0.164
+    },
+    "newer": {
+     "blocked": 109,
+     "rest": 2481,
+     "blocked_avg_pnl_pct": -7.1,
+     "rest_avg_pnl_pct": -7.19,
+     "blocked_win": 0.183,
+     "rest_win": 0.161
+    }
+   },
+   "plain": "skip when entry score is at least 0.559",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "cat_culture",
+   "op": ">=",
+   "threshold": 0.5,
+   "id": "N13",
+   "status": "probation",
+   "created_at": 1796499275,
+   "source": "loss on #585 INFINITE",
+   "evidence": {
+    "older": {
+     "blocked": 182,
+     "rest": 3702,
+     "blocked_avg_pnl_pct": -7.67,
+     "rest_avg_pnl_pct": -6.64,
+     "blocked_win": 0.247,
+     "rest_win": 0.162
+    },
+    "newer": {
+     "blocked": 64,
+     "rest": 2526,
+     "blocked_avg_pnl_pct": -6.66,
+     "rest_avg_pnl_pct": -7.19,
+     "blocked_win": 0.156,
+     "rest_win": 0.162
+    }
+   },
+   "plain": "skip when narrative = culture is at least 0.5",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "name_len",
+   "op": ">=",
+   "threshold": 19.0,
+   "id": "N14",
+   "status": "probation",
+   "created_at": 1796500181,
+   "source": "loss on #576 UHI",
+   "evidence": {
+    "older": {
+     "blocked": 410,
+     "rest": 3474,
+     "blocked_avg_pnl_pct": -6.54,
+     "rest_avg_pnl_pct": -6.7,
+     "blocked_win": 0.105,
+     "rest_win": 0.174
+    },
+    "newer": {
+     "blocked": 273,
+     "rest": 2317,
+     "blocked_avg_pnl_pct": -7.48,
+     "rest_avg_pnl_pct": -7.15,
+     "blocked_win": 0.117,
+     "rest_win": 0.167
+    }
+   },
+   "plain": "skip when name length is at least 19",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "mcap_usd",
+   "op": ">=",
+   "threshold": 14268713.5,
+   "id": "N15",
+   "status": "probation",
+   "created_at": 1796501113,
+   "source": "loss on #577 ZEREBRO",
+   "evidence": {
+    "older": {
+     "blocked": 76,
+     "rest": 3808,
+     "blocked_avg_pnl_pct": -5.25,
+     "rest_avg_pnl_pct": -6.71,
+     "blocked_win": 0.066,
+     "rest_win": 0.168
+    },
+    "newer": {
+     "blocked": 67,
+     "rest": 2523,
+     "blocked_avg_pnl_pct": -5.64,
+     "rest_avg_pnl_pct": -7.22,
+     "blocked_win": 0.06,
+     "rest_win": 0.165
+    }
+   },
+   "plain": "skip when market cap ($) is at least 14,268,714",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "liq_chg_5m",
+   "op": "<=",
+   "threshold": -3.892546,
+   "id": "N16",
+   "status": "probation",
+   "created_at": 1796501383,
+   "source": "loss on #579 Goonberg",
+   "evidence": {
+    "older": {
+     "blocked": 87,
+     "rest": 3797,
+     "blocked_avg_pnl_pct": -7.64,
+     "rest_avg_pnl_pct": -6.66,
+     "blocked_win": 0.345,
+     "rest_win": 0.162
+    },
+    "newer": {
+     "blocked": 40,
+     "rest": 2550,
+     "blocked_avg_pnl_pct": -3.93,
+     "rest_avg_pnl_pct": -7.23,
+     "blocked_win": 0.425,
+     "rest_win": 0.158
+    }
+   },
+   "plain": "skip when liquidity change 5m (%) is at most -3.89",
+   "checked_at": 1796504314
+  },
+  {
+   "feature": "cat_news",
+   "op": ">=",
+   "threshold": 0.5,
+   "id": "N15",
+   "status": "probation",
+   "created_at": 1796503642,
+   "source": "loss on #582 CEO",
+   "evidence": {
+    "older": {
+     "blocked": 40,
+     "rest": 3844,
+     "blocked_avg_pnl_pct": -1.73,
+     "rest_avg_pnl_pct": -6.74,
+     "blocked_win": 0.35,
+     "rest_win": 0.164
+    },
+    "newer": {
+     "blocked": 36,
+     "rest": 2554,
+     "blocked_avg_pnl_pct": -7.71,
+     "rest_avg_pnl_pct": -7.17,
+     "blocked_win": 0.167,
+     "rest_win": 0.162
+    }
+   },
+   "plain": "skip when narrative = news is at least 0.5",
+   "checked_at": 1796504314
+  }
+ ],
+ "model": {
+  "status": "shadow",
+  "n": 6474,
+  "n_test": 1943,
+  "auc_test": 0.731,
+  "threshold": 0.0349,
+  "test_avg_pnl_all_pct": -7.63,
+  "test_avg_pnl_kept_pct": -7.81,
+  "test_kept": 1775,
+  "trained_at": 1796504316,
+  "social_weight_share": 0.591,
+  "why": "not used yet: did not beat taking every trade out-of-sample",
+  "feats": [
+   "liq_usd",
+   "mcap_usd",
+   "mcap_liq_ratio",
+   "pair_age_min",
+   "chg_m5",
+   "chg_h1",
+   "chg_h6",
+   "vol_ratio",
+   "bs_ratio",
+   "rise_1m",
+   "avg_trade_usd",
+   "txns_h1",
+   "holders",
+   "top_holders_pct",
+   "dev_bal_pct",
+   "organic_buy_share",
+   "net_buyers_5m",
+   "traders_5m",
+   "holder_chg_1h",
+   "liq_chg_5m",
+   "hour_utc",
+   "size_pct_liq",
+   "score_prior",
+   "narr_cat_strength",
+   "desc_len",
+   "desc_words",
+   "has_twitter",
+   "twitter_kind",
+   "has_telegram",
+   "has_website",
+   "real_website",
+   "n_links",
+   "real_socials",
+   "name_len",
+   "ticker_len",
+   "name_has_digit",
+   "copycats",
+   "first_of_name",
+   "x_followers",
+   "x_account_age_d",
+   "x_tweets",
+   "tweet_likes",
+   "tweet_reposts",
+   "tweet_views",
+   "tweet_author_followers",
+   "jup_organic",
+   "jup_verified",
+   "gm_twitter_renames",
+   "gm_twitter_dup",
+   "gm_cto",
+   "gm_dex_ad",
+   "x_results",
+   "x_mentions_1h",
+   "x_velocity",
+   "x_engagement",
+   "x_authors",
+   "x_top_followers",
+   "social_score",
+   "cat_ai",
+   "cat_animal",
+   "cat_political",
+   "cat_celebrity",
+   "cat_meme_trend",
+   "cat_culture",
+   "cat_finance",
+   "cat_news",
+   "cat_charity",
+   "cat_character"
+  ],
+  "mu": [
+   11.37669421369119,
+   13.134561062953399,
+   1.940844706457171,
+   10.973853879694273,
+   0.2632124579426605,
+   0.45075644005792315,
+   0.5797076509490042,
+   0.9202412333048369,
+   0.6236978242459174,
+   0.01340046277407244,
+   3.924741788405887,
+   3.9885945285873587,
+   8.63097726265814,
+   3.0718068087858525,
+   0.11701412311333555,
+   0.0846140942903241,
+   1.6230978193371146,
+   2.1642009343050814,
+   0.20192708195585174,
+   0.0763498620838982,
+   2.293722935923605,
+   0.0018117225097908916,
+   0.2745263404575283,
+   1.1852578295252405,
+   2.7517601620435825,
+   1.750101948763996,
+   0.6672937544918569,
+   0.7700065269514953,
+   0.3122298378995317,
+   0.6448058631781651,
+   0.5880507089102764,
+   1.1827388912836718,
+   0.5361908779215587,
+   2.3251661130513996,
+   1.7756311201091095,
+   0.021417039346367794,
+   0.753815176970238,
+   0.39361458741572275,
+   7.854221710772147,
+   4.933165684734448,
+   6.213438447917143,
+   5.347323951455684,
+   3.6145912625263072,
+   10.541477205063917,
+   7.51520870130766,
+   3.1519212717145244,
+   0.40478204364632786,
+   0.5995291896720629,
+   0.2941978004310763,
+   0.5765772949747194,
+   0.032737474429447924,
+   1.7744154199333646,
+   0.8611373275623806,
+   1.2248700718481451,
+   1.7467041896457438,
+   1.6828734618392127,
+   7.017658735138516,
+   0.30297659005583355,
+   0.08429134771320475,
+   0.11014477378132019,
+   0.012391287050398497,
+   0.013156181312768777,
+   0.26878384379690334,
+   0.030289812789863032,
+   0.10341370427246173,
+   0.00749596377122871,
+   0.00015297885247405547,
+   0.01682767377214612
+  ],
+  "sd": [
+   0.9296753500028633,
+   1.2578329605390732,
+   0.49883319326741776,
+   2.589114269326703,
+   1.4814026953030062,
+   2.3027697100056486,
+   2.915753870439635,
+   0.7069921737291757,
+   0.6324601599167461,
+   0.06337413023236407,
+   1.0242721071027285,
+   2.0153183750744854,
+   1.2324256614039157,
+   0.31243484478345146,
+   0.332453748408648,
+   0.13469685146996416,
+   1.0004284765796199,
+   1.1779897482195538,
+   1.221017792718061,
+   0.7134297888624448,
+   0.8490290401453501,
+   0.0011469365249427961,
+   0.0968116924088186,
+   0.4988938681937351,
+   2.507292626418364,
+   1.7169056371609541,
+   0.1313462209104964,
+   0.25570661643219894,
+   0.3448677429855998,
+   0.17655244229842912,
+   0.24860019038117567,
+   0.23574214016457104,
+   0.29010090952458123,
+   0.4914218022808572,
+   0.3395125522711752,
+   0.11994361535535221,
+   1.1512304565264146,
+   0.34336627392337976,
+   1.4309152033316064,
+   1.2312982138758994,
+   1.3014112512902958,
+   0.9366679418811343,
+   0.7862637315563472,
+   1.0309576406786327,
+   1.5433335568776518,
+   1.707022757369216,
+   0.3416504491966157,
+   0.40648197227243554,
+   0.6910747744962913,
+   0.2592519031873089,
+   0.14703790622627183,
+   0.9558260201815015,
+   0.8419415442358181,
+   1.0942966619982413,
+   1.7649530716876298,
+   0.8694922538468782,
+   3.0558940022836825,
+   0.10542927219207357,
+   0.22654200209607603,
+   0.25340613293407094,
+   0.0918446606380983,
+   0.09458374531148062,
+   0.3377306749788081,
+   0.1416962440438575,
+   0.24695449644897868,
+   0.07169111995740735,
+   0.010296283686281311,
+   0.1066812262113835
+  ],
+  "med": [
+   11.169733924302456,
+   12.88454517820431,
+   1.9190663096958145,
+   11.48773511995901,
+   0.16551443847757338,
+   0.3920420877760237,
+   0.5335608107883694,
+   0.7502714502446907,
+   0.666478933477784,
+   0.0,
+   4.0509222820795046,
+   3.5263605246161616,
+   8.666560989688064,
+   3.1349712524173245,
+   0.02208073845938739,
+   0.04186337483363233,
+   1.3862943611198906,
+   1.9459101490553132,
+   -0.006619584701858137,
+   0.003300929624180377,
+   2.5649493574615367,
+   0.0016568086519302492,
+   0.26313319953036823,
+   1.0986122886681098,
+   3.4011973816621555,
+   1.791759469228055,
+   0.6931471805599453,
+   0.6931471805599453,
+   0.0,
+   0.6931471805599453,
+   0.6931471805599453,
+   1.0986122886681098,
+   0.6931471805599453,
+   2.302585092994046,
+   1.791759469228055,
+   0.0,
+   0.0,
+   0.6931471805599453,
+   7.786136437783072,
+   4.926294517416247,
+   6.287856832708931,
+   5.351678410696516,
+   3.6109179126442243,
+   10.599829623992592,
+   7.353081920515432,
+   4.009692336508445,
+   0.6931471805599453,
+   0.6931471805599453,
+   0.0,
+   0.6931471805599453,
+   0.0,
+   1.791759469228055,
+   0.6931471805599453,
+   1.0647107369924282,
+   1.3862943611198906,
+   1.791759469228055,
+   7.8343923029104365,
+   0.3200119906634152,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "coef": [
+   -0.505542995099457,
+   -0.4028863940417073,
+   0.24951587612812362,
+   -0.21545956898485744,
+   -0.01862248553762426,
+   0.024984970960747744,
+   -0.10432709180261905,
+   0.09331654019963584,
+   0.007956830016962879,
+   -0.016810639729387768,
+   0.19519613592595597,
+   0.23261172250353512,
+   0.18113252756868192,
+   0.12642848196806672,
+   0.04756050368799005,
+   -0.0104925099244415,
+   0.20995732577344028,
+   -0.1762696098583655,
+   0.06516334766901254,
+   -0.016718274180329895,
+   0.08326156074399596,
+   -0.266834893501542,
+   0.00606252502564598,
+   -0.12346229757532896,
+   -0.06605275380360383,
+   0.024746464553590218,
+   -0.0029298539118364575,
+   0.021837167123040277,
+   0.028386397280818966,
+   0.027663863046172448,
+   0.06153499130585901,
+   -0.3045983516261271,
+   -0.0005462504511194124,
+   -0.049148573209125676,
+   -0.016629223274518518,
+   -0.03231701726433546,
+   0.12817488519686007,
+   0.0391171811006214,
+   -0.09827941294094787,
+   -0.05894212902749697,
+   0.025641810030697813,
+   0.1495697222231655,
+   -0.352839735185583,
+   0.14760705465068227,
+   -0.020677569892740756,
+   0.1481389319521766,
+   -0.0568211855046612,
+   0.004821159858610275,
+   0.027020952775347704,
+   0.006040386947401824,
+   0.01919044514934236,
+   0.10985088860161145,
+   0.12232236200465897,
+   -0.15025044882705926,
+   -0.036158722366399866,
+   0.011403022350696387,
+   -0.05601244906161207,
+   0.17550463143578493,
+   0.26237723427391313,
+   0.27369007823974445,
+   0.16041134748455468,
+   0.16705749136631692,
+   0.38268335754801563,
+   0.12509100111752183,
+   0.2624599531317606,
+   0.1586654272586813,
+   -0.05619174343916894,
+   0.16003150668822672
+  ],
+  "intercept": -1.8739635332311764,
+  "log1p": true,
+  "top_factors": [
+   {
+    "feature": "liquidity ($)",
+    "kind": "market",
+    "direction": "hurts",
+    "weight": -0.506
+   },
+   {
+    "feature": "market cap ($)",
+    "kind": "market",
+    "direction": "hurts",
+    "weight": -0.403
+   },
+   {
+    "feature": "narrative = meme_trend",
+    "kind": "social",
+    "direction": "helps",
+    "weight": 0.383
+   },
+   {
+    "feature": "reposts on the linked post",
+    "kind": "social",
+    "direction": "hurts",
+    "weight": -0.353
+   },
+   {
+    "feature": "number of social links",
+    "kind": "social",
+    "direction": "hurts",
+    "weight": -0.305
+   },
+   {
+    "feature": "narrative = animal",
+    "kind": "social",
+    "direction": "helps",
+    "weight": 0.274
+   },
+   {
+    "feature": "trade size / pool",
+    "kind": "market",
+    "direction": "hurts",
+    "weight": -0.267
+   },
+   {
+    "feature": "narrative = finance",
+    "kind": "social",
+    "direction": "helps",
+    "weight": 0.262
+   }
+  ]
+ },
+ "postmortems": [
+  {
+   "ts": 1796504225,
+   "trade_id": 583,
+   "symbol": "Chadmas",
+   "category": "meme_trend",
+   "pnl_usd": -5.4512,
+   "exit": "max_hold(-1.2%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796503642,
+   "trade_id": 582,
+   "symbol": "CEO",
+   "category": "news",
+   "pnl_usd": -10.0259,
+   "exit": "max_hold(-9.1%)",
+   "lesson": "candidate rule N15: skip when narrative = news is at least 0.5"
+  },
+  {
+   "ts": 1796501383,
+   "trade_id": 579,
+   "symbol": "Goonberg",
+   "category": "meme_trend",
+   "pnl_usd": -14.1942,
+   "exit": "max_hold(-12.5%)",
+   "lesson": "candidate rule N16: skip when liquidity change 5m (%) is at most -3.89"
+  },
+  {
+   "ts": 1796501353,
+   "trade_id": 578,
+   "symbol": "meowl",
+   "category": "animal",
+   "pnl_usd": -8.2435,
+   "exit": "max_hold(-4.9%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796501113,
+   "trade_id": 577,
+   "symbol": "ZEREBRO",
+   "category": "ai",
+   "pnl_usd": -14.044,
+   "exit": "max_hold(-12.6%)",
+   "lesson": "candidate rule N15: skip when market cap ($) is at least 14,268,714"
+  },
+  {
+   "ts": 1796500181,
+   "trade_id": 576,
+   "symbol": "UHI",
+   "category": "meme_trend",
+   "pnl_usd": -10.5688,
+   "exit": "max_hold(-7.8%)",
+   "lesson": "candidate rule N14: skip when name length is at least 19"
+  },
+  {
+   "ts": 1796499275,
+   "trade_id": 585,
+   "symbol": "INFINITE",
+   "category": "culture",
+   "pnl_usd": -33.0662,
+   "exit": "stop(-35.7%)",
+   "lesson": "candidate rule N13: skip when narrative = culture is at least 0.5"
+  },
+  {
+   "ts": 1796498701,
+   "trade_id": 575,
+   "symbol": "FEELSGOOD",
+   "category": "meme_trend",
+   "pnl_usd": -4.9427,
+   "exit": "max_hold(-2.8%)",
+   "lesson": "candidate rule N12: skip when entry score is at least 0.559"
+  },
+  {
+   "ts": 1796498671,
+   "trade_id": 584,
+   "symbol": "ANSEM",
+   "category": "celebrity",
+   "pnl_usd": 8.703,
+   "exit": "take_profit_1(+23.4%)|trail_stop(+10.0%)",
+   "lesson": "win +8.70"
+  },
+  {
+   "ts": 1796497316,
+   "trade_id": 571,
+   "symbol": "swordcat",
+   "category": "animal",
+   "pnl_usd": -5.033,
+   "exit": "max_hold(-0.9%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796496595,
+   "trade_id": 572,
+   "symbol": "OMNI",
+   "category": "ai",
+   "pnl_usd": 17.8002,
+   "exit": "take_profit_1(+20.6%)|take_profit_2(+36.5%)",
+   "lesson": "win +17.80"
+  },
+  {
+   "ts": 1796496535,
+   "trade_id": 580,
+   "symbol": "Suzy",
+   "category": "meme_trend",
+   "pnl_usd": -26.6037,
+   "exit": "stop(-27.1%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796496415,
+   "trade_id": 567,
+   "symbol": "pill",
+   "category": "meme_trend",
+   "pnl_usd": 3.9826,
+   "exit": "max_hold(+10.8%)",
+   "lesson": "win +3.98"
+  },
+  {
+   "ts": 1796496114,
+   "trade_id": 581,
+   "symbol": "Blep",
+   "category": "ai",
+   "pnl_usd": 9.3699,
+   "exit": "take_profit_1(+24.1%)|trail_stop(+11.5%)",
+   "lesson": "win +9.37"
+  },
+  {
+   "ts": 1796494013,
+   "trade_id": 574,
+   "symbol": "P=NIS",
+   "category": "meme_trend",
+   "pnl_usd": -21.9388,
+   "exit": "stop(-21.1%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796493803,
+   "trade_id": 570,
+   "symbol": "Slingoor",
+   "category": "animal",
+   "pnl_usd": 16.4826,
+   "exit": "take_profit_1(+21.4%)|take_profit_2(+32.1%)",
+   "lesson": "win +16.48"
+  },
+  {
+   "ts": 1796493773,
+   "trade_id": 573,
+   "symbol": "Poop",
+   "category": "meme_trend",
+   "pnl_usd": -21.4933,
+   "exit": "stop(-20.2%)",
+   "lesson": "candidate rule N12: skip when top-holder share (%) is at least 27.6"
+  },
+  {
+   "ts": 1796492390,
+   "trade_id": 563,
+   "symbol": "ALLINU",
+   "category": "animal",
+   "pnl_usd": -0.5358,
+   "exit": "max_hold(+2.7%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796491873,
+   "trade_id": 565,
+   "symbol": "JIMMY",
+   "category": "animal",
+   "pnl_usd": 10.9121,
+   "exit": "take_profit_1(+24.7%)|trail_stop(+14.5%)",
+   "lesson": "win +10.91"
+  },
+  {
+   "ts": 1796491153,
+   "trade_id": 569,
+   "symbol": "INFINITE",
+   "category": "culture",
+   "pnl_usd": 11.0576,
+   "exit": "take_profit_1(+20.3%)|trail_stop(+19.2%)",
+   "lesson": "win +11.06"
+  },
+  {
+   "ts": 1796490611,
+   "trade_id": 562,
+   "symbol": "DOOMSDAY",
+   "category": "meme_trend",
+   "pnl_usd": -14.3785,
+   "exit": "max_hold(-12.5%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796490398,
+   "trade_id": 568,
+   "symbol": "BRUH",
+   "category": "meme_trend",
+   "pnl_usd": -24.5082,
+   "exit": "stop(-24.2%)",
+   "lesson": "candidate rule N12: skip when top-holder share (%) is at most 8.83"
+  },
+  {
+   "ts": 1796490128,
+   "trade_id": 566,
+   "symbol": "P=U55Y",
+   "category": "unknown",
+   "pnl_usd": 10.6251,
+   "exit": "take_profit_1(+23.1%)|trail_stop(+15.5%)",
+   "lesson": "win +10.63"
+  },
+  {
+   "ts": 1796489737,
+   "trade_id": 561,
+   "symbol": "HeeHaw",
+   "category": "animal",
+   "pnl_usd": -16.4476,
+   "exit": "max_hold(-15.0%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796487660,
+   "trade_id": 559,
+   "symbol": "Max",
+   "category": "finance",
+   "pnl_usd": -14.1329,
+   "exit": "max_hold(-12.2%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796485857,
+   "trade_id": 564,
+   "symbol": "bro",
+   "category": "meme_trend",
+   "pnl_usd": -21.7173,
+   "exit": "stop(-20.2%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796484950,
+   "trade_id": 560,
+   "symbol": "Goonberg",
+   "category": "meme_trend",
+   "pnl_usd": -22.0982,
+   "exit": "stop(-20.5%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796484649,
+   "trade_id": 557,
+   "symbol": "Jesus",
+   "category": "meme_trend",
+   "pnl_usd": 7.5897,
+   "exit": "take_profit_1(+20.9%)|trail_stop(+9.5%)",
+   "lesson": "win +7.59"
+  },
+  {
+   "ts": 1796481177,
+   "trade_id": 555,
+   "symbol": "INFINITE",
+   "category": "culture",
+   "pnl_usd": 18.3755,
+   "exit": "take_profit_1(+22.3%)|take_profit_2(+35.5%)",
+   "lesson": "win +18.38"
+  },
+  {
+   "ts": 1796481057,
+   "trade_id": 556,
+   "symbol": "P=NIS",
+   "category": "meme_trend",
+   "pnl_usd": -22.1147,
+   "exit": "stop(-20.7%)",
+   "lesson": "candidate rule N13: skip when Jupiter organic score is at least 78.5"
+  },
+  {
+   "ts": 1796480637,
+   "trade_id": 558,
+   "symbol": "Poop",
+   "category": "meme_trend",
+   "pnl_usd": 11.0709,
+   "exit": "take_profit_1(+20.7%)|trail_stop(+13.9%)",
+   "lesson": "win +11.07"
+  },
+  {
+   "ts": 1796479102,
+   "trade_id": 554,
+   "symbol": "Wasabi",
+   "category": "meme_trend",
+   "pnl_usd": -7.7517,
+   "exit": "max_hold(-3.9%)",
+   "lesson": "candidate rule N12: skip when average trade size last hour ($) is at least 173"
+  },
+  {
+   "ts": 1796476009,
+   "trade_id": 551,
+   "symbol": "Chadmas",
+   "category": "meme_trend",
+   "pnl_usd": -9.6761,
+   "exit": "max_hold(-6.3%)",
+   "lesson": "candidate rule N11: skip when paid DexScreener ad (GMGN) is at least 0.5"
+  },
+  {
+   "ts": 1796473902,
+   "trade_id": 552,
+   "symbol": "P=NIS",
+   "category": "unknown",
+   "pnl_usd": 15.5953,
+   "exit": "take_profit_1(+20.1%)|take_profit_2(+30.2%)",
+   "lesson": "win +15.60"
+  },
+  {
+   "ts": 1796472125,
+   "trade_id": 553,
+   "symbol": "NO",
+   "category": "meme_trend",
+   "pnl_usd": 8.2377,
+   "exit": "take_profit_1(+20.5%)|trail_stop(+11.7%)",
+   "lesson": "win +8.24"
+  },
+  {
+   "ts": 1796470826,
+   "trade_id": 548,
+   "symbol": "pill",
+   "category": "meme_trend",
+   "pnl_usd": -12.7948,
+   "exit": "max_hold(-10.3%)",
+   "lesson": "candidate rule N11: skip when X engagement on mentions is at least 8,656"
+  },
+  {
+   "ts": 1796468900,
+   "trade_id": 549,
+   "symbol": "Jesus",
+   "category": "meme_trend",
+   "pnl_usd": -22.8705,
+   "exit": "stop(-21.4%)",
+   "lesson": "candidate rule N11: skip when same-ticker copycats seen is at least 45"
+  },
+  {
+   "ts": 1796466342,
+   "trade_id": 546,
+   "symbol": "Goonberg",
+   "category": "meme_trend",
+   "pnl_usd": 17.5087,
+   "exit": "take_profit_1(+21.5%)|take_profit_2(+33.5%)",
+   "lesson": "win +17.51"
+  },
+  {
+   "ts": 1796465622,
+   "trade_id": 550,
+   "symbol": "UNITY",
+   "category": "finance",
+   "pnl_usd": -41.1286,
+   "exit": "alarm_price_collapse(-44%)",
+   "lesson": "blocked deployer FJ8zn8\u2026; candidate rule N13: skip when pool age (min) is at least 873,455"
+  },
+  {
+   "ts": 1796463936,
+   "trade_id": 547,
+   "symbol": "bro",
+   "category": "meme_trend",
+   "pnl_usd": -27.3114,
+   "exit": "stop(-26.8%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796460871,
+   "trade_id": 544,
+   "symbol": "ALLINU",
+   "category": "animal",
+   "pnl_usd": -20.9044,
+   "exit": "stop(-20.4%)",
+   "lesson": "candidate rule N14: skip when 5-min volume vs 1-hour average is at least 9.84"
+  },
+  {
+   "ts": 1796459427,
+   "trade_id": 543,
+   "symbol": "P=NIS",
+   "category": "meme_trend",
+   "pnl_usd": 20.6344,
+   "exit": "take_profit_1(+31.2%)|take_profit_2(+31.2%)",
+   "lesson": "win +20.63"
+  },
+  {
+   "ts": 1796459066,
+   "trade_id": 542,
+   "symbol": "WEIRDCORE",
+   "category": "meme_trend",
+   "pnl_usd": -25.4106,
+   "exit": "stop(-24.0%)",
+   "lesson": "candidate rule N15: skip when ticker length is at least 8.5"
+  },
+  {
+   "ts": 1796458826,
+   "trade_id": 545,
+   "symbol": "NO",
+   "category": "meme_trend",
+   "pnl_usd": 11.6999,
+   "exit": "take_profit_1(+26.7%)|trail_stop(+13.9%)",
+   "lesson": "win +11.70"
+  },
+  {
+   "ts": 1796458346,
+   "trade_id": 538,
+   "symbol": "INFINITE",
+   "category": "culture",
+   "pnl_usd": -8.3616,
+   "exit": "max_hold(-4.4%)",
+   "lesson": "candidate rule N14: skip when has website is at most 0.5"
+  },
+  {
+   "ts": 1796455819,
+   "trade_id": 541,
+   "symbol": "bro",
+   "category": "meme_trend",
+   "pnl_usd": -22.2409,
+   "exit": "stop(-20.1%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796455067,
+   "trade_id": 536,
+   "symbol": "PAYDAY",
+   "category": "finance",
+   "pnl_usd": -14.186,
+   "exit": "max_hold(-11.5%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796454497,
+   "trade_id": 534,
+   "symbol": "pill",
+   "category": "meme_trend",
+   "pnl_usd": -8.7138,
+   "exit": "max_hold(-4.9%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796453865,
+   "trade_id": 537,
+   "symbol": "Suzy",
+   "category": "meme_trend",
+   "pnl_usd": -22.6207,
+   "exit": "stop(-20.3%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796451930,
+   "trade_id": 540,
+   "symbol": "QPANIC",
+   "category": "ai",
+   "pnl_usd": -23.9569,
+   "exit": "stop(-22.2%)",
+   "lesson": "candidate rule N15: skip when has X link is at most 0.5"
+  },
+  {
+   "ts": 1796451719,
+   "trade_id": 539,
+   "symbol": "Poop",
+   "category": "meme_trend",
+   "pnl_usd": 25.2422,
+   "exit": "take_profit_1(+34.0%)|take_profit_2(+34.0%)",
+   "lesson": "win +25.24"
+  },
+  {
+   "ts": 1796449704,
+   "trade_id": 535,
+   "symbol": "Goonberg",
+   "category": "meme_trend",
+   "pnl_usd": -26.3674,
+   "exit": "stop(-24.8%)",
+   "lesson": "candidate rule N14: skip when price rise in the last 1 min is at least 0.102"
+  },
+  {
+   "ts": 1796446038,
+   "trade_id": 531,
+   "symbol": "P=NIS",
+   "category": "meme_trend",
+   "pnl_usd": -24.7582,
+   "exit": "stop(-22.8%)",
+   "lesson": "candidate rule N15: skip when price change 6h (%) is at least 1,686"
+  },
+  {
+   "ts": 1796445857,
+   "trade_id": 532,
+   "symbol": "\ud83d\udfe2",
+   "category": "animal",
+   "pnl_usd": 23.0982,
+   "exit": "take_profit_1(+31.0%)|take_profit_2(+31.0%)",
+   "lesson": "win +23.10"
+  },
+  {
+   "ts": 1796445076,
+   "trade_id": 533,
+   "symbol": "bro",
+   "category": "meme_trend",
+   "pnl_usd": -24.1373,
+   "exit": "stop(-21.9%)",
+   "lesson": "candidate rule N14: skip when name length is at least 22"
+  },
+  {
+   "ts": 1796441498,
+   "trade_id": 529,
+   "symbol": "CYPHERCAT",
+   "category": "finance",
+   "pnl_usd": -9.9592,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796441498,
+   "trade_id": 528,
+   "symbol": "Ansemmas",
+   "category": "celebrity",
+   "pnl_usd": -10.5174,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796441498,
+   "trade_id": 526,
+   "symbol": "KEK",
+   "category": "meme_trend",
+   "pnl_usd": 9.0789,
+   "exit": "take_profit_1(+22.4%)|alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "win +9.08"
+  },
+  {
+   "ts": 1796441498,
+   "trade_id": 525,
+   "symbol": "NEARKAT",
+   "category": "unknown",
+   "pnl_usd": -7.0952,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796441498,
+   "trade_id": 523,
+   "symbol": "MeiMei",
+   "category": "meme_trend",
+   "pnl_usd": -13.7765,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  }
+ ],
+ "narratives": {
+  "ai": {
+   "real": {
+    "n": 58,
+    "win_rate": 0.293,
+    "avg_pnl_pct": -7.98
+   },
+   "shadow": {
+    "n": 701,
+    "win_rate": 0.164,
+    "avg_pnl_pct": -6.73
+   }
+  },
+  "animal": {
+   "real": {
+    "n": 105,
+    "win_rate": 0.343,
+    "avg_pnl_pct": -5.49
+   },
+   "shadow": {
+    "n": 925,
+    "win_rate": 0.168,
+    "avg_pnl_pct": -6.6
+   }
+  },
+  "celebrity": {
+   "real": {
+    "n": 4,
+    "win_rate": 0.25,
+    "avg_pnl_pct": -19.43
+   },
+   "shadow": {
+    "n": 144,
+    "win_rate": 0.174,
+    "avg_pnl_pct": -5.74
+   }
+  },
+  "character": {
+   "real": {
+    "n": 18,
+    "win_rate": 0.389,
+    "avg_pnl_pct": -1.21
+   },
+   "shadow": {
+    "n": 125,
+    "win_rate": 0.328,
+    "avg_pnl_pct": -4.78
+   }
+  },
+  "charity": {
+   "shadow": {
+    "n": 1,
+    "win_rate": 0,
+    "avg_pnl_pct": -32.58
+   }
+  },
+  "culture": {
+   "real": {
+    "n": 33,
+    "win_rate": 0.333,
+    "avg_pnl_pct": -8.02
+   },
+   "shadow": {
+    "n": 213,
+    "win_rate": 0.207,
+    "avg_pnl_pct": -7.32
+   }
+  },
+  "finance": {
+   "real": {
+    "n": 74,
+    "win_rate": 0.257,
+    "avg_pnl_pct": -8.42
+   },
+   "shadow": {
+    "n": 847,
+    "win_rate": 0.158,
+    "avg_pnl_pct": -7.11
+   }
+  },
+  "meme_trend": {
+   "real": {
+    "n": 183,
+    "win_rate": 0.262,
+    "avg_pnl_pct": -7.81
+   },
+   "shadow": {
+    "n": 2504,
+    "win_rate": 0.135,
+    "avg_pnl_pct": -7.13
+   }
+  },
+  "news": {
+   "real": {
+    "n": 6,
+    "win_rate": 0.5,
+    "avg_pnl_pct": 2.36
+   },
+   "shadow": {
+    "n": 70,
+    "win_rate": 0.243,
+    "avg_pnl_pct": -5.15
+   }
+  },
+  "political": {
+   "real": {
+    "n": 7,
+    "win_rate": 0.571,
+    "avg_pnl_pct": 4.54
+   },
+   "shadow": {
+    "n": 121,
+    "win_rate": 0.132,
+    "avg_pnl_pct": -6.86
+   }
+  },
+  "unknown": {
+   "real": {
+    "n": 97,
+    "win_rate": 0.093,
+    "avg_pnl_pct": -6.97
+   },
+   "shadow": {
+    "n": 238,
+    "win_rate": 0.113,
+    "avg_pnl_pct": -6.66
+   }
+  }
+ },
+ "stats": {
+  "rows": 6474,
+  "win_rate": 0.1646586345381526,
+  "avg_pnl_pct": -6.88,
+  "real_rows": 585,
+  "real_win_rate": 0.26495726495726496,
+  "real_avg_pnl_pct": -6.99,
+  "rules_active": 0,
+  "rules_probation": 14,
+  "blocked_creators": 18,
+  "retrained_at": 1796504316
+ }
+}
