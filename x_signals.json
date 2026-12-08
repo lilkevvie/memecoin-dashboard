@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T23:19:55Z",
+  "updated_at": "2026-12-08T23:48:08Z",
   "source": "kevin-x-search",
   "signals": {
     "9djms1XRzFfGYBbZAnBKHtFHemJtmat9DDq2N4rZpump": {
@@ -2844,9 +2844,19 @@
     "CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH": {
       "symbol": "BITCOINER",
       "query": "CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH",
-      "checked_at": "2026-12-08T23:19:55Z",
-      "results": 8,
+      "checked_at": "2026-12-08T23:48:08Z",
+      "results": 9,
       "posts": [
+        {
+          "id": "2130446488983474218",
+          "created_at": "2026-12-08T23:36:39.000Z",
+          "author": "ChainStriderX",
+          "author_followers": 2264,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 11
+        },
         {
           "id": "2130431603767721993",
           "created_at": "2026-12-08T22:37:30.000Z",
@@ -2855,7 +2865,7 @@
           "likes": 0,
           "reposts": 0,
           "replies": 2,
-          "views": 48
+          "views": 59
         },
         {
           "id": "2130425806082195863",
@@ -2885,13 +2895,13 @@
           "likes": 1,
           "reposts": 0,
           "replies": 1,
-          "views": 91
+          "views": 95
         },
         {
           "id": "2130393221977256366",
           "created_at": "2026-12-08T20:04:59.000Z",
           "author": "nevasonmezs",
-          "author_followers": 1874,
+          "author_followers": 1873,
           "likes": 0,
           "reposts": 0,
           "replies": 0,
@@ -2901,7 +2911,7 @@
           "id": "2130391021662117967",
           "created_at": "2026-12-08T19:56:14.000Z",
           "author": "clairaworld",
-          "author_followers": 1939,
+          "author_followers": 1937,
           "likes": 0,
           "reposts": 0,
           "replies": 0,
@@ -2929,7 +2939,9 @@
         }
       ],
       "ca_query": "CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH",
-      "ca_results": 8
+      "ca_results": 9,
+      "ticker_query": "$BITCOINER",
+      "ticker_results": 25
     },
     "69LjZUUzxj3Cb3Fxeo1X4QpYEQTboApkhXTysPpbpump": {
       "symbol": "CODEC",
@@ -12848,11 +12860,24 @@
     "BZFYNPeQAEW3HWQ4DNsTVahC1n4ZjTgn6jB2nnBbB96W": {
       "symbol": "SAPLING",
       "query": "BZFYNPeQAEW3HWQ4DNsTVahC1n4ZjTgn6jB2nnBbB96W",
-      "checked_at": "2026-12-08T05:48:25Z",
-      "results": 0,
-      "posts": [],
+      "checked_at": "2026-12-08T23:48:08Z",
+      "results": 1,
+      "posts": [
+        {
+          "id": "2130359170457342093",
+          "created_at": "2026-12-08T17:49:41.000Z",
+          "author": "enfermeria_y",
+          "author_followers": 1926,
+          "likes": 0,
+          "reposts": 1,
+          "replies": 1,
+          "views": 22
+        }
+      ],
       "ca_query": "BZFYNPeQAEW3HWQ4DNsTVahC1n4ZjTgn6jB2nnBbB96W",
-      "ca_results": 0
+      "ca_results": 1,
+      "ticker_query": "$SAPLING",
+      "ticker_results": 25
     },
     "JE8zmsKRivXggZsJxXHBdCkako85YawNtU5hqS4upump": {
       "symbol": "PAX",
@@ -15999,9 +16024,24 @@
     "9223LqDuoJXyhCtvi54DUQPGS8Xf29kUEQRr7Sfhmoon": {
       "symbol": "LOOK",
       "query": "9223LqDuoJXyhCtvi54DUQPGS8Xf29kUEQRr7Sfhmoon",
-      "checked_at": "2026-12-07T12:44:49Z",
-      "results": 0,
-      "posts": []
+      "checked_at": "2026-12-08T23:48:08Z",
+      "results": 1,
+      "posts": [
+        {
+          "id": "2130404479992488012",
+          "created_at": "2026-12-08T20:49:43.000Z",
+          "author": "wolfishwolf15",
+          "author_followers": 22,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 1
+        }
+      ],
+      "ca_query": "9223LqDuoJXyhCtvi54DUQPGS8Xf29kUEQRr7Sfhmoon",
+      "ca_results": 1,
+      "ticker_query": "$LOOK",
+      "ticker_results": 25
     },
     "6mJoQqcPEjiQ1hFya9oH6NBCQLhvS3mwVQWV9EcTHg9u": {
       "symbol": "tomochi",
@@ -17017,15 +17057,8 @@
       "results": 0,
       "posts": []
     },
-    "SV151D5pjygAKA8aJJcKzm4wFnRX5G92Fye94jQJk7g": {
-      "symbol": "SV151",
-      "query": "SV151D5pjygAKA8aJJcKzm4wFnRX5G92Fye94jQJk7g",
-      "checked_at": "2026-12-06T22:49:42Z",
-      "results": 0,
-      "posts": []
-    },
     "G4wWqsmXAaadNr1WaQrbjCxhnfmix8ngFTTHg6NEak7E": {
-      "symbol": "🟢",
+      "symbol": "\ud83d\udfe2",
       "query": "G4wWqsmXAaadNr1WaQrbjCxhnfmix8ngFTTHg6NEak7E",
       "checked_at": "2026-12-06T22:49:42Z",
       "results": 2,
@@ -17058,6 +17091,17 @@
       "checked_at": "2026-12-06T22:49:42Z",
       "results": 0,
       "posts": []
+    },
+    "HmCxqpgxaQng3A73F7vLgJjc9sr6ACFt8CEJwWY2hMGR": {
+      "symbol": "OpiumBird",
+      "query": "HmCxqpgxaQng3A73F7vLgJjc9sr6ACFt8CEJwWY2hMGR",
+      "checked_at": "2026-12-08T23:48:08Z",
+      "results": 0,
+      "posts": [],
+      "ca_query": "HmCxqpgxaQng3A73F7vLgJjc9sr6ACFt8CEJwWY2hMGR",
+      "ca_results": 0,
+      "ticker_query": "$OpiumBird",
+      "ticker_results": 15
     }
   }
 }
