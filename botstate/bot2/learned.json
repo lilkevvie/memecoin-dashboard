@@ -1,0 +1,1246 @@
+{
+ "updated_at": 1797078715,
+ "blocked_creators": {
+  "ZXezTa6K1KEtbZwodqu6ScPWraVVdu1Y1AjotR5se5p": {
+   "ts": 1796151378,
+   "why": "rug-type exit (alarm_price_collapse(-28%))",
+   "symbol": "GROKTIMUS"
+  },
+  "F1FfHEK3ZmSa6NZhwo4bPHmkF2PxUyo8wa5BJDy9FzyP": {
+   "ts": 1796165212,
+   "why": "rug-type exit (alarm_liquidity_pulled(-32%))",
+   "symbol": "FI"
+  },
+  "EeHMzzzeUJrRoBmm7Y26LTyYAgqkZECG9g4TEm36Rt4e": {
+   "ts": 1796166779,
+   "why": "rug-type exit (alarm_price_collapse(-42%))",
+   "symbol": "RIPBUFFET"
+  },
+  "9PQgUa8CLJG66gFtNaDFEbDw5mft4M2MXfyvLYjppyRL": {
+   "ts": 1796172910,
+   "why": "rug-type exit (alarm_price_collapse(-27%))",
+   "symbol": "XMAS"
+  },
+  "chudc2GnxyW2V7nmLA9bkrzFmKkvPyTfN7V7Uu6XG6o": {
+   "ts": 1796176644,
+   "why": "rug-type exit (alarm_liquidity_pulled(-31%))",
+   "symbol": "Warren"
+  },
+  "FzaKKXhhU7ba76NJ9fffoa5Gt4LhSnME1rcMxrrwT4Dw": {
+   "ts": 1796188109,
+   "why": "rug-type exit (alarm_price_collapse(-39%))",
+   "symbol": "Bepe"
+  },
+  "3gUF7WLwtYoCADYqGK1zqnH1RPcjo9UQW1yhr9i3un1i": {
+   "ts": 1796227186,
+   "why": "rug-type exit (alarm_price_collapse(-34%))",
+   "symbol": "Pear"
+  },
+  "ELCbsRnfUn4XeogFY1YC7QZQb1eqtDVkrAVHHkwhcQay": {
+   "ts": 1796231874,
+   "why": "rug-type exit (alarm_price_collapse(-33%))",
+   "symbol": "HEYCLAUDIA"
+  },
+  "J7cFUBNjhgfktroSa9KRYm2WpBzw5Y3qJS94JtabUQXU": {
+   "ts": 1796235088,
+   "why": "rug-type exit (take_profit_1(+22.3%))",
+   "symbol": "RUGRIOT"
+  },
+  "FcSCwPNo9jEi6T2hpJyS6Qyf7gnbCQBMRp9j4EQq4G58": {
+   "ts": 1796262642,
+   "why": "rug-type exit (alarm_price_collapse(-38%))",
+   "symbol": "S-CLAUDIA"
+  },
+  "5KhMUK6yK6FtDkXVmS5Tdy3Jnkd8yuRuUKWQKmGua1WV": {
+   "ts": 1796320445,
+   "why": "rug-type exit (take_profit_1(+20.4%))",
+   "symbol": "SQL"
+  },
+  "EGGuvXireJ5CVbpBpkAFNFeo3x9yBG16P6ztQGcrYP9n": {
+   "ts": 1796327453,
+   "why": "rug-type exit (alarm_price_collapse(-34%))",
+   "symbol": "QAI"
+  },
+  "AcU7BK4Ec6WLx9nxXA4Dtx6E6S2MqCwratn1WjxsX3ae": {
+   "ts": 1796352898,
+   "why": "rug-type exit (alarm_price_collapse(-31%))",
+   "symbol": "OPCAT"
+  },
+  "2LAkDY1T6beTNh8C9JRSu3ZoRTbstJvtSm3qbv1neYfG": {
+   "ts": 1796353168,
+   "why": "rug-type exit (alarm_price_collapse(-44%))",
+   "symbol": "CHOO"
+  },
+  "5ajxRUwJV3ATJSXjQ43xjyqiZekUwovBfz5upx426KKW": {
+   "ts": 1796361925,
+   "why": "rug-type exit (alarm_price_collapse(-28%))",
+   "symbol": "SQI"
+  },
+  "QNRW3KCJ8HDg5k14PcAfWo8pTxrizeevkiuUfQxJ6Ax": {
+   "ts": 1796416066,
+   "why": "rug-type exit (alarm_price_collapse(-35%))",
+   "symbol": "GI"
+  },
+  "6tNkPVFtUCBEhAThc4e79mjTBSDuKpRhycZ9TdKTTRtX": {
+   "ts": 1796428862,
+   "why": "rug-type exit (alarm_price_collapse(-26%))",
+   "symbol": "Jesus"
+  },
+  "FJ8zn872sVYUpUm7fYKz9QfSTH224rUCBifeJSUp6T6b": {
+   "ts": 1796465622,
+   "why": "rug-type exit (alarm_price_collapse(-44%))",
+   "symbol": "UNITY"
+  },
+  "2DG4vs36XHf3V9czMopZufUn8ton4tuf6atuRpP4Kowr": {
+   "ts": 1796576099,
+   "why": "rug-type exit (alarm_price_collapse(-26%))",
+   "symbol": "TEST"
+  },
+  "8fzQvFcdrYCMq1fFGXh3ZEqLNu2KNRtQv5D23HbdBnfD": {
+   "ts": 1796746819,
+   "why": "rug-type exit (alarm_liquidity_pulled(-95%))",
+   "symbol": "Flokimas"
+  },
+  "HjTsAaNjCZvdvjhe1n6bYkPdaJvAvy8wLSJPg2skxTie": {
+   "ts": 1796823840,
+   "why": "rug-type exit (take_profit_1(+23.2%))",
+   "symbol": "VCITY"
+  },
+  "bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa": {
+   "ts": 1796860936,
+   "why": "rug-type exit (alarm_price_collapse(-37%))",
+   "symbol": "QEPE"
+  },
+  "7ncGa8Y9pBeMzCcMSPdw7KGVTnSb3SCmngArpuPkuf6M": {
+   "ts": 1796873050,
+   "why": "rug-type exit (alarm_price_collapse(-34%))",
+   "symbol": "Cupsey"
+  },
+  "3utYZ7Aqqqe5S2ohuGZsWefQKdPqqkHHzZnqJkPJUgvK": {
+   "ts": 1796908272,
+   "why": "rug-type exit (alarm_price_collapse(-31%))",
+   "symbol": "CLAWDE"
+  },
+  "69KPXemsX9dXnMnD12yKGUcuxj825Lvt6naZe33sod1P": {
+   "ts": 1796960644,
+   "why": "rug-type exit (alarm_price_collapse(-50%))",
+   "symbol": "Sasha"
+  }
+ },
+ "blocked_tokens": {
+  "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump": {
+   "until": 1797082031,
+   "why": "lost -2.83 (alarm_unreadable_data(no price)",
+   "symbol": "MoonBoy"
+  },
+  "CEiGQGYpAtgP6X6RSusNg17UBEAYgWBnzsNegLyTETCH": {
+   "until": 1797082031,
+   "why": "lost -11.57 (alarm_unreadable_data(no price)",
+   "symbol": "LAURA"
+  },
+  "3WYmcE3JC61otswaiD1nJw9zg8etxtrYWHRqsxm8ETCH": {
+   "until": 1797082031,
+   "why": "lost -7.18 (alarm_unreadable_data(no price)",
+   "symbol": "INSCRIBOOR"
+  }
+ },
+ "rules": [],
+ "model": {
+  "status": "active",
+  "n": 14497,
+  "n_test": 4350,
+  "auc_test": 0.742,
+  "threshold": 0.0324,
+  "test_avg_pnl_all_pct": 11.64,
+  "test_avg_pnl_kept_pct": 15.21,
+  "test_kept": 3725,
+  "trained_at": 1797078589,
+  "social_weight_share": 0.696,
+  "why": "used as entry gate (beat taking every trade out-of-sample)",
+  "feats": [
+   "liq_usd",
+   "mcap_usd",
+   "mcap_liq_ratio",
+   "pair_age_min",
+   "chg_m5",
+   "chg_h1",
+   "chg_h6",
+   "vol_ratio",
+   "bs_ratio",
+   "rise_1m",
+   "avg_trade_usd",
+   "txns_h1",
+   "holders",
+   "top_holders_pct",
+   "dev_bal_pct",
+   "organic_buy_share",
+   "net_buyers_5m",
+   "traders_5m",
+   "holder_chg_1h",
+   "liq_chg_5m",
+   "hour_utc",
+   "size_pct_liq",
+   "score_prior",
+   "narr_cat_strength",
+   "desc_len",
+   "desc_words",
+   "has_twitter",
+   "twitter_kind",
+   "has_telegram",
+   "has_website",
+   "real_website",
+   "n_links",
+   "real_socials",
+   "name_len",
+   "ticker_len",
+   "name_has_digit",
+   "copycats",
+   "first_of_name",
+   "x_followers",
+   "x_account_age_d",
+   "x_tweets",
+   "tweet_likes",
+   "tweet_reposts",
+   "tweet_views",
+   "tweet_author_followers",
+   "jup_organic",
+   "jup_verified",
+   "gm_twitter_renames",
+   "gm_twitter_dup",
+   "gm_cto",
+   "gm_dex_ad",
+   "x_results",
+   "x_mentions_1h",
+   "x_velocity",
+   "x_engagement",
+   "x_authors",
+   "x_top_followers",
+   "social_score",
+   "cat_ai",
+   "cat_animal",
+   "cat_political",
+   "cat_celebrity",
+   "cat_meme_trend",
+   "cat_culture",
+   "cat_finance",
+   "cat_news",
+   "cat_charity",
+   "cat_character"
+  ],
+  "mu": [
+   11.43963878738086,
+   13.219894124873615,
+   1.960970892648561,
+   11.318034605056107,
+   0.26612233049885664,
+   0.39331837444819845,
+   0.5404282291766533,
+   0.9102074369907586,
+   0.5820349391286969,
+   0.011519242852825993,
+   3.8516386739681647,
+   3.759214750729344,
+   8.754777942623683,
+   3.0692637523522732,
+   0.12923754175500096,
+   0.08741057447551635,
+   1.5772866350423353,
+   2.0412992354381676,
+   0.1735445081932522,
+   0.07559012375079968,
+   2.3168057201010748,
+   0.0014324296444242688,
+   0.26669651495889635,
+   1.2266799285519747,
+   3.0813771122660154,
+   1.9775539395480235,
+   0.6675990337649946,
+   0.7701859838257398,
+   0.3356780570879855,
+   0.6519559171444893,
+   0.5904764195093157,
+   1.1986148973216155,
+   0.5307046856973415,
+   2.331450712029906,
+   1.7708300642352477,
+   0.01892202316104319,
+   0.7931001301515251,
+   0.3851348974078362,
+   8.026689541820657,
+   5.301980143210462,
+   6.4797055499086085,
+   5.560172896991158,
+   3.70935317711238,
+   10.588583062226862,
+   7.701214075299866,
+   3.0363559717251545,
+   0.4284437879641695,
+   0.6077083300364158,
+   0.25542419457384896,
+   0.594506742132066,
+   0.03613628249888754,
+   1.7035694971190196,
+   0.8064324424718554,
+   1.1244861435004447,
+   1.4962779255069425,
+   1.5502439517285187,
+   6.708454108643098,
+   0.30084969502492276,
+   0.07753247757322533,
+   0.1107997168491361,
+   0.013320557820950976,
+   0.015164942750005728,
+   0.29879035850688135,
+   0.023157277442576323,
+   0.10000664948652029,
+   0.00867544022185012,
+   6.831055292795361e-05,
+   0.01735088044370025
+  ],
+  "sd": [
+   0.967788930197541,
+   1.297955906180049,
+   0.5167696256074464,
+   2.5089963976165337,
+   1.3616651965538036,
+   2.1159699967832593,
+   2.7184145213616677,
+   0.6868248190397833,
+   0.6471769006286885,
+   0.05551866526204863,
+   1.0682736796838443,
+   1.9717206756915504,
+   1.2431036951187844,
+   0.3190038751664654,
+   0.34625093659290535,
+   0.14011580509142227,
+   0.9442028735127066,
+   1.1278599161889518,
+   1.1508954956103454,
+   0.693583930839118,
+   0.7950156842824464,
+   0.0010147268576391427,
+   0.09694270569696534,
+   0.4777523124381597,
+   2.4905662433138414,
+   1.7285808079239664,
+   0.13059830823889332,
+   0.2542832839029585,
+   0.34640228179965576,
+   0.16387461035324555,
+   0.24622076145912108,
+   0.22173413827494232,
+   0.29361368016488126,
+   0.4916283853375888,
+   0.319967206104277,
+   0.11295000683516296,
+   1.1758531486164963,
+   0.3444216588313582,
+   1.3828753090547776,
+   1.139194997839469,
+   1.2811773710244991,
+   0.8813906122212977,
+   0.7526812220590365,
+   0.9667606879457108,
+   1.3751077289390885,
+   1.77089341223396,
+   0.33676479063389736,
+   0.3776135314375074,
+   0.6828233957604544,
+   0.24216194104830238,
+   0.15408416991105098,
+   0.9993895097847897,
+   0.835560639495119,
+   1.1296684118592264,
+   1.9445486847897802,
+   0.9093467414968258,
+   3.2876972273493843,
+   0.1072596400494382,
+   0.2184722709020066,
+   0.2540156178012774,
+   0.09516128328483081,
+   0.10139803657816553,
+   0.34326377065001273,
+   0.12455979315256266,
+   0.24355286322954744,
+   0.07705902716001788,
+   0.006880741299661724,
+   0.10828509042158309
+  ],
+  "med": [
+   11.216843545710091,
+   12.994857225079679,
+   1.9423541687946542,
+   11.752157589770556,
+   0.16551443847757338,
+   0.31481073984003355,
+   0.5877866649021191,
+   0.7517221174299022,
+   0.5108256237659906,
+   0.0,
+   4.000277349540319,
+   3.332204510175204,
+   8.723068501163928,
+   3.13503165730494,
+   0.023182136184474397,
+   0.0418540414597669,
+   1.3862943611198906,
+   1.791759469228055,
+   -0.0056309625672066165,
+   0.003118876113919439,
+   2.5649493574615367,
+   0.0012189006062673974,
+   0.2522362255174821,
+   1.0986122886681098,
+   3.58351893845611,
+   1.791759469228055,
+   0.6931471805599453,
+   0.6931471805599453,
+   0.0,
+   0.6931471805599453,
+   0.6931471805599453,
+   1.0986122886681098,
+   0.6931471805599453,
+   2.302585092994046,
+   1.791759469228055,
+   0.0,
+   0.0,
+   0.6931471805599453,
+   7.958227192322312,
+   5.345769351771202,
+   6.553933404025811,
+   5.579729825986222,
+   3.713572066704308,
+   10.6388247922274,
+   7.583247524303362,
+   3.9917832318426436,
+   0.6931471805599453,
+   0.6931471805599453,
+   0.0,
+   0.6931471805599453,
+   0.0,
+   1.791759469228055,
+   0.6931471805599453,
+   0.9574308331810193,
+   0.6931471805599453,
+   1.6094379124341003,
+   7.799548358251584,
+   0.3173813265740891,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "coef": [
+   -0.2940157287209563,
+   -0.20174000427081615,
+   0.14138519078562667,
+   -0.07543802411451074,
+   -0.022948310886205497,
+   0.0009032227550440749,
+   -0.06303655504271814,
+   -0.005621747633558388,
+   -0.04466510311279619,
+   -0.017375244380811724,
+   0.24927207564550274,
+   0.3980093442299545,
+   0.04579308769124264,
+   0.040509997003206004,
+   0.034109601365070186,
+   -0.09803920890195607,
+   0.045770869333551546,
+   -0.1380533189284976,
+   0.04440996204333444,
+   0.014804435849614233,
+   0.0023012522324722456,
+   -0.00735626129046238,
+   0.18074736789425447,
+   -0.15575952830029277,
+   -0.25716529773788477,
+   0.3087337233368223,
+   0.11419956170395795,
+   -0.00946222684243831,
+   0.11019279156724819,
+   0.04087583328299232,
+   0.10682751255717869,
+   -0.3241359111917557,
+   -0.09279235181767632,
+   -0.09741566336836678,
+   0.007369644061493047,
+   -0.047656506030954275,
+   0.11781906938390482,
+   0.0028230962511281293,
+   -0.030653496745094114,
+   -0.07549850513638082,
+   -0.0014570804662184145,
+   0.22772593806794786,
+   -0.2817422120095421,
+   0.0229993156228904,
+   0.0033096171161132943,
+   0.13270327650457642,
+   -0.1198797469805527,
+   0.03097600234313341,
+   0.042225597783729946,
+   0.020968641161048525,
+   -0.05541124532494938,
+   -0.2326169072994298,
+   0.047068923349395525,
+   -0.074657246711284,
+   -0.028902771807725994,
+   0.40368924820019564,
+   -0.08843428502352006,
+   0.04819219726236211,
+   0.16439427712983026,
+   0.20140480757727833,
+   0.05813717914880405,
+   0.08434705071639803,
+   0.22907318615673727,
+   0.07301653101358997,
+   0.16466848734197612,
+   0.07112637383079118,
+   -0.0505663824849376,
+   0.10589362510592686
+  ],
+  "intercept": -2.0716006655826393,
+  "log1p": true,
+  "top_factors": [
+   {
+    "feature": "distinct X authors",
+    "kind": "social",
+    "direction": "helps",
+    "weight": 0.404
+   },
+   {
+    "feature": "trades last hour",
+    "kind": "market",
+    "direction": "helps",
+    "weight": 0.398
+   },
+   {
+    "feature": "number of social links",
+    "kind": "social",
+    "direction": "hurts",
+    "weight": -0.324
+   },
+   {
+    "feature": "description words",
+    "kind": "social",
+    "direction": "helps",
+    "weight": 0.309
+   },
+   {
+    "feature": "liquidity ($)",
+    "kind": "market",
+    "direction": "hurts",
+    "weight": -0.294
+   },
+   {
+    "feature": "reposts on the linked post",
+    "kind": "social",
+    "direction": "hurts",
+    "weight": -0.282
+   },
+   {
+    "feature": "description length",
+    "kind": "social",
+    "direction": "hurts",
+    "weight": -0.257
+   },
+   {
+    "feature": "average trade size last hour ($)",
+    "kind": "market",
+    "direction": "helps",
+    "weight": 0.249
+   }
+  ]
+ },
+ "postmortems": [
+  {
+   "ts": 1797074831,
+   "trade_id": 1073,
+   "symbol": "INSCRIBOOR",
+   "category": "unknown",
+   "pnl_usd": -7.1772,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797074831,
+   "trade_id": 1069,
+   "symbol": "LAURA",
+   "category": "meme_trend",
+   "pnl_usd": -11.5696,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797074831,
+   "trade_id": 1068,
+   "symbol": "MoonBoy",
+   "category": "meme_trend",
+   "pnl_usd": -2.8333,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797021005,
+   "trade_id": 1067,
+   "symbol": "Pois",
+   "category": "meme_trend",
+   "pnl_usd": -3.9609,
+   "exit": "max_hold(-4.5%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797019889,
+   "trade_id": 1066,
+   "symbol": "chomik",
+   "category": "meme_trend",
+   "pnl_usd": -6.4687,
+   "exit": "max_hold(-10.8%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797018891,
+   "trade_id": 1072,
+   "symbol": "COMPUTE",
+   "category": "ai",
+   "pnl_usd": 10.8446,
+   "exit": "take_profit_1(+30.8%)|take_profit_2(+30.8%)",
+   "lesson": "win +10.84"
+  },
+  {
+   "ts": 1797017990,
+   "trade_id": 1071,
+   "symbol": "BITCOINER",
+   "category": "finance",
+   "pnl_usd": -11.3181,
+   "exit": "stop(-21.6%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797017415,
+   "trade_id": 1064,
+   "symbol": "BEANCAT",
+   "category": "meme_trend",
+   "pnl_usd": -6.8144,
+   "exit": "max_hold(-11.6%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797017025,
+   "trade_id": 1063,
+   "symbol": "rocky",
+   "category": "finance",
+   "pnl_usd": -7.3154,
+   "exit": "max_hold(-12.8%)",
+   "lesson": "candidate rule N14: skip when paid DexScreener ad (GMGN) is at least 0.5"
+  },
+  {
+   "ts": 1797016543,
+   "trade_id": 1070,
+   "symbol": "TWO",
+   "category": "meme_trend",
+   "pnl_usd": 4.5861,
+   "exit": "take_profit_1(+20.0%)|trail_stop(+14.8%)",
+   "lesson": "win +4.59"
+  },
+  {
+   "ts": 1797014762,
+   "trade_id": 1059,
+   "symbol": "EXFIL",
+   "category": "news",
+   "pnl_usd": -3.4685,
+   "exit": "max_hold(-3.1%)",
+   "lesson": "candidate rule N15: skip when narrative = news is at least 0.5"
+  },
+  {
+   "ts": 1797013530,
+   "trade_id": 1058,
+   "symbol": "SATS",
+   "category": "meme_trend",
+   "pnl_usd": 7.562,
+   "exit": "take_profit_1(+25.6%)|max_hold(+24.0%)",
+   "lesson": "win +7.56"
+  },
+  {
+   "ts": 1797012133,
+   "trade_id": 1065,
+   "symbol": "MOONCAT",
+   "category": "meme_trend",
+   "pnl_usd": -11.1656,
+   "exit": "stop(-21.1%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797009842,
+   "trade_id": 1062,
+   "symbol": "PUNCH",
+   "category": "character",
+   "pnl_usd": -11.2115,
+   "exit": "stop(-21.1%)",
+   "lesson": "candidate rule N14: skip when narrative = character is at least 0.5"
+  },
+  {
+   "ts": 1797008730,
+   "trade_id": 1060,
+   "symbol": "PERPUP",
+   "category": "finance",
+   "pnl_usd": -10.3324,
+   "exit": "stop(-20.3%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797008579,
+   "trade_id": 1061,
+   "symbol": "FOOL",
+   "category": "unknown",
+   "pnl_usd": 4.5102,
+   "exit": "take_profit_1(+21.8%)|trail_stop(+12.5%)",
+   "lesson": "win +4.51"
+  },
+  {
+   "ts": 1797004174,
+   "trade_id": 1057,
+   "symbol": "PUNCH",
+   "category": "animal",
+   "pnl_usd": -7.5642,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797004174,
+   "trade_id": 1056,
+   "symbol": "OPCAT",
+   "category": "animal",
+   "pnl_usd": -4.7991,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797004174,
+   "trade_id": 1055,
+   "symbol": "BINKY",
+   "category": "meme_trend",
+   "pnl_usd": -6.1566,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797004174,
+   "trade_id": 1053,
+   "symbol": "HWAN",
+   "category": "news",
+   "pnl_usd": -5.8026,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797004174,
+   "trade_id": 1052,
+   "symbol": "2027",
+   "category": "meme_trend",
+   "pnl_usd": -9.4451,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797004174,
+   "trade_id": 1050,
+   "symbol": "simulator",
+   "category": "ai",
+   "pnl_usd": -7.3147,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797004174,
+   "trade_id": 1049,
+   "symbol": "LORIA",
+   "category": "character",
+   "pnl_usd": -8.0384,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797002929,
+   "trade_id": 1051,
+   "symbol": "chomik",
+   "category": "meme_trend",
+   "pnl_usd": -11.1749,
+   "exit": "stop(-20.3%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1797001301,
+   "trade_id": 1054,
+   "symbol": "Punch",
+   "category": "meme_trend",
+   "pnl_usd": 9.8737,
+   "exit": "take_profit_1(+23.4%)|take_profit_2(+37.2%)",
+   "lesson": "win +9.87"
+  },
+  {
+   "ts": 1797000630,
+   "trade_id": 1047,
+   "symbol": "LAURA",
+   "category": "meme_trend",
+   "pnl_usd": -1.0716,
+   "exit": "max_hold(+3.0%)",
+   "lesson": "candidate rule N14: skip when biggest X account mentioning it is at least 131,792"
+  },
+  {
+   "ts": 1796995444,
+   "trade_id": 1048,
+   "symbol": "MOONCAT",
+   "category": "meme_trend",
+   "pnl_usd": -11.2838,
+   "exit": "stop(-20.5%)",
+   "lesson": "candidate rule N15: skip when same-ticker copycats seen is at least 29.5"
+  },
+  {
+   "ts": 1796995173,
+   "trade_id": 1043,
+   "symbol": "meowl",
+   "category": "animal",
+   "pnl_usd": -3.5381,
+   "exit": "max_hold(-3.0%)",
+   "lesson": "candidate rule N14: skip when pool age (min) is at least 683,951"
+  },
+  {
+   "ts": 1796994809,
+   "trade_id": 1041,
+   "symbol": "LEAN",
+   "category": "character",
+   "pnl_usd": 4.2021,
+   "exit": "max_hold(+13.7%)",
+   "lesson": "win +4.20"
+  },
+  {
+   "ts": 1796993022,
+   "trade_id": 1042,
+   "symbol": "PUMPCHAN",
+   "category": "meme_trend",
+   "pnl_usd": 4.9398,
+   "exit": "take_profit_1(+22.7%)|trail_stop(+13.4%)",
+   "lesson": "win +4.94"
+  },
+  {
+   "ts": 1796992477,
+   "trade_id": 1039,
+   "symbol": "SATS",
+   "category": "meme_trend",
+   "pnl_usd": -12.2798,
+   "exit": "stop(-23.0%)",
+   "lesson": "candidate rule N14: skip when holders is at most 725"
+  },
+  {
+   "ts": 1796992323,
+   "trade_id": 1046,
+   "symbol": "TWO",
+   "category": "meme_trend",
+   "pnl_usd": 4.103,
+   "exit": "take_profit_1(+20.4%)|trail_stop(+11.2%)",
+   "lesson": "win +4.10"
+  },
+  {
+   "ts": 1796991415,
+   "trade_id": 1044,
+   "symbol": "ABTC",
+   "category": "finance",
+   "pnl_usd": -12.9057,
+   "exit": "stop(-26.0%)",
+   "lesson": "candidate rule N13: skip when narrative = finance is at least 0.5"
+  },
+  {
+   "ts": 1796991342,
+   "trade_id": 1045,
+   "symbol": "Punch",
+   "category": "meme_trend",
+   "pnl_usd": 5.2703,
+   "exit": "take_profit_1(+21.2%)|trail_stop(+16.4%)",
+   "lesson": "win +5.27"
+  },
+  {
+   "ts": 1796990498,
+   "trade_id": 1037,
+   "symbol": "OPCAT",
+   "category": "animal",
+   "pnl_usd": -1.4259,
+   "exit": "max_hold(+2.1%)",
+   "lesson": "candidate rule N14: skip when distinct X authors is at least 22"
+  },
+  {
+   "ts": 1796990438,
+   "trade_id": 1036,
+   "symbol": "NIO",
+   "category": "meme_trend",
+   "pnl_usd": -3.4671,
+   "exit": "max_hold(-3.0%)",
+   "lesson": "candidate rule N13: skip when 5-min volume vs 1-hour average is at least 7.56"
+  },
+  {
+   "ts": 1796988445,
+   "trade_id": 1040,
+   "symbol": "SC",
+   "category": "animal",
+   "pnl_usd": 9.6834,
+   "exit": "take_profit_1(+23.7%)|take_profit_2(+30.4%)",
+   "lesson": "win +9.68"
+  },
+  {
+   "ts": 1796984561,
+   "trade_id": 1038,
+   "symbol": "MOONCAT",
+   "category": "meme_trend",
+   "pnl_usd": 6.0923,
+   "exit": "take_profit_1(+21.6%)|trail_stop(+19.8%)",
+   "lesson": "win +6.09"
+  },
+  {
+   "ts": 1796983558,
+   "trade_id": 1035,
+   "symbol": "Minechy",
+   "category": "meme_trend",
+   "pnl_usd": -11.5641,
+   "exit": "stop(-21.0%)",
+   "lesson": "candidate rule N15: skip when holder change 1h (%) is at most -2.58"
+  },
+  {
+   "ts": 1796983077,
+   "trade_id": 1033,
+   "symbol": "LAURA",
+   "category": "meme_trend",
+   "pnl_usd": -8.9273,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796983077,
+   "trade_id": 1031,
+   "symbol": "UHI",
+   "category": "meme_trend",
+   "pnl_usd": -6.0538,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796983077,
+   "trade_id": 1030,
+   "symbol": "chomik",
+   "category": "meme_trend",
+   "pnl_usd": -10.7741,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796981234,
+   "trade_id": 1029,
+   "symbol": "BITCOINER",
+   "category": "finance",
+   "pnl_usd": -12.7007,
+   "exit": "stop(-23.2%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796981053,
+   "trade_id": 1032,
+   "symbol": "FINE",
+   "category": "meme_trend",
+   "pnl_usd": 10.5541,
+   "exit": "take_profit_1(+21.9%)|take_profit_2(+40.8%)",
+   "lesson": "win +10.55"
+  },
+  {
+   "ts": 1796981023,
+   "trade_id": 1034,
+   "symbol": "\u30d1\u30f3\u30c1",
+   "category": "animal",
+   "pnl_usd": -11.3003,
+   "exit": "stop(-20.2%)",
+   "lesson": "candidate rule N14: skip when has website is at most 0.5"
+  },
+  {
+   "ts": 1796978834,
+   "trade_id": 1027,
+   "symbol": "2027",
+   "category": "meme_trend",
+   "pnl_usd": -5.9303,
+   "exit": "max_hold(-10.3%)",
+   "lesson": "candidate rule N13: skip when digit in ticker is at least 0.5"
+  },
+  {
+   "ts": 1796977312,
+   "trade_id": 1028,
+   "symbol": "SC",
+   "category": "animal",
+   "pnl_usd": -10.7475,
+   "exit": "stop(-20.0%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796976591,
+   "trade_id": 1025,
+   "symbol": "TWO",
+   "category": "meme_trend",
+   "pnl_usd": -5.2532,
+   "exit": "max_hold(-7.0%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796976285,
+   "trade_id": 1024,
+   "symbol": "OpiumBird",
+   "category": "animal",
+   "pnl_usd": -4.2811,
+   "exit": "max_hold(-4.6%)",
+   "lesson": "candidate rule N13: skip when ticker length is at least 8.5"
+  },
+  {
+   "ts": 1796972941,
+   "trade_id": 1026,
+   "symbol": "Minechy",
+   "category": "meme_trend",
+   "pnl_usd": -12.0746,
+   "exit": "stop(-21.6%)",
+   "lesson": "candidate rule N14: skip when price change 6h (%) is at least 546"
+  },
+  {
+   "ts": 1796972819,
+   "trade_id": 1021,
+   "symbol": "SATS",
+   "category": "meme_trend",
+   "pnl_usd": -4.2971,
+   "exit": "max_hold(-4.6%)",
+   "lesson": "candidate rule N13: skip when organic share of 1h buy volume is at least 0.23"
+  },
+  {
+   "ts": 1796970682,
+   "trade_id": 1020,
+   "symbol": "LOOKSMAX",
+   "category": "meme_trend",
+   "pnl_usd": -10.0519,
+   "exit": "max_hold(-18.4%)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796969118,
+   "trade_id": 1022,
+   "symbol": "MOONCAT",
+   "category": "meme_trend",
+   "pnl_usd": 9.8219,
+   "exit": "take_profit_1(+27.8%)|take_profit_2(+30.5%)",
+   "lesson": "win +9.82"
+  },
+  {
+   "ts": 1796968274,
+   "trade_id": 1023,
+   "symbol": "bob",
+   "category": "animal",
+   "pnl_usd": 4.8119,
+   "exit": "take_profit_1(+20.1%)|trail_stop(+14.6%)",
+   "lesson": "win +4.81"
+  },
+  {
+   "ts": 1796964637,
+   "trade_id": 1017,
+   "symbol": "OPCAT",
+   "category": "animal",
+   "pnl_usd": 1.7374,
+   "exit": "take_profit_1(+20.6%)|trail_stop(-1.0%)",
+   "lesson": "win +1.74"
+  },
+  {
+   "ts": 1796963062,
+   "trade_id": 1019,
+   "symbol": "Minechy",
+   "category": "meme_trend",
+   "pnl_usd": 4.5423,
+   "exit": "take_profit_1(+21.1%)|trail_stop(+12.2%)",
+   "lesson": "win +4.54"
+  },
+  {
+   "ts": 1796962609,
+   "trade_id": 1018,
+   "symbol": "MOONCAT",
+   "category": "meme_trend",
+   "pnl_usd": -11.9495,
+   "exit": "stop(-21.2%)",
+   "lesson": "candidate rule N17: skip when has X link is at most 0.5"
+  },
+  {
+   "ts": 1796961791,
+   "trade_id": 1015,
+   "symbol": "SC",
+   "category": "animal",
+   "pnl_usd": -13.0657,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796961791,
+   "trade_id": 1013,
+   "symbol": "LAURA",
+   "category": "meme_trend",
+   "pnl_usd": -7.0153,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  },
+  {
+   "ts": 1796961791,
+   "trade_id": 1010,
+   "symbol": "GEOM",
+   "category": "finance",
+   "pnl_usd": -7.9496,
+   "exit": "alarm_unreadable_data(no price 5m, -10% assumed)",
+   "lesson": "logged"
+  }
+ ],
+ "narratives": {
+  "ai": {
+   "real": {
+    "n": 91,
+    "win_rate": 0.319,
+    "avg_pnl_pct": -7.58
+   },
+   "shadow": {
+    "n": 1471,
+    "win_rate": 0.124,
+    "avg_pnl_pct": -7.4
+   }
+  },
+  "animal": {
+   "real": {
+    "n": 202,
+    "win_rate": 0.332,
+    "avg_pnl_pct": -7.33
+   },
+   "shadow": {
+    "n": 2069,
+    "win_rate": 0.144,
+    "avg_pnl_pct": -7.24
+   }
+  },
+  "celebrity": {
+   "real": {
+    "n": 12,
+    "win_rate": 0.167,
+    "avg_pnl_pct": -13.9
+   },
+   "shadow": {
+    "n": 313,
+    "win_rate": 0.163,
+    "avg_pnl_pct": -3.78
+   }
+  },
+  "character": {
+   "real": {
+    "n": 33,
+    "win_rate": 0.333,
+    "avg_pnl_pct": -5.77
+   },
+   "shadow": {
+    "n": 316,
+    "win_rate": 0.263,
+    "avg_pnl_pct": 260.5
+   }
+  },
+  "charity": {
+   "shadow": {
+    "n": 10,
+    "win_rate": 0.6,
+    "avg_pnl_pct": -19.48
+   }
+  },
+  "culture": {
+   "real": {
+    "n": 37,
+    "win_rate": 0.351,
+    "avg_pnl_pct": -6.86
+   },
+   "shadow": {
+    "n": 377,
+    "win_rate": 0.151,
+    "avg_pnl_pct": -7.09
+   }
+  },
+  "finance": {
+   "real": {
+    "n": 143,
+    "win_rate": 0.294,
+    "avg_pnl_pct": -9.18
+   },
+   "shadow": {
+    "n": 1924,
+    "win_rate": 0.125,
+    "avg_pnl_pct": -7.3
+   }
+  },
+  "meme_trend": {
+   "real": {
+    "n": 413,
+    "win_rate": 0.271,
+    "avg_pnl_pct": -8.36
+   },
+   "shadow": {
+    "n": 6140,
+    "win_rate": 0.122,
+    "avg_pnl_pct": -6.68
+   }
+  },
+  "news": {
+   "real": {
+    "n": 14,
+    "win_rate": 0.357,
+    "avg_pnl_pct": -4.99
+   },
+   "shadow": {
+    "n": 168,
+    "win_rate": 0.173,
+    "avg_pnl_pct": -6.54
+   }
+  },
+  "political": {
+   "real": {
+    "n": 22,
+    "win_rate": 0.364,
+    "avg_pnl_pct": -12.8
+   },
+   "shadow": {
+    "n": 236,
+    "win_rate": 0.085,
+    "avg_pnl_pct": -9.05
+   }
+  },
+  "unknown": {
+   "real": {
+    "n": 105,
+    "win_rate": 0.124,
+    "avg_pnl_pct": -6.68
+   },
+   "shadow": {
+    "n": 401,
+    "win_rate": 0.12,
+    "avg_pnl_pct": -6.47
+   }
+  }
+ },
+ "stats": {
+  "rows": 14497,
+  "win_rate": 0.14258122370145548,
+  "avg_pnl_pct": -1.18,
+  "real_rows": 1072,
+  "real_win_rate": 0.28171641791044777,
+  "real_avg_pnl_pct": -8.02,
+  "rules_active": 0,
+  "rules_probation": 0,
+  "blocked_creators": 25,
+  "retrained_at": 1797078589
+ }
+}
