@@ -1,83 +1,654 @@
 {
-  "updated_at": "2026-12-14T16:46:53Z",
+  "updated_at": "2026-12-14T17:14:57Z",
   "source": "kevin-x-search",
   "signals": {
-    "B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111": {
-      "symbol": "LEAN",
-      "query": "B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 6,
+    "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump": {
+      "symbol": "MoonBoy",
+      "query": "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump",
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 2,
       "posts": [
         {
-          "id": "2132486980147798041",
-          "created_at": "2026-12-14T14:44:50.000Z",
-          "author": "0xRyderr",
-          "author_followers": 13565,
-          "likes": 7,
+          "id": "2132491468778442907",
+          "created_at": "2026-12-14T15:02:40.000Z",
+          "author": "stadnykgeoff1",
+          "author_followers": 1825,
+          "likes": 4,
+          "reposts": 0,
+          "replies": 0,
+          "views": 57
+        },
+        {
+          "id": "2132458423723663444",
+          "created_at": "2026-12-14T12:51:22.000Z",
+          "author": "GamalHoon67211",
+          "author_followers": 0,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 17
+        }
+      ],
+      "ca_query": "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump",
+      "ca_results": 2,
+      "ticker_query": "$MoonBoy",
+      "ticker_raw_results": 25,
+      "ticker_results": 19,
+      "ticker_posts": [
+        {
+          "id": "2132523802181468596",
+          "created_at": "2026-12-14T17:11:09.000Z",
+          "author": "furuya924",
+          "author_followers": 20,
+          "likes": 0,
+          "reposts": 26,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132521152253976692",
+          "created_at": "2026-12-14T17:00:37.000Z",
+          "author": "volt503inu",
+          "author_followers": 118,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 2
+        },
+        {
+          "id": "2132516502687670522",
+          "created_at": "2026-12-14T16:42:09.000Z",
+          "author": "volt503inu",
+          "author_followers": 118,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 1
+        },
+        {
+          "id": "2132516315206418562",
+          "created_at": "2026-12-14T16:41:24.000Z",
+          "author": "volt503inu",
+          "author_followers": 118,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 6
+        },
+        {
+          "id": "2132516124072022019",
+          "created_at": "2026-12-14T16:40:38.000Z",
+          "author": "againpanka",
+          "author_followers": 177,
+          "likes": 0,
+          "reposts": 26,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132515879225352403",
+          "created_at": "2026-12-14T16:39:40.000Z",
+          "author": "volt503inu",
+          "author_followers": 118,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 2
+        },
+        {
+          "id": "2132512764635865420",
+          "created_at": "2026-12-14T16:27:17.000Z",
+          "author": "eliokrypto",
+          "author_followers": 53,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132512649728663635",
+          "created_at": "2026-12-14T16:26:50.000Z",
+          "author": "eliokrypto",
+          "author_followers": 53,
+          "likes": 0,
+          "reposts": 4,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132512444727935309",
+          "created_at": "2026-12-14T16:26:01.000Z",
+          "author": "zezewins",
+          "author_followers": 1808,
+          "likes": 0,
+          "reposts": 4,
+          "replies": 0,
+          "views": 16
+        },
+        {
+          "id": "2132512194160189847",
+          "created_at": "2026-12-14T16:25:01.000Z",
+          "author": "queuej_",
+          "author_followers": 28,
+          "likes": 0,
+          "reposts": 26,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132511905629823430",
+          "created_at": "2026-12-14T16:23:53.000Z",
+          "author": "volt503inu",
+          "author_followers": 118,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 2
+        },
+        {
+          "id": "2132511729741660468",
+          "created_at": "2026-12-14T16:23:11.000Z",
+          "author": "volt503inu",
+          "author_followers": 118,
+          "likes": 0,
+          "reposts": 26,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132511407065461074",
+          "created_at": "2026-12-14T16:21:54.000Z",
+          "author": "volt503inu",
+          "author_followers": 118,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 1
+        },
+        {
+          "id": "2132510943951335643",
+          "created_at": "2026-12-14T16:20:03.000Z",
+          "author": "volt503inu",
+          "author_followers": 118,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132510464039112773",
+          "created_at": "2026-12-14T16:18:09.000Z",
+          "author": "volt503inu",
+          "author_followers": 118,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 2
+        },
+        {
+          "id": "2132509846700449957",
+          "created_at": "2026-12-14T16:15:42.000Z",
+          "author": "volt503inu",
+          "author_followers": 118,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 2
+        },
+        {
+          "id": "2132509749140652208",
+          "created_at": "2026-12-14T16:15:18.000Z",
+          "author": "allen_walk98446",
+          "author_followers": 207,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 1
+        },
+        {
+          "id": "2132508437384741029",
+          "created_at": "2026-12-14T16:10:06.000Z",
+          "author": "allen_walk98446",
+          "author_followers": 207,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 12
+        },
+        {
+          "id": "2132508012149682295",
+          "created_at": "2026-12-14T16:08:24.000Z",
+          "author": "volt503inu",
+          "author_followers": 118,
+          "likes": 1,
           "reposts": 0,
           "replies": 1,
-          "views": 290
-        },
+          "views": 4
+        }
+      ],
+      "ticker_checked_at": "2026-12-14T17:14:57Z"
+    },
+    "EngayhhahJGPZ4mqbnDQtVRnhjjf1uoEmbpevBVFJdLM": {
+      "symbol": "chomik",
+      "query": "EngayhhahJGPZ4mqbnDQtVRnhjjf1uoEmbpevBVFJdLM",
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 0,
+      "posts": [],
+      "ca_query": "EngayhhahJGPZ4mqbnDQtVRnhjjf1uoEmbpevBVFJdLM",
+      "ca_results": 0,
+      "ticker_query": "$chomik",
+      "ticker_raw_results": 25,
+      "ticker_results": 0,
+      "ticker_posts": [],
+      "ticker_checked_at": "2026-12-14T17:14:57Z"
+    },
+    "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump": {
+      "symbol": "WEIGHTS",
+      "query": "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump",
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 25,
+      "posts": [
         {
-          "id": "2132471715443970463",
-          "created_at": "2026-12-14T13:44:11.000Z",
-          "author": "Conalng__",
-          "author_followers": 5237,
-          "likes": 11,
+          "id": "2132524307477885378",
+          "created_at": "2026-12-14T17:13:09.000Z",
+          "author": "DirectorVibes",
+          "author_followers": 6213,
+          "likes": 1,
           "reposts": 0,
-          "replies": 2,
-          "views": 376
+          "replies": 0,
+          "views": 49
         },
         {
-          "id": "2132446454983913640",
-          "created_at": "2026-12-14T12:03:48.000Z",
-          "author": "SayMyNameHS",
-          "author_followers": 8,
+          "id": "2132523839217398115",
+          "created_at": "2026-12-14T17:11:18.000Z",
+          "author": "mrcuaan",
+          "author_followers": 460,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 3
+        },
+        {
+          "id": "2132523416393777288",
+          "created_at": "2026-12-14T17:09:37.000Z",
+          "author": "z66560",
+          "author_followers": 5,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132522767392120864",
+          "created_at": "2026-12-14T17:07:02.000Z",
+          "author": "deckfrontpage",
+          "author_followers": 27,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 12
+        },
+        {
+          "id": "2132522254290354510",
+          "created_at": "2026-12-14T17:05:00.000Z",
+          "author": "TobyNMT",
+          "author_followers": 22980,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 1,
+          "views": 33
+        },
+        {
+          "id": "2132521971422486719",
+          "created_at": "2026-12-14T17:03:52.000Z",
+          "author": "MargoLenrer",
+          "author_followers": 189,
+          "likes": 0,
+          "reposts": 1,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132521471155306572",
+          "created_at": "2026-12-14T17:01:53.000Z",
+          "author": "MasonC88189",
+          "author_followers": 1,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 6
+        },
+        {
+          "id": "2132520914160148938",
+          "created_at": "2026-12-14T16:59:40.000Z",
+          "author": "mereundah",
+          "author_followers": 52,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 9
+        },
+        {
+          "id": "2132520345521557523",
+          "created_at": "2026-12-14T16:57:25.000Z",
+          "author": "AlphaWhaleCT",
+          "author_followers": 2337,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 36
+        },
+        {
+          "id": "2132520279347757470",
+          "created_at": "2026-12-14T16:57:09.000Z",
+          "author": "AlphaWhaleCT",
+          "author_followers": 2337,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 25
+        },
+        {
+          "id": "2132517356794753025",
+          "created_at": "2026-12-14T16:45:32.000Z",
+          "author": "helloowitsme_",
+          "author_followers": 2661,
+          "likes": 2,
+          "reposts": 0,
+          "replies": 1,
+          "views": 51
+        },
+        {
+          "id": "2132515282665275821",
+          "created_at": "2026-12-14T16:37:18.000Z",
+          "author": "SaulDeFi_",
+          "author_followers": 3800,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 36
+        },
+        {
+          "id": "2132514633131188343",
+          "created_at": "2026-12-14T16:34:43.000Z",
+          "author": "donotdig",
+          "author_followers": 11,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132513845667410103",
+          "created_at": "2026-12-14T16:31:35.000Z",
+          "author": "ShantiRamkhala1",
+          "author_followers": 628,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 1,
+          "views": 41
+        },
+        {
+          "id": "2132513656919515411",
+          "created_at": "2026-12-14T16:30:50.000Z",
+          "author": "blushxoll59",
+          "author_followers": 5,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132509623324487888",
+          "created_at": "2026-12-14T16:14:48.000Z",
+          "author": "calchng",
+          "author_followers": 1878,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 1,
+          "views": 81
+        },
+        {
+          "id": "2132509196457595153",
+          "created_at": "2026-12-14T16:13:07.000Z",
+          "author": "supadupahii",
+          "author_followers": 493,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 4
+        },
+        {
+          "id": "2132509039061844332",
+          "created_at": "2026-12-14T16:12:29.000Z",
+          "author": "MrChappelleBets",
+          "author_followers": 183,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 3
+        },
+        {
+          "id": "2132508923538342392",
+          "created_at": "2026-12-14T16:12:02.000Z",
+          "author": "PogaiTron",
+          "author_followers": 21885,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 132
+        },
+        {
+          "id": "2132506839988289937",
+          "created_at": "2026-12-14T16:03:45.000Z",
+          "author": "Legend_Britney",
+          "author_followers": 2556,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 545
+        },
+        {
+          "id": "2132504914777846115",
+          "created_at": "2026-12-14T15:56:06.000Z",
+          "author": "WadeDeFi_",
+          "author_followers": 3571,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 34
+        },
+        {
+          "id": "2132504101649035759",
+          "created_at": "2026-12-14T15:52:52.000Z",
+          "author": "mydongo",
+          "author_followers": 7188,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 75
+        },
+        {
+          "id": "2132503717551255777",
+          "created_at": "2026-12-14T15:51:20.000Z",
+          "author": "SOL_ETH_TRADER",
+          "author_followers": 10146,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 6
+        },
+        {
+          "id": "2132502714022031598",
+          "created_at": "2026-12-14T15:47:21.000Z",
+          "author": "LexyieWeb3",
+          "author_followers": 43634,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 15
+        },
+        {
+          "id": "2132502712629498272",
+          "created_at": "2026-12-14T15:47:21.000Z",
+          "author": "SOL_ETH_TRADER",
+          "author_followers": 10146,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 27
+        }
+      ],
+      "ca_query": "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump",
+      "ca_results": 25,
+      "ticker_query": "$WEIGHTS",
+      "ticker_raw_results": 25,
+      "ticker_results": 1,
+      "ticker_posts": [
+        {
+          "id": "2132524375089742231",
+          "created_at": "2026-12-14T17:13:26.000Z",
+          "author": "EmmaSchwar41402",
+          "author_followers": 0,
+          "likes": 0,
+          "reposts": 15,
+          "replies": 0,
+          "views": 0
+        }
+      ],
+      "ticker_checked_at": "2026-12-14T17:14:57Z"
+    },
+    "DyidQqHQvWv9r76bWY7H11uB5qnDE7GyDT7Hq1QCpump": {
+      "symbol": "CATS",
+      "query": "DyidQqHQvWv9r76bWY7H11uB5qnDE7GyDT7Hq1QCpump",
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 4,
+      "posts": [
+        {
+          "id": "2132523361523617796",
+          "created_at": "2026-12-14T17:09:24.000Z",
+          "author": "magliacan441533",
+          "author_followers": 51,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 2
+        },
+        {
+          "id": "2132519844566491589",
+          "created_at": "2026-12-14T16:55:25.000Z",
+          "author": "magliacan441533",
+          "author_followers": 51,
           "likes": 1,
           "reposts": 0,
           "replies": 0,
           "views": 10
         },
         {
-          "id": "2132439128503668895",
-          "created_at": "2026-12-14T11:34:41.000Z",
-          "author": "migimukette1146",
-          "author_followers": 287,
+          "id": "2132477630045618626",
+          "created_at": "2026-12-14T14:07:41.000Z",
+          "author": "magliacan441533",
+          "author_followers": 51,
           "likes": 0,
-          "reposts": 2,
+          "reposts": 1,
           "replies": 0,
-          "views": 9
+          "views": 0
         },
         {
-          "id": "2132435882795770344",
-          "created_at": "2026-12-14T11:21:47.000Z",
-          "author": "eldineromoney",
-          "author_followers": 1303,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 46
-        },
-        {
-          "id": "2132434462843761011",
-          "created_at": "2026-12-14T11:16:09.000Z",
-          "author": "yongqi333",
-          "author_followers": 4572,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 61
+          "id": "2132477549250781407",
+          "created_at": "2026-12-14T14:07:21.000Z",
+          "author": "magliacan441533",
+          "author_followers": 51,
+          "likes": 11,
+          "reposts": 1,
+          "replies": 1,
+          "views": 267
         }
       ],
-      "ca_query": "B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111",
-      "ca_results": 6
+      "ca_query": "DyidQqHQvWv9r76bWY7H11uB5qnDE7GyDT7Hq1QCpump",
+      "ca_results": 4,
+      "ticker_query": "$CATS",
+      "ticker_raw_results": 25,
+      "ticker_results": 0,
+      "ticker_posts": [],
+      "ticker_checked_at": "2026-12-14T17:14:57Z"
     },
     "2eqFvLZTCUNxNPSKVdcpjFPuudvP44fHSQVJHyVgETCH": {
       "symbol": "BROK",
       "query": "2eqFvLZTCUNxNPSKVdcpjFPuudvP44fHSQVJHyVgETCH",
-      "checked_at": "2026-12-14T16:46:53Z",
+      "checked_at": "2026-12-14T17:14:57Z",
       "results": 25,
       "posts": [
+        {
+          "id": "2132523886193361254",
+          "created_at": "2026-12-14T17:11:29.000Z",
+          "author": "ZachAurum",
+          "author_followers": 252,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 19
+        },
+        {
+          "id": "2132523804878373255",
+          "created_at": "2026-12-14T17:11:10.000Z",
+          "author": "ZachAurum",
+          "author_followers": 252,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 30
+        },
+        {
+          "id": "2132523603019043299",
+          "created_at": "2026-12-14T17:10:21.000Z",
+          "author": "GGMCRYPTO",
+          "author_followers": 1095,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 3
+        },
+        {
+          "id": "2132522715579851130",
+          "created_at": "2026-12-14T17:06:50.000Z",
+          "author": "TwitchFlux7",
+          "author_followers": 207,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 4
+        },
+        {
+          "id": "2132520525222043752",
+          "created_at": "2026-12-14T16:58:08.000Z",
+          "author": "LarkAlphaX",
+          "author_followers": 3927,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 27
+        },
+        {
+          "id": "2132518719951925531",
+          "created_at": "2026-12-14T16:50:57.000Z",
+          "author": "aiblockchain888",
+          "author_followers": 100,
+          "likes": 0,
+          "reposts": 2,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132518236168065339",
+          "created_at": "2026-12-14T16:49:02.000Z",
+          "author": "Viking4Eth",
+          "author_followers": 65502,
+          "likes": 4,
+          "reposts": 4,
+          "replies": 2,
+          "views": 42
+        },
         {
           "id": "2132516284877226447",
           "created_at": "2026-12-14T16:41:17.000Z",
@@ -86,7 +657,7 @@
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 5
+          "views": 60
         },
         {
           "id": "2132515407844229133",
@@ -96,7 +667,7 @@
           "likes": 4,
           "reposts": 4,
           "replies": 2,
-          "views": 29
+          "views": 33
         },
         {
           "id": "2132513208812659091",
@@ -106,27 +677,27 @@
           "likes": 2,
           "reposts": 1,
           "replies": 0,
-          "views": 37
+          "views": 42
         },
         {
           "id": "2132513160980562082",
           "created_at": "2026-12-14T16:28:52.000Z",
           "author": "SaintSerapha",
           "author_followers": 80,
-          "likes": 1,
+          "likes": 2,
           "reposts": 0,
           "replies": 0,
-          "views": 16
+          "views": 36
         },
         {
           "id": "2132512468026966114",
           "created_at": "2026-12-14T16:26:07.000Z",
           "author": "Viking4Eth",
-          "author_followers": 65501,
-          "likes": 7,
+          "author_followers": 65502,
+          "likes": 8,
           "reposts": 6,
-          "replies": 5,
-          "views": 47
+          "replies": 6,
+          "views": 57
         },
         {
           "id": "2132510599078683054",
@@ -136,7 +707,7 @@
           "likes": 1,
           "reposts": 0,
           "replies": 0,
-          "views": 35
+          "views": 51
         },
         {
           "id": "2132510516773900585",
@@ -146,7 +717,7 @@
           "likes": 1,
           "reposts": 0,
           "replies": 0,
-          "views": 49
+          "views": 70
         },
         {
           "id": "2132509584753328320",
@@ -156,7 +727,7 @@
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 107
+          "views": 138
         },
         {
           "id": "2132508891975921999",
@@ -166,27 +737,27 @@
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 548
+          "views": 551
         },
         {
           "id": "2132508141652713829",
           "created_at": "2026-12-14T16:08:55.000Z",
           "author": "Klope_1",
-          "author_followers": 3258,
+          "author_followers": 3259,
           "likes": 1,
           "reposts": 0,
           "replies": 0,
-          "views": 76
+          "views": 89
         },
         {
           "id": "2132508032646914331",
           "created_at": "2026-12-14T16:08:29.000Z",
           "author": "Klope_1",
-          "author_followers": 3258,
+          "author_followers": 3259,
           "likes": 2,
           "reposts": 1,
           "replies": 0,
-          "views": 119
+          "views": 147
         },
         {
           "id": "2132507058801172896",
@@ -196,7 +767,7 @@
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 28
+          "views": 31
         },
         {
           "id": "2132506767175373050",
@@ -206,7 +777,7 @@
           "likes": 2,
           "reposts": 0,
           "replies": 1,
-          "views": 41
+          "views": 60
         },
         {
           "id": "2132506737546768525",
@@ -226,7 +797,7 @@
           "likes": 2,
           "reposts": 0,
           "replies": 0,
-          "views": 62
+          "views": 84
         },
         {
           "id": "2132506327276486892",
@@ -256,249 +827,163 @@
           "likes": 10,
           "reposts": 10,
           "replies": 8,
-          "views": 79
-        },
-        {
-          "id": "2132505565871951894",
-          "created_at": "2026-12-14T15:58:41.000Z",
-          "author": "WadeDeFi_",
-          "author_followers": 3572,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 53
-        },
-        {
-          "id": "2132505228587184384",
-          "created_at": "2026-12-14T15:57:21.000Z",
-          "author": "lianghua713",
-          "author_followers": 143,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 12
-        },
-        {
-          "id": "2132504700113293425",
-          "created_at": "2026-12-14T15:55:15.000Z",
-          "author": "BretPlaysX",
-          "author_followers": 3927,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 24
-        },
-        {
-          "id": "2132503550949253445",
-          "created_at": "2026-12-14T15:50:41.000Z",
-          "author": "irishaction",
-          "author_followers": 136,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132503527817691435",
-          "created_at": "2026-12-14T15:50:35.000Z",
-          "author": "irishaction",
-          "author_followers": 136,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132503434528010374",
-          "created_at": "2026-12-14T15:50:13.000Z",
-          "author": "narrativeflow_",
-          "author_followers": 62661,
-          "likes": 8,
-          "reposts": 3,
-          "replies": 4,
-          "views": 316
-        },
-        {
-          "id": "2132503259093082469",
-          "created_at": "2026-12-14T15:49:31.000Z",
-          "author": "Mr_Tuyen_Tran",
-          "author_followers": 715,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 6
+          "views": 100
         }
       ],
       "ca_query": "2eqFvLZTCUNxNPSKVdcpjFPuudvP44fHSQVJHyVgETCH",
       "ca_results": 25,
       "ticker_query": "$BROK",
       "ticker_raw_results": 25,
-      "ticker_results": 8,
+      "ticker_results": 13,
       "ticker_posts": [
         {
-          "id": "2132509623324487888",
-          "created_at": "2026-12-14T16:14:48.000Z",
-          "author": "calchng",
-          "author_followers": 1877,
+          "id": "2132524457801515014",
+          "created_at": "2026-12-14T17:13:45.000Z",
+          "author": "Atandailiy",
+          "author_followers": 0,
           "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 9
-        },
-        {
-          "id": "2132509165750992973",
-          "created_at": "2026-12-14T16:12:59.000Z",
-          "author": "AndrewThingz",
-          "author_followers": 200,
-          "likes": 0,
-          "reposts": 4,
-          "replies": 0,
-          "views": 1
-        },
-        {
-          "id": "2132508891975921999",
-          "created_at": "2026-12-14T16:11:54.000Z",
-          "author": "Legend_Britney",
-          "author_followers": 2556,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 330
-        },
-        {
-          "id": "2132508843946959062",
-          "created_at": "2026-12-14T16:11:43.000Z",
-          "author": "WhereIsRichGirl",
-          "author_followers": 4302,
-          "likes": 0,
-          "reposts": 11,
+          "reposts": 8,
           "replies": 0,
           "views": 0
         },
         {
-          "id": "2132508803996217724",
-          "created_at": "2026-12-14T16:11:33.000Z",
+          "id": "2132524453640941925",
+          "created_at": "2026-12-14T17:13:44.000Z",
           "author": "WhereIsRichGirl",
-          "author_followers": 4302,
+          "author_followers": 4301,
           "likes": 0,
-          "reposts": 11,
+          "reposts": 6,
           "replies": 0,
           "views": 0
         },
         {
-          "id": "2132508793619480900",
-          "created_at": "2026-12-14T16:11:31.000Z",
-          "author": "memobinali",
-          "author_followers": 152,
-          "likes": 0,
-          "reposts": 4,
-          "replies": 0,
-          "views": 1
-        },
-        {
-          "id": "2132508783632912659",
-          "created_at": "2026-12-14T16:11:28.000Z",
+          "id": "2132524428835664336",
+          "created_at": "2026-12-14T17:13:38.000Z",
           "author": "WhereIsRichGirl",
-          "author_followers": 4302,
+          "author_followers": 4301,
           "likes": 0,
-          "reposts": 10,
+          "reposts": 8,
           "replies": 0,
           "views": 0
         },
         {
-          "id": "2132508734928691388",
-          "created_at": "2026-12-14T16:11:17.000Z",
-          "author": "ErretJorda61608",
-          "author_followers": 44,
+          "id": "2132524419671032193",
+          "created_at": "2026-12-14T17:13:36.000Z",
+          "author": "queencryptosol",
+          "author_followers": 1279,
           "likes": 0,
-          "reposts": 4,
+          "reposts": 8,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132524419574546445",
+          "created_at": "2026-12-14T17:13:36.000Z",
+          "author": "speedyswimmerr",
+          "author_followers": 44275,
+          "likes": 0,
+          "reposts": 6,
+          "replies": 0,
+          "views": 19
+        },
+        {
+          "id": "2132524415699112140",
+          "created_at": "2026-12-14T17:13:35.000Z",
+          "author": "N0IR_sol",
+          "author_followers": 1406,
+          "likes": 0,
+          "reposts": 6,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132524415275450640",
+          "created_at": "2026-12-14T17:13:35.000Z",
+          "author": "Moonhead_sol",
+          "author_followers": 1640,
+          "likes": 0,
+          "reposts": 6,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132524340750999662",
+          "created_at": "2026-12-14T17:13:17.000Z",
+          "author": "voiceofAmericaE",
+          "author_followers": 1682,
+          "likes": 0,
+          "reposts": 8,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132524338339615174",
+          "created_at": "2026-12-14T17:13:17.000Z",
+          "author": "gladstein",
+          "author_followers": 264291,
+          "likes": 0,
+          "reposts": 744,
+          "replies": 0,
+          "views": 179
+        },
+        {
+          "id": "2132524317695221869",
+          "created_at": "2026-12-14T17:13:12.000Z",
+          "author": "Theblackbullxxx",
+          "author_followers": 184585,
+          "likes": 0,
+          "reposts": 6,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132524273633808615",
+          "created_at": "2026-12-14T17:13:01.000Z",
+          "author": "Theblackbullxxx",
+          "author_followers": 184585,
+          "likes": 7,
+          "reposts": 6,
+          "replies": 5,
+          "views": 100
+        },
+        {
+          "id": "2132524077097119859",
+          "created_at": "2026-12-14T17:12:15.000Z",
+          "author": "THECrptMan",
+          "author_followers": 935,
+          "likes": 0,
+          "reposts": 8,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132524038975009255",
+          "created_at": "2026-12-14T17:12:05.000Z",
+          "author": "N0IR_sol",
+          "author_followers": 1406,
+          "likes": 0,
+          "reposts": 8,
           "replies": 0,
           "views": 0
         }
       ],
-      "ticker_checked_at": "2026-12-14T16:16:40Z"
-    },
-    "Hh3oTaqDCKKfdBgsQEvxp9sUwyNf8x9qmKqEMLBWpump": {
-      "symbol": "HODL",
-      "query": "Hh3oTaqDCKKfdBgsQEvxp9sUwyNf8x9qmKqEMLBWpump",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 3,
-      "posts": [
-        {
-          "id": "2132490785467584975",
-          "created_at": "2026-12-14T14:59:57.000Z",
-          "author": "Alphadropp",
-          "author_followers": 10918,
-          "likes": 0,
-          "reposts": 1,
-          "replies": 0,
-          "views": 49
-        },
-        {
-          "id": "2132490416582713849",
-          "created_at": "2026-12-14T14:58:29.000Z",
-          "author": "zhngzh64781938",
-          "author_followers": 176,
-          "likes": 1,
-          "reposts": 1,
-          "replies": 1,
-          "views": 52
-        },
-        {
-          "id": "2132475797885567382",
-          "created_at": "2026-12-14T14:00:24.000Z",
-          "author": "UnusualAlerts",
-          "author_followers": 64,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 1,
-          "views": 59
-        }
-      ],
-      "ca_query": "Hh3oTaqDCKKfdBgsQEvxp9sUwyNf8x9qmKqEMLBWpump",
-      "ca_results": 3,
-      "ticker_query": "$HODL",
-      "ticker_raw_results": 25,
-      "ticker_results": 2,
-      "ticker_posts": [
-        {
-          "id": "2132507362032259195",
-          "created_at": "2026-12-14T16:05:49.000Z",
-          "author": "b_a_n_e_m",
-          "author_followers": 257,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 1
-        },
-        {
-          "id": "2132507265156735298",
-          "created_at": "2026-12-14T16:05:26.000Z",
-          "author": "b_a_n_e_m",
-          "author_followers": 257,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 1
-        }
-      ],
-      "ticker_checked_at": "2026-12-14T16:16:40Z"
+      "ticker_checked_at": "2026-12-14T17:14:57Z"
     },
     "8g7BgshVGoSQzrXRkX83K4WBYr22FhPUttETF6RJpump": {
       "symbol": "青鬼",
       "query": "8g7BgshVGoSQzrXRkX83K4WBYr22FhPUttETF6RJpump",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 6,
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 4,
       "posts": [
         {
           "id": "2132473242531365270",
           "created_at": "2026-12-14T13:50:15.000Z",
           "author": "leftoversushiii",
-          "author_followers": 9149,
+          "author_followers": 9148,
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 40
+          "views": 42
         },
         {
           "id": "2132450856628785251",
@@ -529,46 +1014,882 @@
           "reposts": 0,
           "replies": 0,
           "views": 20
+        }
+      ],
+      "ca_query": "8g7BgshVGoSQzrXRkX83K4WBYr22FhPUttETF6RJpump",
+      "ca_results": 4
+    },
+    "Hh3oTaqDCKKfdBgsQEvxp9sUwyNf8x9qmKqEMLBWpump": {
+      "symbol": "HODL",
+      "query": "Hh3oTaqDCKKfdBgsQEvxp9sUwyNf8x9qmKqEMLBWpump",
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 3,
+      "posts": [
+        {
+          "id": "2132490785467584975",
+          "created_at": "2026-12-14T14:59:57.000Z",
+          "author": "Alphadropp",
+          "author_followers": 10920,
+          "likes": 0,
+          "reposts": 1,
+          "replies": 0,
+          "views": 50
         },
         {
-          "id": "2132431820889137366",
-          "created_at": "2026-12-14T11:05:39.000Z",
-          "author": "Sofa1528563",
-          "author_followers": 95,
+          "id": "2132490416582713849",
+          "created_at": "2026-12-14T14:58:29.000Z",
+          "author": "zhngzh64781938",
+          "author_followers": 176,
+          "likes": 1,
+          "reposts": 1,
+          "replies": 1,
+          "views": 56
+        },
+        {
+          "id": "2132475797885567382",
+          "created_at": "2026-12-14T14:00:24.000Z",
+          "author": "UnusualAlerts",
+          "author_followers": 65,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 1,
+          "views": 60
+        }
+      ],
+      "ca_query": "Hh3oTaqDCKKfdBgsQEvxp9sUwyNf8x9qmKqEMLBWpump",
+      "ca_results": 3,
+      "ticker_query": "$HODL",
+      "ticker_raw_results": 25,
+      "ticker_results": 7,
+      "ticker_posts": [
+        {
+          "id": "2132524115953164366",
+          "created_at": "2026-12-14T17:12:24.000Z",
+          "author": "RodrigoD08",
+          "author_followers": 875,
+          "likes": 0,
+          "reposts": 5,
+          "replies": 0,
+          "views": 4
+        },
+        {
+          "id": "2132522492074066271",
+          "created_at": "2026-12-14T17:05:57.000Z",
+          "author": "marber1111",
+          "author_followers": 2769,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 2
+        },
+        {
+          "id": "2132522322644898300",
+          "created_at": "2026-12-14T17:05:16.000Z",
+          "author": "jaketxyz",
+          "author_followers": 9,
+          "likes": 0,
+          "reposts": 5,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132521805512323479",
+          "created_at": "2026-12-14T17:03:13.000Z",
+          "author": "sharikov_alt",
+          "author_followers": 75,
+          "likes": 0,
+          "reposts": 5,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132521493477327268",
+          "created_at": "2026-12-14T17:01:59.000Z",
+          "author": "Can_Man777",
+          "author_followers": 507,
+          "likes": 0,
+          "reposts": 5,
+          "replies": 0,
+          "views": 1
+        },
+        {
+          "id": "2132521459574821043",
+          "created_at": "2026-12-14T17:01:50.000Z",
+          "author": "dealwithitmeme",
+          "author_followers": 1594,
+          "likes": 0,
+          "reposts": 5,
+          "replies": 0,
+          "views": 54
+        },
+        {
+          "id": "2132521340007592222",
+          "created_at": "2026-12-14T17:01:22.000Z",
+          "author": "funtokio",
+          "author_followers": 14338,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 228
+        }
+      ],
+      "ticker_checked_at": "2026-12-14T17:14:57Z"
+    },
+    "B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111": {
+      "symbol": "LEAN",
+      "query": "B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111",
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 6,
+      "posts": [
+        {
+          "id": "2132486980147798041",
+          "created_at": "2026-12-14T14:44:50.000Z",
+          "author": "0xRyderr",
+          "author_followers": 13565,
+          "likes": 7,
+          "reposts": 0,
+          "replies": 1,
+          "views": 311
+        },
+        {
+          "id": "2132471715443970463",
+          "created_at": "2026-12-14T13:44:11.000Z",
+          "author": "Conalng__",
+          "author_followers": 5238,
+          "likes": 11,
+          "reposts": 0,
+          "replies": 2,
+          "views": 398
+        },
+        {
+          "id": "2132446454983913640",
+          "created_at": "2026-12-14T12:03:48.000Z",
+          "author": "SayMyNameHS",
+          "author_followers": 8,
           "likes": 1,
           "reposts": 0,
+          "replies": 0,
+          "views": 10
+        },
+        {
+          "id": "2132439128503668895",
+          "created_at": "2026-12-14T11:34:41.000Z",
+          "author": "migimukette1146",
+          "author_followers": 287,
+          "likes": 0,
+          "reposts": 2,
+          "replies": 0,
+          "views": 9
+        },
+        {
+          "id": "2132435882795770344",
+          "created_at": "2026-12-14T11:21:47.000Z",
+          "author": "eldineromoney",
+          "author_followers": 1305,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 46
+        },
+        {
+          "id": "2132434462843761011",
+          "created_at": "2026-12-14T11:16:09.000Z",
+          "author": "yongqi333",
+          "author_followers": 4572,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 62
+        }
+      ],
+      "ca_query": "B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111",
+      "ca_results": 6
+    },
+    "Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH": {
+      "symbol": "BDOG",
+      "query": "Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH",
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 25,
+      "posts": [
+        {
+          "id": "2132524335675883927",
+          "created_at": "2026-12-14T17:13:16.000Z",
+          "author": "SMAILX460700001",
+          "author_followers": 140,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132524139617390616",
+          "created_at": "2026-12-14T17:12:29.000Z",
+          "author": "leion_morr11127",
+          "author_followers": 265,
+          "likes": 0,
+          "reposts": 1,
+          "replies": 0,
+          "views": 1
+        },
+        {
+          "id": "2132523945505264037",
+          "created_at": "2026-12-14T17:11:43.000Z",
+          "author": "Sudiyasa_",
+          "author_followers": 2546,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 1,
+          "views": 26
+        },
+        {
+          "id": "2132523911468466625",
+          "created_at": "2026-12-14T17:11:35.000Z",
+          "author": "eyezonbot",
+          "author_followers": 289,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 1,
+          "views": 4
+        },
+        {
+          "id": "2132523704827384258",
+          "created_at": "2026-12-14T17:10:46.000Z",
+          "author": "SMAILX460700001",
+          "author_followers": 140,
+          "likes": 0,
+          "reposts": 1,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132523690818744672",
+          "created_at": "2026-12-14T17:10:42.000Z",
+          "author": "SMAILX460700001",
+          "author_followers": 140,
+          "likes": 0,
+          "reposts": 1,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132523620257906851",
+          "created_at": "2026-12-14T17:10:26.000Z",
+          "author": "SMAILX460700001",
+          "author_followers": 140,
+          "likes": 1,
+          "reposts": 1,
           "replies": 0,
           "views": 3
         },
         {
-          "id": "2132430440224936087",
-          "created_at": "2026-12-14T11:00:10.000Z",
-          "author": "GAGACVV",
-          "author_followers": 154,
+          "id": "2132523511986151854",
+          "created_at": "2026-12-14T17:10:00.000Z",
+          "author": "elonsidepiece",
+          "author_followers": 125,
+          "likes": 0,
+          "reposts": 2,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132523329172955170",
+          "created_at": "2026-12-14T17:09:16.000Z",
+          "author": "SMAILX460700001",
+          "author_followers": 140,
+          "likes": 1,
+          "reposts": 1,
+          "replies": 0,
+          "views": 3
+        },
+        {
+          "id": "2132523291973956017",
+          "created_at": "2026-12-14T17:09:07.000Z",
+          "author": "Gwendolyn_zwart",
+          "author_followers": 282,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 16
+        },
+        {
+          "id": "2132523290786664830",
+          "created_at": "2026-12-14T17:09:07.000Z",
+          "author": "xdjuuuna",
+          "author_followers": 748,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 10
+        },
+        {
+          "id": "2132523159480148231",
+          "created_at": "2026-12-14T17:08:36.000Z",
+          "author": "_callerhex1",
+          "author_followers": 1282,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 15
+        },
+        {
+          "id": "2132522668251357503",
+          "created_at": "2026-12-14T17:06:39.000Z",
+          "author": "Estefaniagarci8",
+          "author_followers": 135,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 19
+        },
+        {
+          "id": "2132522576341536822",
+          "created_at": "2026-12-14T17:06:17.000Z",
+          "author": "Dex_trader0",
+          "author_followers": 7233,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 43
+        },
+        {
+          "id": "2132522565671489867",
+          "created_at": "2026-12-14T17:06:14.000Z",
+          "author": "plsea",
+          "author_followers": 605,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 17
+        },
+        {
+          "id": "2132522498592051345",
+          "created_at": "2026-12-14T17:05:58.000Z",
+          "author": "ErretJorda61608",
+          "author_followers": 44,
+          "likes": 0,
+          "reposts": 2,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132522184568660013",
+          "created_at": "2026-12-14T17:04:43.000Z",
+          "author": "Bitkesh2",
+          "author_followers": 341,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 22
+        },
+        {
+          "id": "2132522095045128601",
+          "created_at": "2026-12-14T17:04:22.000Z",
+          "author": "yasinunasiru",
+          "author_followers": 850,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 43
+        },
+        {
+          "id": "2132522069099204786",
+          "created_at": "2026-12-14T17:04:16.000Z",
+          "author": "babaae_printtt",
+          "author_followers": 662,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 20
+        },
+        {
+          "id": "2132521886403694692",
+          "created_at": "2026-12-14T17:03:32.000Z",
+          "author": "DegenWar01",
+          "author_followers": 3480,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 68
+        },
+        {
+          "id": "2132521868016193550",
+          "created_at": "2026-12-14T17:03:28.000Z",
+          "author": "Kim_chi056",
+          "author_followers": 3138,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 26
+        },
+        {
+          "id": "2132521839335293044",
+          "created_at": "2026-12-14T17:03:21.000Z",
+          "author": "Dex_trader0",
+          "author_followers": 7233,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 54
+        },
+        {
+          "id": "2132521741754966482",
+          "created_at": "2026-12-14T17:02:58.000Z",
+          "author": "WestmarkCalls",
+          "author_followers": 2628,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 84
+        },
+        {
+          "id": "2132521726122610729",
+          "created_at": "2026-12-14T17:02:54.000Z",
+          "author": "Dex_trader0",
+          "author_followers": 7233,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 42
+        },
+        {
+          "id": "2132521593360257471",
+          "created_at": "2026-12-14T17:02:22.000Z",
+          "author": "Dex_trader0",
+          "author_followers": 7233,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 38
+        }
+      ],
+      "ca_query": "Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH",
+      "ca_results": 25
+    },
+    "5yRkPBvmENw8xZ8ckW2PhTsc4i9PDq1Qn9cwMJksETCH": {
+      "symbol": "ORDILINK",
+      "query": "5yRkPBvmENw8xZ8ckW2PhTsc4i9PDq1Qn9cwMJksETCH",
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 25,
+      "posts": [
+        {
+          "id": "2132524447555096669",
+          "created_at": "2026-12-14T17:13:43.000Z",
+          "author": "GemChaserSOL",
+          "author_followers": 2610,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132524383285530771",
+          "created_at": "2026-12-14T17:13:28.000Z",
+          "author": "ArielivanOk",
+          "author_followers": 327,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132521983799591045",
+          "created_at": "2026-12-14T17:03:55.000Z",
+          "author": "Assietweetx",
+          "author_followers": 496,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132521899527704767",
+          "created_at": "2026-12-14T17:03:35.000Z",
+          "author": "ClayAlphaX",
+          "author_followers": 3778,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 6
+        },
+        {
+          "id": "2132521082573795399",
+          "created_at": "2026-12-14T17:00:21.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 2,
+          "reposts": 0,
+          "replies": 2,
+          "views": 15
+        },
+        {
+          "id": "2132520706160164888",
+          "created_at": "2026-12-14T16:58:51.000Z",
+          "author": "luck_4eve",
+          "author_followers": 103,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 6
+        },
+        {
+          "id": "2132520640708259858",
+          "created_at": "2026-12-14T16:58:35.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 1,
+          "views": 8
+        },
+        {
+          "id": "2132520568318837207",
+          "created_at": "2026-12-14T16:58:18.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 8
+        },
+        {
+          "id": "2132520415126049044",
+          "created_at": "2026-12-14T16:57:41.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 2,
+          "reposts": 0,
+          "replies": 1,
+          "views": 15
+        },
+        {
+          "id": "2132520361237393577",
+          "created_at": "2026-12-14T16:57:29.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 1,
+          "views": 9
+        },
+        {
+          "id": "2132520217532109157",
+          "created_at": "2026-12-14T16:56:54.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 1,
+          "views": 4
+        },
+        {
+          "id": "2132520023365218716",
+          "created_at": "2026-12-14T16:56:08.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 1,
+          "views": 7
+        },
+        {
+          "id": "2132519151834988984",
+          "created_at": "2026-12-14T16:52:40.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 5
+        },
+        {
+          "id": "2132519038970388596",
+          "created_at": "2026-12-14T16:52:13.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 1,
+          "views": 5
+        },
+        {
+          "id": "2132517023511204062",
+          "created_at": "2026-12-14T16:44:13.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 2,
+          "reposts": 0,
+          "replies": 2,
+          "views": 18
+        },
+        {
+          "id": "2132515740372680993",
+          "created_at": "2026-12-14T16:39:07.000Z",
+          "author": "diddyfiredme",
+          "author_followers": 1568,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 9
+        },
+        {
+          "id": "2132515308191748399",
+          "created_at": "2026-12-14T16:37:24.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 1,
+          "views": 8
+        },
+        {
+          "id": "2132515082118840486",
+          "created_at": "2026-12-14T16:36:30.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 1,
+          "views": 19
+        },
+        {
+          "id": "2132510687238693154",
+          "created_at": "2026-12-14T16:19:02.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
           "likes": 4,
+          "reposts": 0,
+          "replies": 4,
+          "views": 32
+        },
+        {
+          "id": "2132509712986038673",
+          "created_at": "2026-12-14T16:15:10.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 2,
+          "reposts": 0,
+          "replies": 3,
+          "views": 36
+        },
+        {
+          "id": "2132509654022250714",
+          "created_at": "2026-12-14T16:14:56.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 22
+        },
+        {
+          "id": "2132509621327745493",
+          "created_at": "2026-12-14T16:14:48.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 0,
+          "reposts": 1,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132509598766485735",
+          "created_at": "2026-12-14T16:14:43.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 1,
+          "reposts": 1,
+          "replies": 1,
+          "views": 34
+        },
+        {
+          "id": "2132509553002418350",
+          "created_at": "2026-12-14T16:14:32.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 0,
+          "reposts": 1,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132509310085423350",
+          "created_at": "2026-12-14T16:13:34.000Z",
+          "author": "DuyndamJoo71228",
+          "author_followers": 376,
+          "likes": 5,
+          "reposts": 1,
+          "replies": 4,
+          "views": 48
+        }
+      ],
+      "ca_query": "5yRkPBvmENw8xZ8ckW2PhTsc4i9PDq1Qn9cwMJksETCH",
+      "ca_results": 25
+    },
+    "uHMWNFjUNxbPy1q43WrdbzygmJwdeh6AiQm1NKdxPAY": {
+      "symbol": "PAYDAY",
+      "query": "uHMWNFjUNxbPy1q43WrdbzygmJwdeh6AiQm1NKdxPAY",
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 8,
+      "posts": [
+        {
+          "id": "2132510803467149552",
+          "created_at": "2026-12-14T16:19:30.000Z",
+          "author": "ALPHA_TRADER_1",
+          "author_followers": 17337,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 218
+        },
+        {
+          "id": "2132509743809769701",
+          "created_at": "2026-12-14T16:15:17.000Z",
+          "author": "Vance_Trades",
+          "author_followers": 686,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 11
+        },
+        {
+          "id": "2132509620723662941",
+          "created_at": "2026-12-14T16:14:48.000Z",
+          "author": "Vance_Trades",
+          "author_followers": 686,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 17
+        },
+        {
+          "id": "2132509161095303200",
+          "created_at": "2026-12-14T16:12:58.000Z",
+          "author": "ALPHA_TRADER_1",
+          "author_followers": 17337,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 335
+        },
+        {
+          "id": "2132507829223178262",
+          "created_at": "2026-12-14T16:07:41.000Z",
+          "author": "Klope_1",
+          "author_followers": 3259,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 36
+        },
+        {
+          "id": "2132507646544515075",
+          "created_at": "2026-12-14T16:06:57.000Z",
+          "author": "Klope_1",
+          "author_followers": 3259,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 72
+        },
+        {
+          "id": "2132505499501478342",
+          "created_at": "2026-12-14T15:58:25.000Z",
+          "author": "Meme_sol0001",
+          "author_followers": 9125,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 76
+        },
+        {
+          "id": "2132505153798586670",
+          "created_at": "2026-12-14T15:57:03.000Z",
+          "author": "Meme_sol0001",
+          "author_followers": 9125,
+          "likes": 1,
           "reposts": 0,
           "replies": 0,
           "views": 107
         }
       ],
-      "ca_query": "8g7BgshVGoSQzrXRkX83K4WBYr22FhPUttETF6RJpump",
-      "ca_results": 6
+      "ca_query": "uHMWNFjUNxbPy1q43WrdbzygmJwdeh6AiQm1NKdxPAY",
+      "ca_results": 8
     },
     "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump": {
       "symbol": "TWO",
       "query": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
-      "checked_at": "2026-12-14T16:46:53Z",
+      "checked_at": "2026-12-14T17:14:57Z",
       "results": 25,
       "posts": [
+        {
+          "id": "2132523886193361254",
+          "created_at": "2026-12-14T17:11:29.000Z",
+          "author": "ZachAurum",
+          "author_followers": 252,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 19
+        },
+        {
+          "id": "2132523804878373255",
+          "created_at": "2026-12-14T17:11:10.000Z",
+          "author": "ZachAurum",
+          "author_followers": 252,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 30
+        },
+        {
+          "id": "2132522553834893723",
+          "created_at": "2026-12-14T17:06:11.000Z",
+          "author": "CalypsoTony",
+          "author_followers": 282,
+          "likes": 0,
+          "reposts": 6,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132519109476643072",
+          "created_at": "2026-12-14T16:52:30.000Z",
+          "author": "donotdig",
+          "author_followers": 11,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132518120434888940",
+          "created_at": "2026-12-14T16:48:34.000Z",
+          "author": "BretPlaysX",
+          "author_followers": 3925,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 24
+        },
+        {
+          "id": "2132518077614961139",
+          "created_at": "2026-12-14T16:48:24.000Z",
+          "author": "romanceexiste",
+          "author_followers": 693,
+          "likes": 0,
+          "reposts": 6,
+          "replies": 0,
+          "views": 0
+        },
         {
           "id": "2132513483505693169",
           "created_at": "2026-12-14T16:30:09.000Z",
           "author": "WadeDeFi_",
-          "author_followers": 3572,
+          "author_followers": 3571,
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 10
+          "views": 17
         },
         {
           "id": "2132513139384111566",
@@ -576,15 +1897,15 @@
           "author": "CVereden",
           "author_followers": 3539,
           "likes": 0,
-          "reposts": 4,
+          "reposts": 6,
           "replies": 0,
-          "views": 5
+          "views": 7
         },
         {
           "id": "2132513135709860011",
           "created_at": "2026-12-14T16:28:46.000Z",
           "author": "NEWTONSS41",
-          "author_followers": 293,
+          "author_followers": 291,
           "likes": 0,
           "reposts": 10,
           "replies": 0,
@@ -594,9 +1915,9 @@
           "id": "2132513105980608665",
           "created_at": "2026-12-14T16:28:39.000Z",
           "author": "NEWTONSS41",
-          "author_followers": 293,
+          "author_followers": 291,
           "likes": 0,
-          "reposts": 4,
+          "reposts": 6,
           "replies": 0,
           "views": 0
         },
@@ -604,7 +1925,7 @@
           "id": "2132511904685777008",
           "created_at": "2026-12-14T16:23:52.000Z",
           "author": "NEWTONSS41",
-          "author_followers": 293,
+          "author_followers": 291,
           "likes": 0,
           "reposts": 0,
           "replies": 0,
@@ -624,11 +1945,11 @@
           "id": "2132511406415077550",
           "created_at": "2026-12-14T16:21:54.000Z",
           "author": "EJRWEB3",
-          "author_followers": 7504,
-          "likes": 1,
+          "author_followers": 7503,
+          "likes": 4,
           "reposts": 0,
-          "replies": 0,
-          "views": 148
+          "replies": 1,
+          "views": 222
         },
         {
           "id": "2132510608138682504",
@@ -638,7 +1959,7 @@
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 35
+          "views": 62
         },
         {
           "id": "2132509103482409024",
@@ -646,7 +1967,7 @@
           "author": "ProfMortal",
           "author_followers": 5,
           "likes": 0,
-          "reposts": 4,
+          "reposts": 6,
           "replies": 0,
           "views": 0
         },
@@ -656,19 +1977,19 @@
           "author": "charychweb3",
           "author_followers": 1264,
           "likes": 0,
-          "reposts": 4,
+          "reposts": 6,
           "replies": 0,
-          "views": 1
+          "views": 3
         },
         {
           "id": "2132508314127012230",
           "created_at": "2026-12-14T16:09:36.000Z",
           "author": "unclecoco",
-          "author_followers": 24156,
-          "likes": 15,
-          "reposts": 4,
+          "author_followers": 24157,
+          "likes": 24,
+          "reposts": 6,
           "replies": 0,
-          "views": 434
+          "views": 589
         },
         {
           "id": "2132507788186411053",
@@ -678,7 +1999,7 @@
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 33
+          "views": 42
         },
         {
           "id": "2132507132872491432",
@@ -698,7 +2019,7 @@
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 36
+          "views": 40
         },
         {
           "id": "2132504844586148131",
@@ -718,7 +2039,7 @@
           "likes": 1,
           "reposts": 0,
           "replies": 0,
-          "views": 7
+          "views": 17
         },
         {
           "id": "2132503396301349214",
@@ -728,17 +2049,17 @@
           "likes": 1,
           "reposts": 0,
           "replies": 1,
-          "views": 82
+          "views": 97
         },
         {
           "id": "2132501154059735171",
           "created_at": "2026-12-14T15:41:09.000Z",
           "author": "cryptobullying",
-          "author_followers": 37868,
-          "likes": 31,
-          "reposts": 11,
-          "replies": 12,
-          "views": 809
+          "author_followers": 37864,
+          "likes": 34,
+          "reposts": 13,
+          "replies": 13,
+          "views": 957
         },
         {
           "id": "2132500993040679421",
@@ -748,263 +2069,487 @@
           "likes": 1,
           "reposts": 0,
           "replies": 0,
-          "views": 119
-        },
-        {
-          "id": "2132500681688858894",
-          "created_at": "2026-12-14T15:39:17.000Z",
-          "author": "CERTIFIEDSOLTR",
-          "author_followers": 2981,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 41
-        },
-        {
-          "id": "2132500519696355485",
-          "created_at": "2026-12-14T15:38:38.000Z",
-          "author": "CRYPTOJEFFR",
-          "author_followers": 1866,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 44
-        },
-        {
-          "id": "2132500426691932469",
-          "created_at": "2026-12-14T15:38:16.000Z",
-          "author": "SOLANALYST01",
-          "author_followers": 2161,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 41
-        },
-        {
-          "id": "2132500376448352305",
-          "created_at": "2026-12-14T15:38:04.000Z",
-          "author": "SOLANALYST01",
-          "author_followers": 2161,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 70
-        },
-        {
-          "id": "2132500375676899784",
-          "created_at": "2026-12-14T15:38:04.000Z",
-          "author": "kineythor",
-          "author_followers": 11183,
-          "likes": 0,
-          "reposts": 35,
-          "replies": 0,
-          "views": 45
-        },
-        {
-          "id": "2132497596140671025",
-          "created_at": "2026-12-14T15:27:01.000Z",
-          "author": "itsthejcode",
-          "author_followers": 15,
-          "likes": 0,
-          "reposts": 35,
-          "replies": 0,
-          "views": 0
+          "views": 131
         }
       ],
       "ca_query": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
       "ca_results": 25
     },
-    "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump": {
-      "symbol": "MoonBoy",
-      "query": "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 2,
+    "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump": {
+      "symbol": "NIO",
+      "query": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 10,
       "posts": [
         {
-          "id": "2132491468778442907",
-          "created_at": "2026-12-14T15:02:40.000Z",
-          "author": "stadnykgeoff1",
-          "author_followers": 1825,
-          "likes": 3,
-          "reposts": 0,
-          "replies": 0,
-          "views": 45
-        },
-        {
-          "id": "2132458423723663444",
-          "created_at": "2026-12-14T12:51:22.000Z",
-          "author": "GamalHoon67211",
-          "author_followers": 0,
+          "id": "2132521251792924807",
+          "created_at": "2026-12-14T17:01:01.000Z",
+          "author": "Martti087",
+          "author_followers": 199,
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 17
-        }
-      ],
-      "ca_query": "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump",
-      "ca_results": 2,
-      "ticker_query": "$MoonBoy",
-      "ticker_raw_results": 25,
-      "ticker_results": 15,
-      "ticker_posts": [
+          "views": 2
+        },
         {
-          "id": "2132509846700449957",
-          "created_at": "2026-12-14T16:15:42.000Z",
-          "author": "volt503inu",
-          "author_followers": 117,
+          "id": "2132504536736465132",
+          "created_at": "2026-12-14T15:54:36.000Z",
+          "author": "Martti087",
+          "author_followers": 199,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132502107651756102",
+          "created_at": "2026-12-14T15:44:57.000Z",
+          "author": "BAYSCUBA415",
+          "author_followers": 1177,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 10
+        },
+        {
+          "id": "2132493542165774806",
+          "created_at": "2026-12-14T15:10:54.000Z",
+          "author": "d_xelly",
+          "author_followers": 3791,
+          "likes": 0,
+          "reposts": 11,
+          "replies": 0,
+          "views": 8
+        },
+        {
+          "id": "2132484710286741733",
+          "created_at": "2026-12-14T14:35:49.000Z",
+          "author": "Wankzyyy2",
+          "author_followers": 1414,
           "likes": 0,
           "reposts": 0,
           "replies": 0,
           "views": 1
         },
         {
-          "id": "2132509749140652208",
-          "created_at": "2026-12-14T16:15:18.000Z",
-          "author": "allen_walk98446",
-          "author_followers": 208,
+          "id": "2132483476486344799",
+          "created_at": "2026-12-14T14:30:55.000Z",
+          "author": "Wankzyyy2",
+          "author_followers": 1414,
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 0
+          "views": 23
         },
         {
-          "id": "2132508437384741029",
-          "created_at": "2026-12-14T16:10:06.000Z",
-          "author": "allen_walk98446",
-          "author_followers": 208,
+          "id": "2132478339264704856",
+          "created_at": "2026-12-14T14:10:30.000Z",
+          "author": "Wankzyyy2",
+          "author_followers": 1414,
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 2
-        },
-        {
-          "id": "2132508012149682295",
-          "created_at": "2026-12-14T16:08:24.000Z",
-          "author": "volt503inu",
-          "author_followers": 117,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 1,
           "views": 4
         },
         {
-          "id": "2132505293569556804",
-          "created_at": "2026-12-14T15:57:36.000Z",
-          "author": "volt503inu",
-          "author_followers": 117,
+          "id": "2132474214145982545",
+          "created_at": "2026-12-14T13:54:06.000Z",
+          "author": "ogmothy",
+          "author_followers": 761,
           "likes": 0,
-          "reposts": 0,
+          "reposts": 11,
+          "replies": 0,
+          "views": 5
+        },
+        {
+          "id": "2132449442657706095",
+          "created_at": "2026-12-14T12:15:40.000Z",
+          "author": "idofentanyl",
+          "author_followers": 5081,
+          "likes": 0,
+          "reposts": 11,
+          "replies": 0,
+          "views": 34
+        },
+        {
+          "id": "2132433811543605472",
+          "created_at": "2026-12-14T11:13:34.000Z",
+          "author": "Og_Blyat",
+          "author_followers": 6818,
+          "likes": 0,
+          "reposts": 11,
+          "replies": 0,
+          "views": 41
+        }
+      ],
+      "ca_query": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
+      "ca_results": 10
+    },
+    "7nNyXs3zwEPz8fHTNLRX3WuqpriufvSd4caBmyfTpump": {
+      "symbol": "Pikku",
+      "query": "7nNyXs3zwEPz8fHTNLRX3WuqpriufvSd4caBmyfTpump",
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 25,
+      "posts": [
+        {
+          "id": "2132522533500895682",
+          "created_at": "2026-12-14T17:06:06.000Z",
+          "author": "ForMemecoins",
+          "author_followers": 8,
+          "likes": 0,
+          "reposts": 9,
           "replies": 0,
           "views": 0
         },
         {
-          "id": "2132505051218510240",
-          "created_at": "2026-12-14T15:56:38.000Z",
-          "author": "volt503inu",
-          "author_followers": 117,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 2
-        },
-        {
-          "id": "2132503852456821081",
-          "created_at": "2026-12-14T15:51:53.000Z",
-          "author": "angelv369",
-          "author_followers": 27,
-          "likes": 0,
-          "reposts": 3,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132501437276205323",
-          "created_at": "2026-12-14T15:42:17.000Z",
-          "author": "volt503inu",
-          "author_followers": 117,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 2
-        },
-        {
-          "id": "2132500762022547568",
-          "created_at": "2026-12-14T15:39:36.000Z",
-          "author": "volt503inu",
-          "author_followers": 117,
-          "likes": 0,
+          "id": "2132519775410778294",
+          "created_at": "2026-12-14T16:55:09.000Z",
+          "author": "Trenchphamtom",
+          "author_followers": 72,
+          "likes": 1,
           "reposts": 0,
           "replies": 0,
           "views": 5
         },
         {
-          "id": "2132499990580703311",
-          "created_at": "2026-12-14T15:36:32.000Z",
-          "author": "allen_walk98446",
-          "author_followers": 208,
+          "id": "2132510823167709690",
+          "created_at": "2026-12-14T16:19:35.000Z",
+          "author": "realtroxx",
+          "author_followers": 46,
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 3
+          "views": 24
         },
         {
-          "id": "2132499973073969340",
-          "created_at": "2026-12-14T15:36:28.000Z",
-          "author": "angelv369",
-          "author_followers": 27,
+          "id": "2132505691210326249",
+          "created_at": "2026-12-14T15:59:11.000Z",
+          "author": "Solwhale1000X",
+          "author_followers": 7894,
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 7
+          "views": 26
         },
         {
-          "id": "2132499463038009797",
-          "created_at": "2026-12-14T15:34:26.000Z",
-          "author": "allen_walk98446",
-          "author_followers": 208,
+          "id": "2132505403540078703",
+          "created_at": "2026-12-14T15:58:02.000Z",
+          "author": "Solwhale1000X",
+          "author_followers": 7894,
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 7
+          "views": 23
         },
         {
-          "id": "2132499239246704732",
-          "created_at": "2026-12-14T15:33:33.000Z",
-          "author": "allen_walk98446",
-          "author_followers": 208,
+          "id": "2132496093971669167",
+          "created_at": "2026-12-14T15:21:03.000Z",
+          "author": "Alphadropp",
+          "author_followers": 10920,
+          "likes": 0,
+          "reposts": 1,
+          "replies": 0,
+          "views": 32
+        },
+        {
+          "id": "2132495793244229947",
+          "created_at": "2026-12-14T15:19:51.000Z",
+          "author": "ArcTokenScan",
+          "author_followers": 354,
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 3
+          "views": 39
         },
         {
-          "id": "2132497418134360458",
-          "created_at": "2026-12-14T15:26:19.000Z",
-          "author": "angelv369",
-          "author_followers": 27,
+          "id": "2132495692937748895",
+          "created_at": "2026-12-14T15:19:27.000Z",
+          "author": "0xtha1",
+          "author_followers": 104,
+          "likes": 2,
+          "reposts": 1,
+          "replies": 0,
+          "views": 99
+        },
+        {
+          "id": "2132495256708932006",
+          "created_at": "2026-12-14T15:17:43.000Z",
+          "author": "cryptoispoetry",
+          "author_followers": 687,
+          "likes": 0,
+          "reposts": 1,
+          "replies": 0,
+          "views": 1
+        },
+        {
+          "id": "2132494491361714443",
+          "created_at": "2026-12-14T15:14:41.000Z",
+          "author": "cryptoispoetry",
+          "author_followers": 687,
+          "likes": 0,
+          "reposts": 9,
+          "replies": 0,
+          "views": 2
+        },
+        {
+          "id": "2132493878292816184",
+          "created_at": "2026-12-14T15:12:15.000Z",
+          "author": "AlphaApingrules",
+          "author_followers": 49,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 156
+        },
+        {
+          "id": "2132492665589469317",
+          "created_at": "2026-12-14T15:07:25.000Z",
+          "author": "Uty_praiz",
+          "author_followers": 1065,
+          "likes": 0,
+          "reposts": 9,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132492269060243818",
+          "created_at": "2026-12-14T15:05:51.000Z",
+          "author": "signalcalls",
+          "author_followers": 2523,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 131
+        },
+        {
+          "id": "2132486720126169452",
+          "created_at": "2026-12-14T14:43:48.000Z",
+          "author": "mrjberlin",
+          "author_followers": 14841,
           "likes": 0,
           "reposts": 1,
           "replies": 0,
           "views": 0
         },
         {
-          "id": "2132488521440964715",
-          "created_at": "2026-12-14T14:50:57.000Z",
-          "author": "allen_walk98446",
-          "author_followers": 208,
+          "id": "2132486697577308365",
+          "created_at": "2026-12-14T14:43:43.000Z",
+          "author": "mrjberlin",
+          "author_followers": 14841,
+          "likes": 1,
+          "reposts": 1,
+          "replies": 1,
+          "views": 160
+        },
+        {
+          "id": "2132483159355019316",
+          "created_at": "2026-12-14T14:29:39.000Z",
+          "author": "Blockventis",
+          "author_followers": 381,
+          "likes": 0,
+          "reposts": 9,
+          "replies": 0,
+          "views": 1
+        },
+        {
+          "id": "2132480668806590598",
+          "created_at": "2026-12-14T14:19:45.000Z",
+          "author": "Cibs_eth1",
+          "author_followers": 582,
+          "likes": 0,
+          "reposts": 1,
+          "replies": 0,
+          "views": 4
+        },
+        {
+          "id": "2132479242894184902",
+          "created_at": "2026-12-14T14:14:05.000Z",
+          "author": "rektflak",
+          "author_followers": 476,
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 3
+          "views": 8
+        },
+        {
+          "id": "2132479027893928188",
+          "created_at": "2026-12-14T14:13:14.000Z",
+          "author": "Vee_of_web3",
+          "author_followers": 73,
+          "likes": 0,
+          "reposts": 9,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132478240509849784",
+          "created_at": "2026-12-14T14:10:06.000Z",
+          "author": "Solwhale1000X",
+          "author_followers": 7894,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 76
+        },
+        {
+          "id": "2132478154006487383",
+          "created_at": "2026-12-14T14:09:46.000Z",
+          "author": "Solwhale1000X",
+          "author_followers": 7894,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 70
+        },
+        {
+          "id": "2132477612861587966",
+          "created_at": "2026-12-14T14:07:37.000Z",
+          "author": "Solwhale1000X",
+          "author_followers": 7894,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 64
+        },
+        {
+          "id": "2132477577939804344",
+          "created_at": "2026-12-14T14:07:28.000Z",
+          "author": "TylerMystical",
+          "author_followers": 211,
+          "likes": 0,
+          "reposts": 9,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132477418120352164",
+          "created_at": "2026-12-14T14:06:50.000Z",
+          "author": "Solwhale1000X",
+          "author_followers": 7894,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 57
+        },
+        {
+          "id": "2132475505127604227",
+          "created_at": "2026-12-14T13:59:14.000Z",
+          "author": "monky_sol0",
+          "author_followers": 2359,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 51
         }
       ],
-      "ticker_checked_at": "2026-12-14T16:16:40Z"
+      "ca_query": "7nNyXs3zwEPz8fHTNLRX3WuqpriufvSd4caBmyfTpump",
+      "ca_results": 25
+    },
+    "CFNunHXyEyAMn5VBHfgh4iUuePCdeuCc2rTG8Ppopump": {
+      "symbol": "POLYBEAR",
+      "query": "CFNunHXyEyAMn5VBHfgh4iUuePCdeuCc2rTG8Ppopump",
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 6,
+      "posts": [
+        {
+          "id": "2132505393733722465",
+          "created_at": "2026-12-14T15:58:00.000Z",
+          "author": "RithGun",
+          "author_followers": 569,
+          "likes": 4,
+          "reposts": 3,
+          "replies": 0,
+          "views": 90
+        },
+        {
+          "id": "2132496471823892699",
+          "created_at": "2026-12-14T15:22:33.000Z",
+          "author": "1000XEARLYGEMS",
+          "author_followers": 1013,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 445
+        },
+        {
+          "id": "2132489388965937285",
+          "created_at": "2026-12-14T14:54:24.000Z",
+          "author": "justinxdai",
+          "author_followers": 1359,
+          "likes": 0,
+          "reposts": 1,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132485269844631612",
+          "created_at": "2026-12-14T14:38:02.000Z",
+          "author": "IvanT1111",
+          "author_followers": 554,
+          "likes": 3,
+          "reposts": 1,
+          "replies": 0,
+          "views": 29
+        },
+        {
+          "id": "2132456394381025346",
+          "created_at": "2026-12-14T12:43:18.000Z",
+          "author": "StarAlphasBot",
+          "author_followers": 113,
+          "likes": 1,
+          "reposts": 0,
+          "replies": 0,
+          "views": 1
+        },
+        {
+          "id": "2132453052686962777",
+          "created_at": "2026-12-14T12:30:01.000Z",
+          "author": "coinbazooka",
+          "author_followers": 2028,
+          "likes": 2,
+          "reposts": 0,
+          "replies": 1,
+          "views": 575
+        }
+      ],
+      "ca_query": "CFNunHXyEyAMn5VBHfgh4iUuePCdeuCc2rTG8Ppopump",
+      "ca_results": 6
+    },
+    "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump": {
+      "symbol": "FIONA",
+      "query": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 2,
+      "posts": [
+        {
+          "id": "2132503689554206930",
+          "created_at": "2026-12-14T15:51:14.000Z",
+          "author": "ALPHAINSIGHTSH",
+          "author_followers": 645,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 0
+        },
+        {
+          "id": "2132484301639876890",
+          "created_at": "2026-12-14T14:34:11.000Z",
+          "author": "PiriAgent",
+          "author_followers": 1293,
+          "likes": 2,
+          "reposts": 2,
+          "replies": 0,
+          "views": 72
+        }
+      ],
+      "ca_query": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+      "ca_results": 2
     },
     "4TyZGqRLG3VcHTGMcLBoPUmqYitMVojXinAmkL8xpump": {
       "symbol": "testicle",
       "query": "4TyZGqRLG3VcHTGMcLBoPUmqYitMVojXinAmkL8xpump",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 16,
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 15,
       "posts": [
         {
           "id": "2132512670158889165",
@@ -1014,7 +2559,7 @@
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 9
+          "views": 12
         },
         {
           "id": "2132511498723373541",
@@ -1034,23 +2579,23 @@
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 2
+          "views": 3
         },
         {
           "id": "2132500622976925946",
           "created_at": "2026-12-14T15:39:03.000Z",
           "author": "JohnGoblin8989",
-          "author_followers": 290,
+          "author_followers": 291,
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 15
+          "views": 18
         },
         {
           "id": "2132496101341036790",
           "created_at": "2026-12-14T15:21:05.000Z",
           "author": "JohnGoblin8989",
-          "author_followers": 290,
+          "author_followers": 291,
           "likes": 1,
           "reposts": 1,
           "replies": 1,
@@ -1060,7 +2605,7 @@
           "id": "2132494039358275932",
           "created_at": "2026-12-14T15:12:53.000Z",
           "author": "JohnGoblin8989",
-          "author_followers": 290,
+          "author_followers": 291,
           "likes": 1,
           "reposts": 0,
           "replies": 0,
@@ -1094,7 +2639,7 @@
           "likes": 2,
           "reposts": 0,
           "replies": 0,
-          "views": 36
+          "views": 41
         },
         {
           "id": "2132471046611615914",
@@ -1114,7 +2659,7 @@
           "likes": 0,
           "reposts": 0,
           "replies": 1,
-          "views": 302
+          "views": 303
         },
         {
           "id": "2132469020314251275",
@@ -1124,7 +2669,7 @@
           "likes": 4,
           "reposts": 1,
           "replies": 3,
-          "views": 725
+          "views": 734
         },
         {
           "id": "2132443144486576475",
@@ -1141,10 +2686,10 @@
           "created_at": "2026-12-14T11:40:20.000Z",
           "author": "SolCommunityy",
           "author_followers": 92839,
-          "likes": 25,
+          "likes": 26,
           "reposts": 5,
           "replies": 5,
-          "views": 1741
+          "views": 1822
         },
         {
           "id": "2132435439017484570",
@@ -1155,1052 +2700,27 @@
           "reposts": 0,
           "replies": 0,
           "views": 2
-        },
-        {
-          "id": "2132433455963078850",
-          "created_at": "2026-12-14T11:12:09.000Z",
-          "author": "eth_Dos_",
-          "author_followers": 683,
-          "likes": 0,
-          "reposts": 5,
-          "replies": 0,
-          "views": 0
         }
       ],
       "ca_query": "4TyZGqRLG3VcHTGMcLBoPUmqYitMVojXinAmkL8xpump",
-      "ca_results": 16
-    },
-    "5yRkPBvmENw8xZ8ckW2PhTsc4i9PDq1Qn9cwMJksETCH": {
-      "symbol": "ORDILINK",
-      "query": "5yRkPBvmENw8xZ8ckW2PhTsc4i9PDq1Qn9cwMJksETCH",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 25,
-      "posts": [
-        {
-          "id": "2132517023511204062",
-          "created_at": "2026-12-14T16:44:13.000Z",
-          "author": "DuyndamJoo71228",
-          "author_followers": 374,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 1
-        },
-        {
-          "id": "2132515740372680993",
-          "created_at": "2026-12-14T16:39:07.000Z",
-          "author": "diddyfiredme",
-          "author_followers": 1568,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 2
-        },
-        {
-          "id": "2132515308191748399",
-          "created_at": "2026-12-14T16:37:24.000Z",
-          "author": "DuyndamJoo71228",
-          "author_followers": 374,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 5
-        },
-        {
-          "id": "2132515082118840486",
-          "created_at": "2026-12-14T16:36:30.000Z",
-          "author": "DuyndamJoo71228",
-          "author_followers": 374,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 10
-        },
-        {
-          "id": "2132510687238693154",
-          "created_at": "2026-12-14T16:19:02.000Z",
-          "author": "DuyndamJoo71228",
-          "author_followers": 374,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 1,
-          "views": 12
-        },
-        {
-          "id": "2132509712986038673",
-          "created_at": "2026-12-14T16:15:10.000Z",
-          "author": "DuyndamJoo71228",
-          "author_followers": 374,
-          "likes": 2,
-          "reposts": 0,
-          "replies": 3,
-          "views": 28
-        },
-        {
-          "id": "2132509654022250714",
-          "created_at": "2026-12-14T16:14:56.000Z",
-          "author": "DuyndamJoo71228",
-          "author_followers": 374,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 16
-        },
-        {
-          "id": "2132509621327745493",
-          "created_at": "2026-12-14T16:14:48.000Z",
-          "author": "DuyndamJoo71228",
-          "author_followers": 374,
-          "likes": 0,
-          "reposts": 1,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132509598766485735",
-          "created_at": "2026-12-14T16:14:43.000Z",
-          "author": "DuyndamJoo71228",
-          "author_followers": 374,
-          "likes": 1,
-          "reposts": 1,
-          "replies": 1,
-          "views": 26
-        },
-        {
-          "id": "2132509553002418350",
-          "created_at": "2026-12-14T16:14:32.000Z",
-          "author": "DuyndamJoo71228",
-          "author_followers": 374,
-          "likes": 0,
-          "reposts": 1,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132509310085423350",
-          "created_at": "2026-12-14T16:13:34.000Z",
-          "author": "DuyndamJoo71228",
-          "author_followers": 374,
-          "likes": 5,
-          "reposts": 1,
-          "replies": 4,
-          "views": 39
-        },
-        {
-          "id": "2132508840847675773",
-          "created_at": "2026-12-14T16:11:42.000Z",
-          "author": "diddyfiredme",
-          "author_followers": 1568,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 1,
-          "views": 62
-        },
-        {
-          "id": "2132507940686832002",
-          "created_at": "2026-12-14T16:08:07.000Z",
-          "author": "DuyndamJoo71228",
-          "author_followers": 374,
-          "likes": 0,
-          "reposts": 2,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132504709080785094",
-          "created_at": "2026-12-14T15:55:17.000Z",
-          "author": "JHONROMDANI",
-          "author_followers": 5,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132500066065662193",
-          "created_at": "2026-12-14T15:36:50.000Z",
-          "author": "Uty_praiz",
-          "author_followers": 1065,
-          "likes": 0,
-          "reposts": 13,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132498818965127373",
-          "created_at": "2026-12-14T15:31:53.000Z",
-          "author": "EinsteinYipie",
-          "author_followers": 57367,
-          "likes": 10,
-          "reposts": 0,
-          "replies": 4,
-          "views": 2341
-        },
-        {
-          "id": "2132498712907927715",
-          "created_at": "2026-12-14T15:31:27.000Z",
-          "author": "MinhTranQuang10",
-          "author_followers": 5138,
-          "likes": 0,
-          "reposts": 3,
-          "replies": 0,
-          "views": 54
-        },
-        {
-          "id": "2132496128411111718",
-          "created_at": "2026-12-14T15:21:11.000Z",
-          "author": "Alex72092496",
-          "author_followers": 456,
-          "likes": 0,
-          "reposts": 2,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132495829726285935",
-          "created_at": "2026-12-14T15:20:00.000Z",
-          "author": "TechTerminalx",
-          "author_followers": 1957,
-          "likes": 7,
-          "reposts": 2,
-          "replies": 1,
-          "views": 516
-        },
-        {
-          "id": "2132494394359984535",
-          "created_at": "2026-12-14T15:14:18.000Z",
-          "author": "DuyndamJoo71228",
-          "author_followers": 374,
-          "likes": 2,
-          "reposts": 0,
-          "replies": 3,
-          "views": 40
-        },
-        {
-          "id": "2132494272905490522",
-          "created_at": "2026-12-14T15:13:49.000Z",
-          "author": "telltalesdev",
-          "author_followers": 147,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 60
-        },
-        {
-          "id": "2132493878292816184",
-          "created_at": "2026-12-14T15:12:15.000Z",
-          "author": "AlphaApingrules",
-          "author_followers": 48,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 139
-        },
-        {
-          "id": "2132493449706328205",
-          "created_at": "2026-12-14T15:10:32.000Z",
-          "author": "AceDaRogue",
-          "author_followers": 826,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 1,
-          "views": 111
-        },
-        {
-          "id": "2132493080062554566",
-          "created_at": "2026-12-14T15:09:04.000Z",
-          "author": "MinhTranQuang10",
-          "author_followers": 5138,
-          "likes": 0,
-          "reposts": 13,
-          "replies": 0,
-          "views": 52
-        },
-        {
-          "id": "2132492152852582759",
-          "created_at": "2026-12-14T15:05:23.000Z",
-          "author": "K_L_M",
-          "author_followers": 968,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 42
-        }
-      ],
-      "ca_query": "5yRkPBvmENw8xZ8ckW2PhTsc4i9PDq1Qn9cwMJksETCH",
-      "ca_results": 25
-    },
-    "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump": {
-      "symbol": "WEIGHTS",
-      "query": "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 25,
-      "posts": [
-        {
-          "id": "2132517356794753025",
-          "created_at": "2026-12-14T16:45:32.000Z",
-          "author": "helloowitsme_",
-          "author_followers": 2662,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 6
-        },
-        {
-          "id": "2132515282665275821",
-          "created_at": "2026-12-14T16:37:18.000Z",
-          "author": "SaulDeFi_",
-          "author_followers": 3802,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 12
-        },
-        {
-          "id": "2132514633131188343",
-          "created_at": "2026-12-14T16:34:43.000Z",
-          "author": "donotdig",
-          "author_followers": 11,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132513845667410103",
-          "created_at": "2026-12-14T16:31:35.000Z",
-          "author": "ShantiRamkhala1",
-          "author_followers": 628,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 1,
-          "views": 33
-        },
-        {
-          "id": "2132513656919515411",
-          "created_at": "2026-12-14T16:30:50.000Z",
-          "author": "blushxoll59",
-          "author_followers": 5,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132509623324487888",
-          "created_at": "2026-12-14T16:14:48.000Z",
-          "author": "calchng",
-          "author_followers": 1878,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 1,
-          "views": 73
-        },
-        {
-          "id": "2132509196457595153",
-          "created_at": "2026-12-14T16:13:07.000Z",
-          "author": "supadupahii",
-          "author_followers": 493,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 3
-        },
-        {
-          "id": "2132509039061844332",
-          "created_at": "2026-12-14T16:12:29.000Z",
-          "author": "MrChappelleBets",
-          "author_followers": 183,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 2
-        },
-        {
-          "id": "2132508923538342392",
-          "created_at": "2026-12-14T16:12:02.000Z",
-          "author": "PogaiTron",
-          "author_followers": 21886,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 122
-        },
-        {
-          "id": "2132506839988289937",
-          "created_at": "2026-12-14T16:03:45.000Z",
-          "author": "Legend_Britney",
-          "author_followers": 2556,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 538
-        },
-        {
-          "id": "2132504914777846115",
-          "created_at": "2026-12-14T15:56:06.000Z",
-          "author": "WadeDeFi_",
-          "author_followers": 3572,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 33
-        },
-        {
-          "id": "2132504101649035759",
-          "created_at": "2026-12-14T15:52:52.000Z",
-          "author": "mydongo",
-          "author_followers": 7187,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 62
-        },
-        {
-          "id": "2132503717551255777",
-          "created_at": "2026-12-14T15:51:20.000Z",
-          "author": "SOL_ETH_TRADER",
-          "author_followers": 10146,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 3
-        },
-        {
-          "id": "2132502714022031598",
-          "created_at": "2026-12-14T15:47:21.000Z",
-          "author": "LexyieWeb3",
-          "author_followers": 43622,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 10
-        },
-        {
-          "id": "2132502712629498272",
-          "created_at": "2026-12-14T15:47:21.000Z",
-          "author": "SOL_ETH_TRADER",
-          "author_followers": 10146,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 20
-        },
-        {
-          "id": "2132498236783182313",
-          "created_at": "2026-12-14T15:29:34.000Z",
-          "author": "Kelfin97",
-          "author_followers": 333,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 37
-        },
-        {
-          "id": "2132497824818266187",
-          "created_at": "2026-12-14T15:27:55.000Z",
-          "author": "Uty_praiz",
-          "author_followers": 1065,
-          "likes": 0,
-          "reposts": 10,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132494204089651267",
-          "created_at": "2026-12-14T15:13:32.000Z",
-          "author": "Uty_praiz",
-          "author_followers": 1065,
-          "likes": 0,
-          "reposts": 11,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132493878292816184",
-          "created_at": "2026-12-14T15:12:15.000Z",
-          "author": "AlphaApingrules",
-          "author_followers": 48,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 139
-        },
-        {
-          "id": "2132493774630658158",
-          "created_at": "2026-12-14T15:11:50.000Z",
-          "author": "QtarEVM",
-          "author_followers": 110990,
-          "likes": 8,
-          "reposts": 3,
-          "replies": 5,
-          "views": 221
-        },
-        {
-          "id": "2132493611556065294",
-          "created_at": "2026-12-14T15:11:11.000Z",
-          "author": "dan_bau_viet",
-          "author_followers": 2518,
-          "likes": 0,
-          "reposts": 4,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132493430177640592",
-          "created_at": "2026-12-14T15:10:28.000Z",
-          "author": "hikirami2",
-          "author_followers": 1855,
-          "likes": 0,
-          "reposts": 4,
-          "replies": 0,
-          "views": 5
-        },
-        {
-          "id": "2132493420664873170",
-          "created_at": "2026-12-14T15:10:25.000Z",
-          "author": "wualdron001",
-          "author_followers": 972,
-          "likes": 0,
-          "reposts": 4,
-          "replies": 0,
-          "views": 1
-        },
-        {
-          "id": "2132492104450691327",
-          "created_at": "2026-12-14T15:05:12.000Z",
-          "author": "calchng",
-          "author_followers": 1878,
-          "likes": 2,
-          "reposts": 0,
-          "replies": 2,
-          "views": 214
-        },
-        {
-          "id": "2132491991732613611",
-          "created_at": "2026-12-14T15:04:45.000Z",
-          "author": "aaaa2012",
-          "author_followers": 84,
-          "likes": 0,
-          "reposts": 2,
-          "replies": 0,
-          "views": 0
-        }
-      ],
-      "ca_query": "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump",
-      "ca_results": 25,
-      "ticker_query": "$WEIGHTS",
-      "ticker_raw_results": 25,
-      "ticker_results": 0,
-      "ticker_posts": [],
-      "ticker_checked_at": "2026-12-14T16:16:40Z"
-    },
-    "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump": {
-      "symbol": "FIONA",
-      "query": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 2,
-      "posts": [
-        {
-          "id": "2132503689554206930",
-          "created_at": "2026-12-14T15:51:14.000Z",
-          "author": "ALPHAINSIGHTSH",
-          "author_followers": 645,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132484301639876890",
-          "created_at": "2026-12-14T14:34:11.000Z",
-          "author": "PiriAgent",
-          "author_followers": 1291,
-          "likes": 2,
-          "reposts": 2,
-          "replies": 0,
-          "views": 65
-        }
-      ],
-      "ca_query": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
-      "ca_results": 2
-    },
-    "7nNyXs3zwEPz8fHTNLRX3WuqpriufvSd4caBmyfTpump": {
-      "symbol": "Pikku",
-      "query": "7nNyXs3zwEPz8fHTNLRX3WuqpriufvSd4caBmyfTpump",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 25,
-      "posts": [
-        {
-          "id": "2132510823167709690",
-          "created_at": "2026-12-14T16:19:35.000Z",
-          "author": "realtroxx",
-          "author_followers": 46,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 18
-        },
-        {
-          "id": "2132505691210326249",
-          "created_at": "2026-12-14T15:59:11.000Z",
-          "author": "Solwhale1000X",
-          "author_followers": 7894,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 23
-        },
-        {
-          "id": "2132505403540078703",
-          "created_at": "2026-12-14T15:58:02.000Z",
-          "author": "Solwhale1000X",
-          "author_followers": 7894,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 21
-        },
-        {
-          "id": "2132496093971669167",
-          "created_at": "2026-12-14T15:21:03.000Z",
-          "author": "Alphadropp",
-          "author_followers": 10918,
-          "likes": 0,
-          "reposts": 1,
-          "replies": 0,
-          "views": 31
-        },
-        {
-          "id": "2132495793244229947",
-          "created_at": "2026-12-14T15:19:51.000Z",
-          "author": "ArcTokenScan",
-          "author_followers": 354,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 39
-        },
-        {
-          "id": "2132495692937748895",
-          "created_at": "2026-12-14T15:19:27.000Z",
-          "author": "0xtha1",
-          "author_followers": 104,
-          "likes": 2,
-          "reposts": 1,
-          "replies": 0,
-          "views": 95
-        },
-        {
-          "id": "2132495256708932006",
-          "created_at": "2026-12-14T15:17:43.000Z",
-          "author": "cryptoispoetry",
-          "author_followers": 687,
-          "likes": 0,
-          "reposts": 1,
-          "replies": 0,
-          "views": 1
-        },
-        {
-          "id": "2132494491361714443",
-          "created_at": "2026-12-14T15:14:41.000Z",
-          "author": "cryptoispoetry",
-          "author_followers": 687,
-          "likes": 0,
-          "reposts": 8,
-          "replies": 0,
-          "views": 2
-        },
-        {
-          "id": "2132493878292816184",
-          "created_at": "2026-12-14T15:12:15.000Z",
-          "author": "AlphaApingrules",
-          "author_followers": 48,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 139
-        },
-        {
-          "id": "2132492665589469317",
-          "created_at": "2026-12-14T15:07:25.000Z",
-          "author": "Uty_praiz",
-          "author_followers": 1065,
-          "likes": 0,
-          "reposts": 8,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132492269060243818",
-          "created_at": "2026-12-14T15:05:51.000Z",
-          "author": "signalcalls",
-          "author_followers": 2523,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 118
-        },
-        {
-          "id": "2132486720126169452",
-          "created_at": "2026-12-14T14:43:48.000Z",
-          "author": "mrjberlin",
-          "author_followers": 14841,
-          "likes": 0,
-          "reposts": 1,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132486697577308365",
-          "created_at": "2026-12-14T14:43:43.000Z",
-          "author": "mrjberlin",
-          "author_followers": 14841,
-          "likes": 1,
-          "reposts": 1,
-          "replies": 1,
-          "views": 149
-        },
-        {
-          "id": "2132483159355019316",
-          "created_at": "2026-12-14T14:29:39.000Z",
-          "author": "Blockventis",
-          "author_followers": 381,
-          "likes": 0,
-          "reposts": 8,
-          "replies": 0,
-          "views": 1
-        },
-        {
-          "id": "2132480668806590598",
-          "created_at": "2026-12-14T14:19:45.000Z",
-          "author": "Cibs_eth1",
-          "author_followers": 582,
-          "likes": 0,
-          "reposts": 1,
-          "replies": 0,
-          "views": 4
-        },
-        {
-          "id": "2132479242894184902",
-          "created_at": "2026-12-14T14:14:05.000Z",
-          "author": "rektflak",
-          "author_followers": 476,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 8
-        },
-        {
-          "id": "2132479027893928188",
-          "created_at": "2026-12-14T14:13:14.000Z",
-          "author": "Vee_of_web3",
-          "author_followers": 73,
-          "likes": 0,
-          "reposts": 8,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132478240509849784",
-          "created_at": "2026-12-14T14:10:06.000Z",
-          "author": "Solwhale1000X",
-          "author_followers": 7894,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 75
-        },
-        {
-          "id": "2132478154006487383",
-          "created_at": "2026-12-14T14:09:46.000Z",
-          "author": "Solwhale1000X",
-          "author_followers": 7894,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 69
-        },
-        {
-          "id": "2132477612861587966",
-          "created_at": "2026-12-14T14:07:37.000Z",
-          "author": "Solwhale1000X",
-          "author_followers": 7894,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 62
-        },
-        {
-          "id": "2132477577939804344",
-          "created_at": "2026-12-14T14:07:28.000Z",
-          "author": "TylerMystical",
-          "author_followers": 211,
-          "likes": 0,
-          "reposts": 8,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132477418120352164",
-          "created_at": "2026-12-14T14:06:50.000Z",
-          "author": "Solwhale1000X",
-          "author_followers": 7894,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 53
-        },
-        {
-          "id": "2132475505127604227",
-          "created_at": "2026-12-14T13:59:14.000Z",
-          "author": "monky_sol0",
-          "author_followers": 2359,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 49
-        },
-        {
-          "id": "2132475469161521278",
-          "created_at": "2026-12-14T13:59:05.000Z",
-          "author": "stanleybilfred",
-          "author_followers": 243,
-          "likes": 0,
-          "reposts": 8,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132475234859250110",
-          "created_at": "2026-12-14T13:58:10.000Z",
-          "author": "loudzxbt",
-          "author_followers": 1514,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 95
-        }
-      ],
-      "ca_query": "7nNyXs3zwEPz8fHTNLRX3WuqpriufvSd4caBmyfTpump",
-      "ca_results": 25
-    },
-    "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump": {
-      "symbol": "NIO",
-      "query": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 9,
-      "posts": [
-        {
-          "id": "2132504536736465132",
-          "created_at": "2026-12-14T15:54:36.000Z",
-          "author": "Martti087",
-          "author_followers": 199,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132502107651756102",
-          "created_at": "2026-12-14T15:44:57.000Z",
-          "author": "BAYSCUBA415",
-          "author_followers": 1177,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 7
-        },
-        {
-          "id": "2132493542165774806",
-          "created_at": "2026-12-14T15:10:54.000Z",
-          "author": "d_xelly",
-          "author_followers": 3791,
-          "likes": 0,
-          "reposts": 11,
-          "replies": 0,
-          "views": 7
-        },
-        {
-          "id": "2132484710286741733",
-          "created_at": "2026-12-14T14:35:49.000Z",
-          "author": "Wankzyyy2",
-          "author_followers": 1414,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132483476486344799",
-          "created_at": "2026-12-14T14:30:55.000Z",
-          "author": "Wankzyyy2",
-          "author_followers": 1414,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 22
-        },
-        {
-          "id": "2132478339264704856",
-          "created_at": "2026-12-14T14:10:30.000Z",
-          "author": "Wankzyyy2",
-          "author_followers": 1414,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 3
-        },
-        {
-          "id": "2132474214145982545",
-          "created_at": "2026-12-14T13:54:06.000Z",
-          "author": "ogmothy",
-          "author_followers": 761,
-          "likes": 0,
-          "reposts": 11,
-          "replies": 0,
-          "views": 5
-        },
-        {
-          "id": "2132449442657706095",
-          "created_at": "2026-12-14T12:15:40.000Z",
-          "author": "idofentanyl",
-          "author_followers": 5080,
-          "likes": 0,
-          "reposts": 11,
-          "replies": 0,
-          "views": 33
-        },
-        {
-          "id": "2132433811543605472",
-          "created_at": "2026-12-14T11:13:34.000Z",
-          "author": "Og_Blyat",
-          "author_followers": 6818,
-          "likes": 0,
-          "reposts": 11,
-          "replies": 0,
-          "views": 41
-        }
-      ],
-      "ca_query": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
-      "ca_results": 9
-    },
-    "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump": {
-      "symbol": "ACT",
-      "query": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 1,
-      "posts": [
-        {
-          "id": "2132503801202647049",
-          "created_at": "2026-12-14T15:51:40.000Z",
-          "author": "z66560",
-          "author_followers": 5,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 4
-        }
-      ],
-      "ca_query": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
-      "ca_results": 1
-    },
-    "EngayhhahJGPZ4mqbnDQtVRnhjjf1uoEmbpevBVFJdLM": {
-      "symbol": "chomik",
-      "query": "EngayhhahJGPZ4mqbnDQtVRnhjjf1uoEmbpevBVFJdLM",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 0,
-      "posts": [],
-      "ca_query": "EngayhhahJGPZ4mqbnDQtVRnhjjf1uoEmbpevBVFJdLM",
-      "ca_results": 0,
-      "ticker_query": "$chomik",
-      "ticker_raw_results": 25,
-      "ticker_results": 4,
-      "ticker_posts": [
-        {
-          "id": "2132509460832899282",
-          "created_at": "2026-12-14T16:14:10.000Z",
-          "author": "0xLemonzz",
-          "author_followers": 52,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 2
-        },
-        {
-          "id": "2132508951510217086",
-          "created_at": "2026-12-14T16:12:08.000Z",
-          "author": "0xLemonzz",
-          "author_followers": 52,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 1
-        },
-        {
-          "id": "2132508754545627149",
-          "created_at": "2026-12-14T16:11:21.000Z",
-          "author": "0xLemonzz",
-          "author_followers": 52,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 1
-        },
-        {
-          "id": "2132508732948910226",
-          "created_at": "2026-12-14T16:11:16.000Z",
-          "author": "Mrk_online",
-          "author_followers": 1906,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 2
-        }
-      ],
-      "ticker_checked_at": "2026-12-14T16:16:40Z"
-    },
-    "DyidQqHQvWv9r76bWY7H11uB5qnDE7GyDT7Hq1QCpump": {
-      "symbol": "CATS",
-      "query": "DyidQqHQvWv9r76bWY7H11uB5qnDE7GyDT7Hq1QCpump",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 2,
-      "posts": [
-        {
-          "id": "2132477630045618626",
-          "created_at": "2026-12-14T14:07:41.000Z",
-          "author": "magliacan441533",
-          "author_followers": 51,
-          "likes": 0,
-          "reposts": 1,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132477549250781407",
-          "created_at": "2026-12-14T14:07:21.000Z",
-          "author": "magliacan441533",
-          "author_followers": 51,
-          "likes": 11,
-          "reposts": 1,
-          "replies": 1,
-          "views": 261
-        }
-      ],
-      "ca_query": "DyidQqHQvWv9r76bWY7H11uB5qnDE7GyDT7Hq1QCpump",
-      "ca_results": 2,
-      "ticker_query": "$CATS",
-      "ticker_raw_results": 25,
-      "ticker_results": 0,
-      "ticker_posts": [],
-      "ticker_checked_at": "2026-12-14T16:16:40Z"
+      "ca_results": 15
     },
     "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU": {
       "symbol": "TA",
       "query": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 13,
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 14,
       "posts": [
+        {
+          "id": "2132520008324665454",
+          "created_at": "2026-12-14T16:56:04.000Z",
+          "author": "clairaworld",
+          "author_followers": 1918,
+          "likes": 0,
+          "reposts": 0,
+          "replies": 0,
+          "views": 5
+        },
         {
           "id": "2132510110333485342",
           "created_at": "2026-12-14T16:16:45.000Z",
@@ -2209,7 +2729,7 @@
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 8
+          "views": 15
         },
         {
           "id": "2132507132159578121",
@@ -2279,27 +2799,27 @@
           "likes": 1,
           "reposts": 0,
           "replies": 0,
-          "views": 17
+          "views": 19
         },
         {
           "id": "2132494932334252097",
           "created_at": "2026-12-14T15:16:26.000Z",
           "author": "ALPHA_TRADER_1",
-          "author_followers": 17338,
+          "author_followers": 17337,
           "likes": 2,
           "reposts": 0,
           "replies": 0,
-          "views": 221
+          "views": 234
         },
         {
           "id": "2132494729166336067",
           "created_at": "2026-12-14T15:15:37.000Z",
           "author": "ALPHA_TRADER_1",
-          "author_followers": 17338,
+          "author_followers": 17337,
           "likes": 2,
           "reposts": 0,
           "replies": 0,
-          "views": 319
+          "views": 339
         },
         {
           "id": "2132480451373846590",
@@ -2329,88 +2849,48 @@
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 162
+          "views": 164
         }
       ],
       "ca_query": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
-      "ca_results": 13
+      "ca_results": 14
     },
-    "CFNunHXyEyAMn5VBHfgh4iUuePCdeuCc2rTG8Ppopump": {
-      "symbol": "POLYBEAR",
-      "query": "CFNunHXyEyAMn5VBHfgh4iUuePCdeuCc2rTG8Ppopump",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 6,
+    "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump": {
+      "symbol": "ACT",
+      "query": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 1,
       "posts": [
         {
-          "id": "2132505393733722465",
-          "created_at": "2026-12-14T15:58:00.000Z",
-          "author": "RithGun",
-          "author_followers": 569,
-          "likes": 3,
-          "reposts": 2,
-          "replies": 0,
-          "views": 65
-        },
-        {
-          "id": "2132496471823892699",
-          "created_at": "2026-12-14T15:22:33.000Z",
-          "author": "1000XEARLYGEMS",
-          "author_followers": 1013,
+          "id": "2132503801202647049",
+          "created_at": "2026-12-14T15:51:40.000Z",
+          "author": "z66560",
+          "author_followers": 5,
           "likes": 0,
           "reposts": 0,
           "replies": 0,
-          "views": 445
-        },
-        {
-          "id": "2132489388965937285",
-          "created_at": "2026-12-14T14:54:24.000Z",
-          "author": "justinxdai",
-          "author_followers": 1359,
-          "likes": 0,
-          "reposts": 1,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132485269844631612",
-          "created_at": "2026-12-14T14:38:02.000Z",
-          "author": "IvanT1111",
-          "author_followers": 554,
-          "likes": 3,
-          "reposts": 1,
-          "replies": 0,
-          "views": 29
-        },
-        {
-          "id": "2132456394381025346",
-          "created_at": "2026-12-14T12:43:18.000Z",
-          "author": "StarAlphasBot",
-          "author_followers": 113,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 1
-        },
-        {
-          "id": "2132453052686962777",
-          "created_at": "2026-12-14T12:30:01.000Z",
-          "author": "coinbazooka",
-          "author_followers": 2028,
-          "likes": 2,
-          "reposts": 0,
-          "replies": 1,
-          "views": 570
+          "views": 4
         }
       ],
-      "ca_query": "CFNunHXyEyAMn5VBHfgh4iUuePCdeuCc2rTG8Ppopump",
-      "ca_results": 6
+      "ca_query": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+      "ca_results": 1
     },
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
       "symbol": "VINE",
       "query": "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 11,
+      "checked_at": "2026-12-14T17:14:57Z",
+      "results": 12,
       "posts": [
+        {
+          "id": "2132522182316281978",
+          "created_at": "2026-12-14T17:04:43.000Z",
+          "author": "RomanOrteg32960",
+          "author_followers": 182,
+          "likes": 0,
+          "reposts": 2,
+          "replies": 0,
+          "views": 1
+        },
         {
           "id": "2132515087814398114",
           "created_at": "2026-12-14T16:36:31.000Z",
@@ -2425,7 +2905,7 @@
           "id": "2132514720657617117",
           "created_at": "2026-12-14T16:35:04.000Z",
           "author": "kurdishvine",
-          "author_followers": 109,
+          "author_followers": 110,
           "likes": 0,
           "reposts": 1,
           "replies": 0,
@@ -2437,7 +2917,7 @@
           "author": "TervSenca",
           "author_followers": 71,
           "likes": 0,
-          "reposts": 1,
+          "reposts": 2,
           "replies": 0,
           "views": 0
         },
@@ -2446,10 +2926,10 @@
           "created_at": "2026-12-14T15:23:30.000Z",
           "author": "arrakis420",
           "author_followers": 941,
-          "likes": 11,
-          "reposts": 1,
+          "likes": 14,
+          "reposts": 2,
           "replies": 0,
-          "views": 75
+          "views": 140
         },
         {
           "id": "2132494121692471755",
@@ -2479,7 +2959,7 @@
           "likes": 3,
           "reposts": 0,
           "replies": 1,
-          "views": 28
+          "views": 30
         },
         {
           "id": "2132479313928696134",
@@ -2506,10 +2986,10 @@
           "created_at": "2026-12-14T12:34:44.000Z",
           "author": "stupidlabia",
           "author_followers": 9665,
-          "likes": 21,
+          "likes": 22,
           "reposts": 3,
-          "replies": 5,
-          "views": 322
+          "replies": 6,
+          "views": 329
         },
         {
           "id": "2132448671732248909",
@@ -2523,357 +3003,7 @@
         }
       ],
       "ca_query": "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump",
-      "ca_results": 11
-    },
-    "uHMWNFjUNxbPy1q43WrdbzygmJwdeh6AiQm1NKdxPAY": {
-      "symbol": "PAYDAY",
-      "query": "uHMWNFjUNxbPy1q43WrdbzygmJwdeh6AiQm1NKdxPAY",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 8,
-      "posts": [
-        {
-          "id": "2132510803467149552",
-          "created_at": "2026-12-14T16:19:30.000Z",
-          "author": "ALPHA_TRADER_1",
-          "author_followers": 17338,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 172
-        },
-        {
-          "id": "2132509743809769701",
-          "created_at": "2026-12-14T16:15:17.000Z",
-          "author": "Vance_Trades",
-          "author_followers": 686,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 8
-        },
-        {
-          "id": "2132509620723662941",
-          "created_at": "2026-12-14T16:14:48.000Z",
-          "author": "Vance_Trades",
-          "author_followers": 686,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 13
-        },
-        {
-          "id": "2132509161095303200",
-          "created_at": "2026-12-14T16:12:58.000Z",
-          "author": "ALPHA_TRADER_1",
-          "author_followers": 17338,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 265
-        },
-        {
-          "id": "2132507829223178262",
-          "created_at": "2026-12-14T16:07:41.000Z",
-          "author": "Klope_1",
-          "author_followers": 3258,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 31
-        },
-        {
-          "id": "2132507646544515075",
-          "created_at": "2026-12-14T16:06:57.000Z",
-          "author": "Klope_1",
-          "author_followers": 3258,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 52
-        },
-        {
-          "id": "2132505499501478342",
-          "created_at": "2026-12-14T15:58:25.000Z",
-          "author": "Meme_sol0001",
-          "author_followers": 9125,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 71
-        },
-        {
-          "id": "2132505153798586670",
-          "created_at": "2026-12-14T15:57:03.000Z",
-          "author": "Meme_sol0001",
-          "author_followers": 9125,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 100
-        }
-      ],
-      "ca_query": "uHMWNFjUNxbPy1q43WrdbzygmJwdeh6AiQm1NKdxPAY",
-      "ca_results": 8
-    },
-    "Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH": {
-      "symbol": "BDOG",
-      "query": "Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH",
-      "checked_at": "2026-12-14T16:46:53Z",
-      "results": 25,
-      "posts": [
-        {
-          "id": "2132517438940229922",
-          "created_at": "2026-12-14T16:45:52.000Z",
-          "author": "Ross_Onchain",
-          "author_followers": 4269,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 1
-        },
-        {
-          "id": "2132517184085823805",
-          "created_at": "2026-12-14T16:44:51.000Z",
-          "author": "BOSS_XXALOP",
-          "author_followers": 12,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 4
-        },
-        {
-          "id": "2132517059791614204",
-          "created_at": "2026-12-14T16:44:21.000Z",
-          "author": "helloowitsme_",
-          "author_followers": 2662,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 16
-        },
-        {
-          "id": "2132516973204648302",
-          "created_at": "2026-12-14T16:44:01.000Z",
-          "author": "orenjiweb3",
-          "author_followers": 20784,
-          "likes": 4,
-          "reposts": 0,
-          "replies": 2,
-          "views": 208
-        },
-        {
-          "id": "2132516774499541064",
-          "created_at": "2026-12-14T16:43:13.000Z",
-          "author": "orenjiweb3",
-          "author_followers": 20784,
-          "likes": 2,
-          "reposts": 0,
-          "replies": 0,
-          "views": 63
-        },
-        {
-          "id": "2132516741150331234",
-          "created_at": "2026-12-14T16:43:05.000Z",
-          "author": "WadeDeFi_",
-          "author_followers": 3572,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 8
-        },
-        {
-          "id": "2132515631870492699",
-          "created_at": "2026-12-14T16:38:41.000Z",
-          "author": "Solwhale1000X",
-          "author_followers": 7894,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 26
-        },
-        {
-          "id": "2132515528220479978",
-          "created_at": "2026-12-14T16:38:16.000Z",
-          "author": "solid_callZ",
-          "author_followers": 132,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 2
-        },
-        {
-          "id": "2132515526903775240",
-          "created_at": "2026-12-14T16:38:16.000Z",
-          "author": "Solwhale1000X",
-          "author_followers": 7894,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 22
-        },
-        {
-          "id": "2132515387136766257",
-          "created_at": "2026-12-14T16:37:43.000Z",
-          "author": "solid_callZ",
-          "author_followers": 132,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 4
-        },
-        {
-          "id": "2132515212209078487",
-          "created_at": "2026-12-14T16:37:01.000Z",
-          "author": "solid_callZ",
-          "author_followers": 132,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 4
-        },
-        {
-          "id": "2132515088263180576",
-          "created_at": "2026-12-14T16:36:31.000Z",
-          "author": "solid_callZ",
-          "author_followers": 132,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 5
-        },
-        {
-          "id": "2132514972244512874",
-          "created_at": "2026-12-14T16:36:04.000Z",
-          "author": "solid_callZ",
-          "author_followers": 132,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 6
-        },
-        {
-          "id": "2132514592198975609",
-          "created_at": "2026-12-14T16:34:33.000Z",
-          "author": "ClayAlphaX",
-          "author_followers": 3779,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 25
-        },
-        {
-          "id": "2132513955818217822",
-          "created_at": "2026-12-14T16:32:01.000Z",
-          "author": "MuskEraAlpnpw",
-          "author_followers": 1040,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 27
-        },
-        {
-          "id": "2132513838784266694",
-          "created_at": "2026-12-14T16:31:34.000Z",
-          "author": "solid_callZ",
-          "author_followers": 132,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 11
-        },
-        {
-          "id": "2132513640058073347",
-          "created_at": "2026-12-14T16:30:46.000Z",
-          "author": "solid_callZ",
-          "author_followers": 132,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 7
-        },
-        {
-          "id": "2132513572630782343",
-          "created_at": "2026-12-14T16:30:30.000Z",
-          "author": "Crowzzz223298",
-          "author_followers": 184,
-          "likes": 5,
-          "reposts": 0,
-          "replies": 2,
-          "views": 115
-        },
-        {
-          "id": "2132513382456598750",
-          "created_at": "2026-12-14T16:29:45.000Z",
-          "author": "solid_callZ",
-          "author_followers": 132,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 5
-        },
-        {
-          "id": "2132513165686591826",
-          "created_at": "2026-12-14T16:28:53.000Z",
-          "author": "solid_callZ",
-          "author_followers": 132,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 4
-        },
-        {
-          "id": "2132512976368283677",
-          "created_at": "2026-12-14T16:28:08.000Z",
-          "author": "solid_callZ",
-          "author_followers": 132,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 4
-        },
-        {
-          "id": "2132512816296849456",
-          "created_at": "2026-12-14T16:27:30.000Z",
-          "author": "Masters01P",
-          "author_followers": 197,
-          "likes": 0,
-          "reposts": 1,
-          "replies": 0,
-          "views": 0
-        },
-        {
-          "id": "2132512772822867987",
-          "created_at": "2026-12-14T16:27:19.000Z",
-          "author": "solid_callZ",
-          "author_followers": 132,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 4
-        },
-        {
-          "id": "2132512677704736790",
-          "created_at": "2026-12-14T16:26:57.000Z",
-          "author": "qz_stev",
-          "author_followers": 976,
-          "likes": 1,
-          "reposts": 0,
-          "replies": 0,
-          "views": 21
-        },
-        {
-          "id": "2132512520023756883",
-          "created_at": "2026-12-14T16:26:19.000Z",
-          "author": "solid_callZ",
-          "author_followers": 132,
-          "likes": 0,
-          "reposts": 0,
-          "replies": 0,
-          "views": 4
-        }
-      ],
-      "ca_query": "Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH",
-      "ca_results": 25
+      "ca_results": 12
     },
     "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump": {
       "symbol": "DCTY",
