@@ -1,0 +1,77 @@
+{
+ "updated_at": "2026-12-17T01:04:27+00:00",
+ "mode": "PAPER",
+ "cycle": 3613,
+ "note": "ok (fast engine)",
+ "api_calls": 5,
+ "tokens_seen": 651,
+ "new_tokens": 73,
+ "outcomes_labeled": 15,
+ "sol_usd": 54.46,
+ "equity": 7.7138,
+ "cash": 7.7138,
+ "open_positions": 0,
+ "closed_trades": 56,
+ "start_bankroll": 50.0,
+ "initial_bankroll": 20.0,
+ "deposits": [
+  {
+   "id": "dep-2026-11-29-plus30",
+   "amount_usd": 30.0,
+   "applied_at": "2026-11-30T05:49:05+00:00",
+   "label": "Nov 29",
+   "note": "+$30 added Nov 29 (bankroll $20 -> $50)",
+   "approved": "Kevin, Nov 29 2026 ~11:45 PM CT",
+   "equity_before": 19.231849,
+   "cash_after": 36.536979
+  }
+ ],
+ "bankroll_text": "$50.00 (started $20, +$30 added Nov 29)",
+ "engine": {
+  "engine": "fast-realtime",
+  "uptime_s": 12300,
+  "tokens_tracked": 651,
+  "tokens_fresh_20s": 641,
+  "with_gmgn_safety_data": 326,
+  "dex_requests_per_min": 177,
+  "token_updates_per_min": 5223,
+  "jupiter_requests_per_min": 30,
+  "gmgn_calls_per_min": 5,
+  "evaluations_per_min": 9631,
+  "decisions_logged_per_min": 23,
+  "ws_events_per_min": 14,
+  "ws_last_event_age_s": 2,
+  "deep_checks_per_min": 0,
+  "gmgn_queue": 0,
+  "gmgn_key": "public demo (shared)",
+  "shadows_open": 0,
+  "counts": {
+   "shadow_closed_near_miss": 9,
+   "shadow_wins": 5,
+   "shadow_closed_trigger": 6,
+   "published": 4071,
+   "sm_trades": 2501,
+   "ws_create": 2255,
+   "evals": 1801157,
+   "slow_cycles": 41,
+   "ws_migrate": 170,
+   "shadow_open_near_miss": 6,
+   "shadow_open_trigger": 5
+  },
+  "errors": {
+   "jup_429": 36,
+   "gecko_trending": 2,
+   "dex_err": 2,
+   "ws": 2
+  },
+  "wallets_tracked": 120,
+  "wallets_seen": 1138,
+  "follow_tests_open": 65,
+  "mqtt_connected": [
+   "broker.hivemq.com",
+   "broker.emqx.io"
+  ],
+  "decide_every_s": 2.0,
+  "publish_every_s": 3.0
+ }
+}

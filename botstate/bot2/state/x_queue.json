@@ -1,0 +1,691 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-17T00:59:36+00:00",
+ "bot": "bot2",
+ "refresh_hint": "search the top 20 every 30 min (~960 reads/day); held coins first",
+ "how_to_answer": "write x_signals.json (format in bot/bot2/README.md) to branch bot2-signals or bot/bot2/x_signals.json on main",
+ "filter": "memecoin CAs only (pump/bonk/bags launchpad mints), no majors/stables, mint+freeze revoked, mcap <= $30M, needs a handle or $cashtag",
+ "skipped": {
+  "not_memecoin": 328,
+  "no_handle_or_cashtag": 1
+ },
+ "items": [
+  {
+   "ca": "GpXKFmoAkQpgLH8Srsin1syTQJUHsHyNkggcH5gYpump",
+   "symbol": "WAVE",
+   "name": "Tetsuo Wave",
+   "twitter": "https://x.com/tuggiboat/status/2132354659063132422",
+   "handle": "tuggiboat",
+   "category": "meme_trend",
+   "priority": 2.804,
+   "held": true,
+   "liquidity_usd": 43736,
+   "queries": [
+    "GpXKFmoAkQpgLH8Srsin1syTQJUHsHyNkggcH5gYpump",
+    "$WAVE",
+    "from:tuggiboat"
+   ],
+   "last_signal_at": "2026-12-16T23:15:11Z"
+  },
+  {
+   "ca": "F6DxCAvktqoKKjQaHgs8AWzo8VRyemGq58TqKnZGzNgh",
+   "symbol": "SNIBBU",
+   "name": "Snibbu The Crab",
+   "twitter": "https://x.com/snibbu_the_crab",
+   "handle": "snibbu_the_crab",
+   "category": "animal",
+   "priority": 1.542,
+   "held": true,
+   "liquidity_usd": 36209,
+   "queries": [
+    "F6DxCAvktqoKKjQaHgs8AWzo8VRyemGq58TqKnZGzNgh",
+    "$SNIBBU",
+    "from:snibbu_the_crab"
+   ],
+   "last_signal_at": "2026-12-17T00:44:08Z"
+  },
+  {
+   "ca": "2eqFvLZTCUNxNPSKVdcpjFPuudvP44fHSQVJHyVgETCH",
+   "symbol": "BROK",
+   "name": "Brok",
+   "twitter": "https://x.com/tetsuoai/status/2131659108952703337",
+   "handle": "tetsuoai",
+   "category": "ai",
+   "priority": 1.54,
+   "held": true,
+   "liquidity_usd": 44695,
+   "queries": [
+    "2eqFvLZTCUNxNPSKVdcpjFPuudvP44fHSQVJHyVgETCH",
+    "$BROK",
+    "from:tetsuoai"
+   ],
+   "last_signal_at": "2026-12-17T00:38:23Z"
+  },
+  {
+   "ca": "B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111",
+   "symbol": "LEAN",
+   "name": "Lean Client",
+   "twitter": "https://x.com/LeanClient",
+   "handle": "LeanClient",
+   "category": "character",
+   "priority": 1.149,
+   "held": false,
+   "liquidity_usd": 75260,
+   "queries": [
+    "B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111",
+    "$LEAN",
+    "from:LeanClient"
+   ],
+   "last_signal_at": "2026-12-16T22:45:35Z"
+  },
+  {
+   "ca": "2s9ycNwMgVCB4SWtXmTu14w1ospd88MVYZdHLVEHLdVC",
+   "symbol": "SKYNET",
+   "name": "Skynet",
+   "twitter": "https://x.com/Skynetonsol",
+   "handle": "Skynetonsol",
+   "category": "culture",
+   "priority": 1.043,
+   "held": false,
+   "liquidity_usd": 132238,
+   "queries": [
+    "2s9ycNwMgVCB4SWtXmTu14w1ospd88MVYZdHLVEHLdVC",
+    "$SKYNET",
+    "from:Skynetonsol"
+   ],
+   "last_signal_at": "2026-12-16T23:47:09Z"
+  },
+  {
+   "ca": "HkRQ6Qcadi5yuoNpZdA1Q7yVF3r7LdEmAw1aKkSxpump",
+   "symbol": "Marvin",
+   "name": "Marvin The Martian",
+   "twitter": "https://x.com/hiitsmarvin/status/2127182020119793869",
+   "handle": "hiitsmarvin",
+   "category": "animal",
+   "priority": 1.017,
+   "held": false,
+   "liquidity_usd": 37242,
+   "queries": [
+    "HkRQ6Qcadi5yuoNpZdA1Q7yVF3r7LdEmAw1aKkSxpump",
+    "$Marvin",
+    "from:hiitsmarvin"
+   ],
+   "last_signal_at": "2026-12-15T06:14:21Z"
+  },
+  {
+   "ca": "7vyEg5W8vQhk9fnu6TzXvTfmSncfdiWKjVWFxB4Fpump",
+   "symbol": "Achi",
+   "name": "Achi",
+   "twitter": "https://x.com/achionpf",
+   "handle": "achionpf",
+   "category": "meme_trend",
+   "priority": 0.994,
+   "held": false,
+   "liquidity_usd": 33953,
+   "queries": [
+    "7vyEg5W8vQhk9fnu6TzXvTfmSncfdiWKjVWFxB4Fpump",
+    "$Achi",
+    "from:achionpf"
+   ],
+   "last_signal_at": "2026-12-16T23:15:11Z"
+  },
+  {
+   "ca": "8J69rbLTzWWgUJziFY8jeu5tDwEPBwUz4pKBMr5rpump",
+   "symbol": "WOJAK",
+   "name": "Wojak",
+   "twitter": "https://x.com/wojakonx",
+   "handle": "wojakonx",
+   "category": "meme_trend",
+   "priority": 0.987,
+   "held": false,
+   "liquidity_usd": 171792,
+   "queries": [
+    "8J69rbLTzWWgUJziFY8jeu5tDwEPBwUz4pKBMr5rpump",
+    "$WOJAK",
+    "from:wojakonx"
+   ],
+   "last_signal_at": "2026-12-14T15:23:59Z"
+  },
+  {
+   "ca": "5SVG3T9CNQsm2kEwzbRq6hASqh1oGfjqTtLXYUibpump",
+   "symbol": "SIGMA",
+   "name": "SIGMA",
+   "twitter": "https://x.com/sigmaonsol69/",
+   "handle": "sigmaonsol69",
+   "category": "meme_trend",
+   "priority": 0.979,
+   "held": false,
+   "liquidity_usd": 197437,
+   "queries": [
+    "5SVG3T9CNQsm2kEwzbRq6hASqh1oGfjqTtLXYUibpump",
+    "$SIGMA",
+    "from:sigmaonsol69"
+   ],
+   "last_signal_at": null
+  },
+  {
+   "ca": "4SnKwnz6DyagftnFqdxsvWvehrcbEDhxmmXNQk2Jpump",
+   "symbol": "Joby",
+   "name": "Free Joby",
+   "twitter": "https://x.com/jobycoin",
+   "handle": "jobycoin",
+   "category": "meme_trend",
+   "priority": 0.951,
+   "held": false,
+   "liquidity_usd": 60885,
+   "queries": [
+    "4SnKwnz6DyagftnFqdxsvWvehrcbEDhxmmXNQk2Jpump",
+    "$Joby",
+    "from:jobycoin"
+   ],
+   "last_signal_at": "2026-12-16T21:48:25Z"
+  },
+  {
+   "ca": "FNxVZo25dGerP4Tw49f4aHg9xac5qw1FER9F7EzK9cTs",
+   "symbol": "HWAN",
+   "name": "hwan.io",
+   "twitter": "https://x.com/hwandotio",
+   "handle": "hwandotio",
+   "category": "news",
+   "priority": 0.949,
+   "held": false,
+   "liquidity_usd": 37765,
+   "queries": [
+    "FNxVZo25dGerP4Tw49f4aHg9xac5qw1FER9F7EzK9cTs",
+    "$HWAN",
+    "from:hwandotio"
+   ],
+   "last_signal_at": "2026-12-16T23:15:11Z"
+  },
+  {
+   "ca": "4TyZGqRLG3VcHTGMcLBoPUmqYitMVojXinAmkL8xpump",
+   "symbol": "testicle",
+   "name": "testicle",
+   "twitter": "https://x.com/testicletoken",
+   "handle": "testicletoken",
+   "category": "meme_trend",
+   "priority": 0.944,
+   "held": false,
+   "liquidity_usd": 64285,
+   "queries": [
+    "4TyZGqRLG3VcHTGMcLBoPUmqYitMVojXinAmkL8xpump",
+    "$testicle",
+    "from:testicletoken"
+   ],
+   "last_signal_at": "2026-12-16T22:45:35Z"
+  },
+  {
+   "ca": "8nnaeWCw8mUypcGAgbmSuzAT85uWx4UN12adDrMhXrGF",
+   "symbol": "HOTBOT",
+   "name": "Hot Bot",
+   "twitter": "https://x.com/usehotbot",
+   "handle": "usehotbot",
+   "category": "ai",
+   "priority": 0.944,
+   "held": false,
+   "liquidity_usd": 45908,
+   "queries": [
+    "8nnaeWCw8mUypcGAgbmSuzAT85uWx4UN12adDrMhXrGF",
+    "$HOTBOT",
+    "from:usehotbot"
+   ],
+   "last_signal_at": null
+  },
+  {
+   "ca": "8hnMfF4XL717GVwzDmvqjJvULozKW6w7BhHFABjvHje4",
+   "symbol": "simulator",
+   "name": "simulator",
+   "twitter": "https://x.com/truth_terminal/status/2038613423412412861?s=46",
+   "handle": "truth_terminal",
+   "category": "ai",
+   "priority": 0.939,
+   "held": false,
+   "liquidity_usd": 37958,
+   "queries": [
+    "8hnMfF4XL717GVwzDmvqjJvULozKW6w7BhHFABjvHje4",
+    "$simulator",
+    "from:truth_terminal"
+   ],
+   "last_signal_at": "2026-12-10T16:20:08Z"
+  },
+  {
+   "ca": "CTPoyCwkjMvoJwU4xvZZqoD8tiYk6yDchySiN5gGpump",
+   "symbol": "fone",
+   "name": "apeonfone",
+   "twitter": "https://x.com/i/communities/2019897070702981355",
+   "handle": null,
+   "category": "meme_trend",
+   "priority": 0.907,
+   "held": false,
+   "liquidity_usd": 122660,
+   "queries": [
+    "CTPoyCwkjMvoJwU4xvZZqoD8tiYk6yDchySiN5gGpump",
+    "$fone"
+   ],
+   "last_signal_at": "2026-12-16T22:16:22Z"
+  },
+  {
+   "ca": "4nswj3o1Lo9iWYvvRJxUD8vbCy9ay7QQoXYcncHNbonk",
+   "symbol": "SPSC",
+   "name": "Shit Piss Skin Can",
+   "twitter": "https://x.com/spsccto",
+   "handle": "spsccto",
+   "category": "celebrity",
+   "priority": 0.906,
+   "held": false,
+   "liquidity_usd": 66512,
+   "queries": [
+    "4nswj3o1Lo9iWYvvRJxUD8vbCy9ay7QQoXYcncHNbonk",
+    "$SPSC",
+    "from:spsccto"
+   ],
+   "last_signal_at": "2026-12-16T21:48:25Z"
+  },
+  {
+   "ca": "HgcxVs6kJhPAaGqnPNGaa7zYgNT49hJrLufiqcNMuYZT",
+   "symbol": "FEELSGOOD",
+   "name": "Feels Good Man",
+   "twitter": "https://x.com/FeelsGoodSF",
+   "handle": "FeelsGoodSF",
+   "category": "meme_trend",
+   "priority": 0.905,
+   "held": false,
+   "liquidity_usd": 82656,
+   "queries": [
+    "HgcxVs6kJhPAaGqnPNGaa7zYgNT49hJrLufiqcNMuYZT",
+    "$FEELSGOOD",
+    "from:FeelsGoodSF"
+   ],
+   "last_signal_at": "2026-12-16T01:23:18Z"
+  },
+  {
+   "ca": "4N4DnNo3qpPks9aQCkcWkzoir8tnvT6diS4TnnZibonk",
+   "symbol": "KITTY",
+   "name": "Hello Kitty",
+   "twitter": "https://x.com/hkittycoin",
+   "handle": "hkittycoin",
+   "category": "animal",
+   "priority": 0.831,
+   "held": false,
+   "liquidity_usd": 102473,
+   "queries": [
+    "4N4DnNo3qpPks9aQCkcWkzoir8tnvT6diS4TnnZibonk",
+    "$KITTY",
+    "from:hkittycoin"
+   ],
+   "last_signal_at": "2026-12-16T21:48:25Z"
+  },
+  {
+   "ca": "EHmZM5QD7NFpu6hm3o8yYSA6EhYYunHL21fzN2ucpump",
+   "symbol": "Coinomi",
+   "name": "Coinomi wallet$",
+   "twitter": "https://x.com/coinomiwallet",
+   "handle": "coinomiwallet",
+   "category": "finance",
+   "priority": 0.825,
+   "held": false,
+   "liquidity_usd": 56496,
+   "queries": [
+    "EHmZM5QD7NFpu6hm3o8yYSA6EhYYunHL21fzN2ucpump",
+    "$Coinomi",
+    "from:coinomiwallet"
+   ],
+   "last_signal_at": null
+  },
+  {
+   "ca": "3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump",
+   "symbol": "BEAT",
+   "name": "Heartbeat",
+   "twitter": "https://x.com/use_heartbeat/status/2131618583729902004",
+   "handle": "use_heartbeat",
+   "category": "finance",
+   "priority": 0.816,
+   "held": false,
+   "liquidity_usd": 55800,
+   "queries": [
+    "3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump",
+    "$BEAT",
+    "from:use_heartbeat"
+   ],
+   "last_signal_at": "2026-12-16T21:48:25Z"
+  },
+  {
+   "ca": "2oQNkePakuPbHzrVVkQ875WHeewLHCd2cAwfwiLQbonk",
+   "symbol": "AOL",
+   "name": "AOL (America's Official Launchpad)",
+   "twitter": "https://x.com/americadotfun",
+   "handle": "americadotfun",
+   "category": "finance",
+   "priority": 0.816,
+   "held": false,
+   "liquidity_usd": 47534,
+   "queries": [
+    "2oQNkePakuPbHzrVVkQ875WHeewLHCd2cAwfwiLQbonk",
+    "$AOL",
+    "from:americadotfun"
+   ],
+   "last_signal_at": null
+  },
+  {
+   "ca": "zK42Ztz6TdFUgd1f7cULoJMduX2B91auZpFK7hvpump",
+   "symbol": "DOOMSDAY",
+   "name": "Avengers Doomsday",
+   "twitter": "https://x.com/Gambla100x/status/2120894198790729749?a=XqaW1Tz7ZEHog3XRYj8&s=20",
+   "handle": "Gambla100x",
+   "category": "meme_trend",
+   "priority": 0.813,
+   "held": false,
+   "liquidity_usd": 52821,
+   "queries": [
+    "zK42Ztz6TdFUgd1f7cULoJMduX2B91auZpFK7hvpump",
+    "$DOOMSDAY",
+    "from:Gambla100x"
+   ],
+   "last_signal_at": "2026-12-16T23:15:11Z"
+  },
+  {
+   "ca": "C9dJfTGUzhuqPWxh9mcDr66JZN4uzXh2gh9EWnEdpump",
+   "symbol": "WAR",
+   "name": "WAR",
+   "twitter": "https://x.com/WARonsola",
+   "handle": "WARonsola",
+   "category": "meme_trend",
+   "priority": 0.808,
+   "held": false,
+   "liquidity_usd": 51312,
+   "queries": [
+    "C9dJfTGUzhuqPWxh9mcDr66JZN4uzXh2gh9EWnEdpump",
+    "$WAR",
+    "from:WARonsola"
+   ],
+   "last_signal_at": "2026-12-16T22:45:35Z"
+  },
+  {
+   "ca": "Hh3oTaqDCKKfdBgsQEvxp9sUwyNf8x9qmKqEMLBWpump",
+   "symbol": "HODL",
+   "name": "HODL",
+   "twitter": "https://x.com/hodl2013",
+   "handle": "hodl2013",
+   "category": "meme_trend",
+   "priority": 0.805,
+   "held": false,
+   "liquidity_usd": 258290,
+   "queries": [
+    "Hh3oTaqDCKKfdBgsQEvxp9sUwyNf8x9qmKqEMLBWpump",
+    "$HODL",
+    "from:hodl2013"
+   ],
+   "last_signal_at": "2026-12-16T23:47:09Z"
+  },
+  {
+   "ca": "71Jvq4Epe2FCJ7JFSF7jLXdNk1Wy4Bhqd9iL6bEFELvg",
+   "symbol": "GOR",
+   "name": "Gorbagana",
+   "twitter": "https://x.com/Gorbagana_chain",
+   "handle": "Gorbagana_chain",
+   "category": "meme_trend",
+   "priority": 0.804,
+   "held": false,
+   "liquidity_usd": 85231,
+   "queries": [
+    "71Jvq4Epe2FCJ7JFSF7jLXdNk1Wy4Bhqd9iL6bEFELvg",
+    "$GOR",
+    "from:Gorbagana_chain"
+   ],
+   "last_signal_at": "2026-12-16T22:16:22Z"
+  },
+  {
+   "ca": "3BWA5RBXyPXuMGZmVL8Snefu573FMJNGpsVi79baiBLV",
+   "symbol": "PM",
+   "name": "Polymtrade",
+   "twitter": "https://x.com/polymtrade",
+   "handle": "polymtrade",
+   "category": "finance",
+   "priority": 0.793,
+   "held": false,
+   "liquidity_usd": 115265,
+   "queries": [
+    "3BWA5RBXyPXuMGZmVL8Snefu573FMJNGpsVi79baiBLV",
+    "from:polymtrade"
+   ],
+   "last_signal_at": "2026-12-16T22:45:35Z"
+  },
+  {
+   "ca": "2AF7CqwieUjUPALL7icuZtL3X7wENdjUjGBMmfV2pump",
+   "symbol": "TINY",
+   "name": "Tiny Humans AI",
+   "twitter": "https://x.com/TinyHumansAISol",
+   "handle": "TinyHumansAISol",
+   "category": "meme_trend",
+   "priority": 0.789,
+   "held": false,
+   "liquidity_usd": 61911,
+   "queries": [
+    "2AF7CqwieUjUPALL7icuZtL3X7wENdjUjGBMmfV2pump",
+    "$TINY",
+    "from:TinyHumansAISol"
+   ],
+   "last_signal_at": "2026-12-16T22:45:35Z"
+  },
+  {
+   "ca": "52a6B3qpwGN9daQBTu8kvbXQVgThuiGMJE1mmCEgpump",
+   "symbol": "LEVER",
+   "name": "Lever",
+   "twitter": "https://x.com/LeverProto",
+   "handle": "LeverProto",
+   "category": "finance",
+   "priority": 0.785,
+   "held": false,
+   "liquidity_usd": 34538,
+   "queries": [
+    "52a6B3qpwGN9daQBTu8kvbXQVgThuiGMJE1mmCEgpump",
+    "$LEVER",
+    "from:LeverProto"
+   ],
+   "last_signal_at": "2026-12-16T22:45:35Z"
+  },
+  {
+   "ca": "eL5fUxj2J4CiQsmW85k5FG9DvuQjjUoBHoQBi2Kpump",
+   "symbol": "UFD",
+   "name": "Unicorn Fart Dust",
+   "twitter": "https://x.com/BasementRon",
+   "handle": "BasementRon",
+   "category": "meme_trend",
+   "priority": 0.783,
+   "held": false,
+   "liquidity_usd": 629884,
+   "queries": [
+    "eL5fUxj2J4CiQsmW85k5FG9DvuQjjUoBHoQBi2Kpump",
+    "$UFD",
+    "from:BasementRon"
+   ],
+   "last_signal_at": "2026-12-16T22:45:35Z"
+  },
+  {
+   "ca": "A8C3xuqscfmyLrte3VmTqrAq8kgMASius9AFNANwpump",
+   "symbol": "FWOG",
+   "name": "FWOG",
+   "twitter": "https://x.com/itsafwog",
+   "handle": "itsafwog",
+   "category": "meme_trend",
+   "priority": 0.782,
+   "held": false,
+   "liquidity_usd": 756321,
+   "queries": [
+    "A8C3xuqscfmyLrte3VmTqrAq8kgMASius9AFNANwpump",
+    "$FWOG",
+    "from:itsafwog"
+   ],
+   "last_signal_at": "2026-12-10T17:49:38Z"
+  },
+  {
+   "ca": "FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump",
+   "symbol": "three",
+   "name": "three.ws",
+   "twitter": "https://x.com/trythreews",
+   "handle": "trythreews",
+   "category": "ai",
+   "priority": 0.78,
+   "held": false,
+   "liquidity_usd": 96407,
+   "queries": [
+    "FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump",
+    "$three",
+    "from:trythreews"
+   ],
+   "last_signal_at": "2026-12-16T01:23:18Z"
+  },
+  {
+   "ca": "PerPsCe2SJ7Q25CN4R5TTX4fmBdmknE2hQmqCt96fHL",
+   "symbol": "PERPSPAD",
+   "name": "perpspad",
+   "twitter": "https://x.com/perpspadfun",
+   "handle": "perpspadfun",
+   "category": "finance",
+   "priority": 0.78,
+   "held": false,
+   "liquidity_usd": 44895,
+   "queries": [
+    "PerPsCe2SJ7Q25CN4R5TTX4fmBdmknE2hQmqCt96fHL",
+    "$PERPSPAD",
+    "from:perpspadfun"
+   ],
+   "last_signal_at": null
+  },
+  {
+   "ca": "7nNyXs3zwEPz8fHTNLRX3WuqpriufvSd4caBmyfTpump",
+   "symbol": "Pikku",
+   "name": "Pikku",
+   "twitter": "https://x.com/haydenbleasel/status/2129999884069802310",
+   "handle": "haydenbleasel",
+   "category": "ai",
+   "priority": 0.773,
+   "held": false,
+   "liquidity_usd": 51554,
+   "queries": [
+    "7nNyXs3zwEPz8fHTNLRX3WuqpriufvSd4caBmyfTpump",
+    "$Pikku",
+    "from:haydenbleasel"
+   ],
+   "last_signal_at": "2026-12-16T13:26:20Z"
+  },
+  {
+   "ca": "65iH8k736QNhuUHm1tt8X7yJXpJ517HPPq8BrVdwring",
+   "symbol": "Rings",
+   "name": "Rings",
+   "twitter": "https://x.com/ringssol",
+   "handle": "ringssol",
+   "category": "celebrity",
+   "priority": 0.771,
+   "held": false,
+   "liquidity_usd": 209999,
+   "queries": [
+    "65iH8k736QNhuUHm1tt8X7yJXpJ517HPPq8BrVdwring",
+    "$Rings",
+    "from:ringssol"
+   ],
+   "last_signal_at": "2026-12-16T23:15:11Z"
+  },
+  {
+   "ca": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
+   "symbol": "QI",
+   "name": "Quantum Inu",
+   "twitter": "https://x.com/Milsaftermils/status/2108409259675599203?s=20",
+   "handle": "Milsaftermils",
+   "category": "ai",
+   "priority": 0.769,
+   "held": false,
+   "liquidity_usd": 53660,
+   "queries": [
+    "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
+    "from:Milsaftermils"
+   ],
+   "last_signal_at": "2026-12-16T13:26:20Z"
+  },
+  {
+   "ca": "8RVBk8vxLiUHueLUW1f4izFVqN3nWippLhkohKg6EGkS",
+   "symbol": "KNOTS",
+   "name": "KNOTS",
+   "twitter": "https://x.com/KnotsOnStonk",
+   "handle": "KnotsOnStonk",
+   "category": "finance",
+   "priority": 0.756,
+   "held": false,
+   "liquidity_usd": 160437,
+   "queries": [
+    "8RVBk8vxLiUHueLUW1f4izFVqN3nWippLhkohKg6EGkS",
+    "$KNOTS",
+    "from:KnotsOnStonk"
+   ],
+   "last_signal_at": "2026-12-16T22:45:35Z"
+  },
+  {
+   "ca": "DGNHqQS2buSPcNzZDhDkzUfpMe6syWzb8hrjv9yJqUQc",
+   "symbol": "DEGO",
+   "name": "DEGO",
+   "twitter": "https://x.com/degotoken",
+   "handle": "degotoken",
+   "category": "animal",
+   "priority": 0.749,
+   "held": false,
+   "liquidity_usd": 93825,
+   "queries": [
+    "DGNHqQS2buSPcNzZDhDkzUfpMe6syWzb8hrjv9yJqUQc",
+    "$DEGO",
+    "from:degotoken"
+   ],
+   "last_signal_at": "2026-12-16T21:18:39Z"
+  },
+  {
+   "ca": "CGEDT9QZDvvH5GmVkWJH2BXiMJqMJySC9ihWyr7Spump",
+   "symbol": "BURNIE",
+   "name": "Burnie Senders",
+   "twitter": "https://x.com/BurnieSendersX",
+   "handle": "BurnieSendersX",
+   "category": "meme_trend",
+   "priority": 0.738,
+   "held": false,
+   "liquidity_usd": 104209,
+   "queries": [
+    "CGEDT9QZDvvH5GmVkWJH2BXiMJqMJySC9ihWyr7Spump",
+    "$BURNIE",
+    "from:BurnieSendersX"
+   ],
+   "last_signal_at": null
+  },
+  {
+   "ca": "CRAMvzDsSpXYsFpcoDr6vFLJMBeftez1E7277xwPpump",
+   "symbol": "PEPECAT",
+   "name": "PEPECAT",
+   "twitter": "https://x.com/pepecattoken",
+   "handle": "pepecattoken",
+   "category": "meme_trend",
+   "priority": 0.738,
+   "held": false,
+   "liquidity_usd": 147624,
+   "queries": [
+    "CRAMvzDsSpXYsFpcoDr6vFLJMBeftez1E7277xwPpump",
+    "$PEPECAT",
+    "from:pepecattoken"
+   ],
+   "last_signal_at": "2026-12-16T22:16:22Z"
+  },
+  {
+   "ca": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+   "symbol": "baton",
+   "name": "baton",
+   "twitter": "https://x.com/baton_meme",
+   "handle": "baton_meme",
+   "category": "meme_trend",
+   "priority": 0.736,
+   "held": false,
+   "liquidity_usd": 254870,
+   "queries": [
+    "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+    "$baton",
+    "from:baton_meme"
+   ],
+   "last_signal_at": "2026-12-16T23:15:11Z"
+  }
+ ]
+}
